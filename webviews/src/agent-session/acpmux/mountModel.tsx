@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { AcpmuxApp, type InitialChat } from "./App";
 import { PaneBoundary } from "./PaneBoundary";
 import { AcpmuxDirectClient, nextFrame } from "./direct";
+import { inputFirstFrames } from "./schedule/inputFirst";
 import { UiProvider } from "../../ui/UiProvider";
 import { nativePopupHost } from "../../ui/popupHost";
 import { installNativeMenu } from "../../ui/nativeMenu";
@@ -41,8 +42,9 @@ reportChatSnapshot(postNative);
   },
 );
 
-// One transcript snapshot per display frame, however many deltas land in it.
-AcpmuxDirectClient.scheduleFrame = nextFrame;
+// One transcript snapshot per display frame, however many deltas land in it; a frame a key landed
+// in draws the key first (schedule/inputFirst.ts).
+AcpmuxDirectClient.scheduleFrame = inputFirstFrames(document, nextFrame);
 document.documentElement.dataset.cmuxWebviewKind = "acpmux-agent-session";
 // The native context menu learns which message is under the pointer (conversation/messageMenu.ts).
 installMessageMenuReporter(document);
