@@ -122,8 +122,7 @@ pub fn discover_on(input: &DiscoveryInput<'_>, platform: Platform) -> Discovery 
             candidates.push((RootSpec { harness: kind, path, label: None }, source));
         }
     }
-    candidates
-        .extend(pool_claude_homes(input).into_iter().map(|spec| (spec, RootSource::Layout)));
+    candidates.extend(pool_claude_homes(input).into_iter().map(|spec| (spec, RootSource::Layout)));
     candidates.extend(input.recorded.iter().cloned().map(|spec| (spec, RootSource::Recorded)));
     candidates.extend(input.user.iter().cloned().map(|spec| (spec, RootSource::User)));
 

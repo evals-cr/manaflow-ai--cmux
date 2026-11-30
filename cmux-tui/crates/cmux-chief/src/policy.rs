@@ -73,14 +73,14 @@ pub mod harness {
 
     #[derive(Clone, Copy, PartialEq, Eq)]
     enum Route {
-        Model pool,
+        ModelPool,
         Direct,
     }
 
     impl Route {
         fn of(name: &str) -> Option<Route> {
             match name {
-                "claude-sr" => Some(Route::Model pool),
+                "claude-sr" => Some(Route::ModelPool),
                 "claude" => Some(Route::Direct),
                 _ => None,
             }
@@ -88,7 +88,7 @@ pub mod harness {
 
         fn command(self) -> &'static str {
             match self {
-                Route::Model pool => "`sr claude proxy`",
+                Route::ModelPool => "`sr claude proxy`",
                 Route::Direct => "`claude`",
             }
         }
@@ -97,7 +97,7 @@ pub mod harness {
             let Some(first) = argv.first() else { return false };
             let exe = basename(first);
             match self {
-                Route::Model pool => {
+                Route::ModelPool => {
                     matches!(exe.as_str(), "sr" | "subrouter")
                         && argv.get(1..).is_some_and(|rest| rest == ["claude", "proxy"])
                 }
@@ -205,7 +205,7 @@ pub mod harness {
         let Some(route) = Route::of(requested) else {
             return admit_profile(answer, requested);
         };
-        let routed = |p: &Value| route == Route::Model pool && routed_to_team_pool(p);
+        let routed = |p: &Value| route == Route::ModelPool && routed_to_team_pool(p);
         let mut found: Vec<(&String, &Value)> = profiles(answer)
             .into_iter()
             .filter(|(_, p)| {

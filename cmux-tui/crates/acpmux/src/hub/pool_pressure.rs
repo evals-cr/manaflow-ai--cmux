@@ -135,7 +135,7 @@ pub(crate) fn warning(p: &Pressure) -> String {
         String::new()
     };
     format!(
-        "the pool model pool's Claude is {state} ({}); started on Claude as asked, and its turns may wait or meet 529s.{next}",
+        "the model pool's Claude is {state} ({}); started on Claude as asked, and its turns may wait or meet 529s.{next}",
         p.why
     )
 }

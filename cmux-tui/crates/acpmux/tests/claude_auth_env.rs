@@ -495,9 +495,7 @@ async fn an_agent_on_another_claude_home_names_both_homes() {
     let dir = scratch("home", "export EDITOR=vi\n");
     std::fs::write(
         dir.join("home/.claude/settings.json"),
-        format!(
-            r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#
-        ),
+        format!(r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#),
     )
     .unwrap();
     std::fs::create_dir_all(dir.join("home/.chief/claude")).unwrap();

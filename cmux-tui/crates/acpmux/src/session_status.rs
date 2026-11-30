@@ -54,16 +54,16 @@ fn launcher(argv: &[String]) -> Option<(&'static str, &'static str)> {
     let program = argv.first().map(|a| a.rsplit('/').next().unwrap_or(a));
     match program {
         Some("sr2") if argv.get(1).is_some_and(|a| a.starts_with("claude")) => {
-            Some(("pool account pool (the pool launcher)", "pool (the pool launcher)"))
+            Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
         }
         // The `claude-pool` wrappers (`~/.local/bin/claude-pool`, `claude-pool-pipe`: a harness
         // profile's command) exec `the pool launcher`: read as Claude's own keychain login, the composer's
         // account card named a chat on pool "Claude subscription" (cmux#63167).
         Some(name) if name != "sr2" && crate::pool_person::is_pool_launcher(name) => {
-            Some(("pool account pool (the pool launcher)", "pool (the pool launcher)"))
+            Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
         }
         _ if crate::config::is_pool_proxy(argv) => {
-            Some(("Model pool account pool (sr claude proxy)", "Model pool (sr claude proxy)"))
+            Some(("Model pool (sr claude proxy)", "Model pool (sr claude proxy)"))
         }
         _ => None,
     }

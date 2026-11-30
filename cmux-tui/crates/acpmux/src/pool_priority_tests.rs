@@ -27,7 +27,8 @@ fn a_direct_anthropic_chat_sends_no_priority() {
         Some("X-Subrouter-Priority: interactive")
     );
     // A gateway base URL gets it.
-    let pool = env(&[(ENV, BACKGROUND), ("ANTHROPIC_BASE_URL", "http://sr2-gateway.example:4016/")]);
+    let pool =
+        env(&[(ENV, BACKGROUND), ("ANTHROPIC_BASE_URL", "http://sr2-gateway.example:4016/")]);
     assert_eq!(
         custom_headers(|k| pool.get(k).cloned(), false).as_deref(),
         Some("X-Subrouter-Priority: background")

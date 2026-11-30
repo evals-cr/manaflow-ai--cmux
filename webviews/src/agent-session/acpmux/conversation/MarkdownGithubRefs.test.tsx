@@ -38,5 +38,5 @@ test("code, a link's label and a URL keep a reference as written", () => {
 });
 
 test("look-alikes stay text", () => {
-  expect(hrefs("C# and F#7, color #123456, issue #1 of 3, foo#12, model pool-external#5")).toEqual([]);
+  expect(hrefs("C# and F#7, color #123456, issue #1 of 3, foo#12, pool-external#5")).toEqual([]);
 });

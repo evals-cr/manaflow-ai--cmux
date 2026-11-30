@@ -191,7 +191,7 @@ pub fn discover_harnesses_from(
         // pi (earendil-works/pi) speaks ACP through the pi-acp adapter,
         // which spawns `pi --mode rpc`: `bun add -g pi-acp`.
         ("pi", "pi-acp"),
-        // Claude through the model pool account pool: `sr claude proxy`.
+        // Claude through the Model pool: `sr claude proxy`.
         // Only when a user names `claude-sr`; never a default or fallback.
         ("claude-sr", "sr"),
         // oh-my-pi (can1357/oh-my-pi), a pi fork with a native ACP server.
@@ -252,7 +252,7 @@ pub fn discover_harnesses_from(
                     argv,
                     env: BTreeMap::new(),
                     description: Some(if bin == "sr" {
-                        "Claude through the model pool account pool".into()
+                        "Claude through the Model pool".into()
                     } else {
                         "found on PATH".into()
                     }),

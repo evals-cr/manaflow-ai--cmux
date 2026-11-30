@@ -113,7 +113,7 @@ pub enum RouteKind {
     /// The provider's API with a key.
     DirectApiKey,
     /// A team model pool.
-    Model pool,
+    ModelPool,
     /// CLIProxyAPI (an Anthropic/OpenAI-compatible proxy over subscription logins).
     Cliproxyapi,
     CustomAnthropic,
@@ -138,7 +138,7 @@ impl RouteKind {
     pub const ALL: &[RouteKind] = &[
         Self::DirectSubscription,
         Self::DirectApiKey,
-        Self::Model pool,
+        Self::ModelPool,
         Self::Cliproxyapi,
         Self::CustomAnthropic,
         Self::CustomOpenai,
@@ -153,7 +153,7 @@ impl RouteKind {
         match self {
             Self::DirectSubscription => "direct-subscription",
             Self::DirectApiKey => "direct-api-key",
-            Self::Model pool => "subrouter",
+            Self::ModelPool => "subrouter",
             Self::Cliproxyapi => "cliproxyapi",
             Self::CustomAnthropic => "custom-anthropic",
             Self::CustomOpenai => "custom-openai",
@@ -179,7 +179,7 @@ impl RouteKind {
             | Self::CopilotPlan
             | Self::KimiPlan => Auth::Subscription,
             Self::DirectApiKey => Auth::ApiKey,
-            Self::Model pool | Self::Cliproxyapi | Self::CustomAnthropic | Self::CustomOpenai => {
+            Self::ModelPool | Self::Cliproxyapi | Self::CustomAnthropic | Self::CustomOpenai => {
                 Auth::None
             }
         }
@@ -573,7 +573,7 @@ fn validate_contents(file: &RouteFile) -> Result<(), RouteError> {
     }
     let needs_url = matches!(
         file.kind,
-        RouteKind::Model pool
+        RouteKind::ModelPool
             | RouteKind::Cliproxyapi
             | RouteKind::CustomAnthropic
             | RouteKind::CustomOpenai

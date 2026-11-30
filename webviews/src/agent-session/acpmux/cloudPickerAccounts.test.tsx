@@ -92,7 +92,7 @@ const MODELS = [{ id: "opus", name: "Opus" }];
 /// `codex-acp` with no family); a folder's profile; and other products Cloud lists as "Runs on Cloud soon".
 const CATALOG: AcpmuxSnapshot["catalog"] = [
   { id: "claude", name: "Claude Code", models: MODELS },
-  { id: "claude-sr", name: "Claude through the model pool account pool", models: MODELS },
+  { id: "claude-sr", name: "Claude through the Model pool", models: MODELS },
   { id: "claude-sr2", name: "Claude Code (pool internal)", family: "claude-sr2", icon: "claude", models: MODELS },
   { id: "codex", name: "Codex", models: [] },
   { id: "codex-acp", name: "Codex (same as codex)", models: [] },

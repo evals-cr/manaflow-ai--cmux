@@ -172,7 +172,7 @@ fn verify_launchers_checked(
     }
 }
 
-/// `sr claude proxy` (the model pool account pool).
+/// `sr claude proxy` (the Model pool).
 pub fn is_pool_proxy(argv: &[String]) -> bool {
     argv.get(1).map(String::as_str) == Some("claude")
         && argv.get(2).map(String::as_str) == Some("proxy")

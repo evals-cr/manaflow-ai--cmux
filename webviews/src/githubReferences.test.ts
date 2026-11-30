@@ -119,7 +119,7 @@ describe("short repository names", () => {
     ["a word glued to #", "foo#12 and repo#3 and internal#54"],
     ["a path", "src/cmux#12/x is a path"],
     ["an email", "mail cmux@example.com#1"],
-    ["an unknown repository name", "model pool-external#54"],
+    ["an unknown repository name", "pool-external#54"],
     // No team's own repositories (Leo 2026-11-26: "identify all the weird opinoinated fleet things
     // we shipped into the app and remove them").
     ["a team's repository name", "the pool service#54 and leo-workspace#843"],

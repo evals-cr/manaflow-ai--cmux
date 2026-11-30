@@ -542,7 +542,8 @@ fn w3h_start_in_a_session_with_no_pane_opens_a_workspace_for_the_agent() {
         _ => json!({}),
     });
     let env = Env { caller_terminal: None, ..env() };
-    let options = Options { cmd: Some("the pool launcher".into()), focus: false, ..Options::default() };
+    let options =
+        Options { cmd: Some("the pool launcher".into()), focus: false, ..Options::default() };
     let (report, exit) =
         run_with_clock(|clock| start(&daemon, &env, clock, "alpha", &options)).expect("start");
     assert_eq!(exit, 0, "{report}");

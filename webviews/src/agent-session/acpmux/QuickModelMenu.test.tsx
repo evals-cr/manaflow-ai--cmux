@@ -1327,7 +1327,7 @@ for (const [why, routes, signIn, shown] of [
   // cmux#66547: a launcher's pool is not an account of its own; the row names the default as a
   // new chat on the harness does.
   ["a launcher's sign-in", { accounts: [] }, "pool token (the pool launcher)", "CLI login"],
-  ["a launcher's renamed sign-in", { accounts: [] }, "pool account pool (the pool launcher)", "CLI login"],
+  ["a launcher's renamed sign-in", { accounts: [] }, "Model pool (the pool launcher)", "CLI login"],
   ["no reported sign-in", { accounts: [] }, undefined, "CLI login"],
   [
     "a bound route",

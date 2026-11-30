@@ -6,7 +6,7 @@
 //! runs or waits, nothing is queued, no permission or question is pending, no
 //! start holds its spawn lock, no background command or subagent runs, and
 //! nothing was logged for `idle_child` (2 min, `IDLE_CHILD`;
-//! `ACPMUX_IDLE_CHILD_SECS`; 30 s for background work while the pool model pool sheds,
+//! `ACPMUX_IDLE_CHILD_SECS`; 30 s for background work while the model pool sheds,
 //! `pool_pressure.rs`). A client attached to it, the open chat on screen
 //! included, does not keep it awake: the chat stays where it is and only the
 //! agent goes. Neither does looking at it: only a person's client arriving
