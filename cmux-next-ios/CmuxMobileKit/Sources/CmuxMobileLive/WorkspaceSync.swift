@@ -234,6 +234,7 @@ public final class WorkspaceSync {
         let client = DaemonClient(channel: channel, orderedEvents: true)
         await client.start()
         let replies = Task.detached { () -> [Result<DaemonClient.ReceivedLine, any Error>] in
+            try? await Task.sleep(for: .milliseconds(300))  // PROBE: a loaded runner, the batch sent late
             let replies = await client.requestsOrdered([
                 ("set-client-info", [
                     "name": deviceName, "kind": "ios", "device_kind": "iphone", "device_name": deviceName, "device_id": deviceID,
