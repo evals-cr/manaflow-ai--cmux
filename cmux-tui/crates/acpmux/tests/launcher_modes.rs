@@ -39,7 +39,7 @@ mod launcher_modes {
         let mut cfg: Config = serde_json::from_value(json!({
             "harnesses": {
                 "claude": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio"},
-                "claude-sr2": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-sr2"},
+                "claude-pool": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-pool"},
             },
             "defaultHarness": "claude",
             "permissionPolicy": "approve-all",
@@ -125,22 +125,22 @@ mod launcher_modes {
 
     #[tokio::test]
     async fn the_cli_starts_a_launcher_profile_in_claudes_default_mode() {
-        starts_in("claude-sr2", "default").await;
+        starts_in("claude-pool", "default").await;
     }
 
     #[tokio::test]
     async fn the_cli_starts_a_launcher_profile_in_claudes_plan_mode() {
-        starts_in("claude-sr2", "plan").await;
+        starts_in("claude-pool", "plan").await;
     }
 
     #[tokio::test]
     async fn the_cli_moves_a_launcher_profile_chat_into_claudes_default_mode() {
-        moves_to("claude-sr2", "default").await;
+        moves_to("claude-pool", "default").await;
     }
 
     #[tokio::test]
     async fn the_cli_moves_a_launcher_profile_chat_into_claudes_plan_mode() {
-        moves_to("claude-sr2", "plan").await;
+        moves_to("claude-pool", "plan").await;
     }
 
     /// The plain Claude profile, for comparison: the same asking modes start and move.
@@ -156,7 +156,7 @@ mod launcher_modes {
     /// profile, at the start and as a move.
     #[tokio::test]
     async fn a_mode_that_does_not_ask_still_needs_the_person_on_both_profiles() {
-        for harness in ["claude", "claude-sr2"] {
+        for harness in ["claude", "claude-pool"] {
             for mode in ["acceptEdits", "bypassPermissions"] {
                 let hub = hub();
                 let mut cli = Client::new(&hub);
@@ -187,7 +187,7 @@ mod launcher_modes {
     /// `plain_own_start_is`).
     #[tokio::test]
     async fn the_cli_starts_either_profile_in_claudes_auto_under_the_standard_level() {
-        for harness in ["claude", "claude-sr2"] {
+        for harness in ["claude", "claude-pool"] {
             starts_in(harness, "auto").await;
         }
     }
@@ -203,7 +203,7 @@ mod launcher_modes {
         let mut cfg: Config = serde_json::from_value(json!({
             "harnesses": {
                 "claude": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio"},
-                "claude-sr2": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-sr2"},
+                "claude-pool": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-pool"},
                 "lane": {"argv": ["python3", FAKE_AGENT], "family": "lane"},
                 "impostor": {"argv": ["python3", FAKE_AGENT], "family": "lane",
                     "env": {"FAKE_AGENT_NAME": "claude-stdio", "FAKE_PLAN_MODE": "claude"}},
@@ -291,7 +291,7 @@ mod launcher_modes {
         let mut web = web_client(&hub);
         let mut cli = Client::new(&hub);
         let mut starts = Vec::new();
-        for harness in ["claude", "claude-sr2"] {
+        for harness in ["claude", "claude-pool"] {
             let r = web
                 .call(
                     "session/new",
@@ -347,7 +347,7 @@ mod launcher_modes {
         // chat on any mode (D13, `remote.local_claude_session`: it runs with the Mac's Claude
         // permissions). `claude-pool` gets the same answer as `claude` for every mode.
         let mut answers = Vec::new();
-        for harness in ["claude", "claude-sr2"] {
+        for harness in ["claude", "claude-pool"] {
             let r = cli
                 .call(
                     "session/new",

@@ -33,7 +33,7 @@ import Testing
     @Test func theBackendPopupShowsAChosenRouteByName() {
         let home = FileManager.default.temporaryDirectory
         let view = HomeChiefSettingsView(muxHome: home, source: HomeChiefLocalEngine(files: HomeChiefFiles(muxHome: home), connection: { nil }))
-        view.show(HomeChiefSnapshot(harness: "claude-sr2-pipe", model: nil, effort: nil, avatar: nil, turns: []))
+        view.show(HomeChiefSnapshot(harness: "claude-pool-pipe", model: nil, effort: nil, avatar: nil, turns: []))
         #expect(view.harness.selectedItem?.title == "\(ChiefBackend.claude.title) (pool Pipe)")
         #expect(view.harness.selectedItem?.toolTip == "claude-pool-pipe")
         #expect(!view.harness.itemTitles.contains("claude-pool-pipe"))

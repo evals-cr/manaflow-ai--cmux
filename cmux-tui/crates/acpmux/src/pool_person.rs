@@ -32,7 +32,7 @@ use crate::pool_session::HEADERS_ENV;
 
 /// `1`: this chat is a person's. Set only by [`mark`], read and removed by the command builder.
 pub const PERSON_ENV: &str = "ACPMUX_POOL_PERSON";
-const HEADER: &str = "X-Subrouter-Priority";
+const HEADER: &str = "X-Cmux-Pool-Priority";
 
 /// Set [`PERSON_ENV`] in a spawn's env for a person's chat, remove it otherwise.
 pub fn mark(env: &mut std::collections::BTreeMap<String, String>, person: bool) {
@@ -51,7 +51,7 @@ pub fn mark(env: &mut std::collections::BTreeMap<String, String>, person: bool) 
 /// say it goes to pool.
 pub fn is_pool_launcher(program: &str) -> bool {
     let base = std::path::Path::new(program.trim()).file_name().and_then(|n| n.to_str());
-    base.is_some_and(|b| b == "sr2" || b == "claude-sr2" || b.starts_with("claude-sr2-"))
+    base.is_some_and(|b| b == "pool" || b == "claude-pool" || b.starts_with("claude-pool-"))
 }
 
 /// The `ANTHROPIC_CUSTOM_HEADERS` value for a launch whose final env is `get`,

@@ -1566,14 +1566,14 @@ mod forks_any_turn_tests {
     #[test]
     fn a_claude_code_profile_under_any_family_forks_every_turn() {
         let mut config: crate::config::Config = serde_json::from_value(json!({"harnesses": {
-            "claude-sr2": {"argv": ["claude-sr2"], "kind": "claude-stdio", "family": "claude-sr2"},
+            "claude-pool": {"argv": ["claude-pool"], "kind": "claude-stdio", "family": "claude-pool"},
             "codex": {"argv": ["codex-acp"]},
             "opencode": {"argv": ["opencode", "acp"], "family": "opencode"},
         }}))
         .unwrap();
         config.store.mode = crate::config::StoreMode::Memory;
         let hub = crate::hub::Hub::new(config, Box::new(crate::store::MemoryStore::default()));
-        assert_eq!(hub.forks_any_turn(&meta("claude-sr2")), Some(true));
+        assert_eq!(hub.forks_any_turn(&meta("claude-pool")), Some(true));
         assert_eq!(hub.forks_any_turn(&meta("codex")), Some(true));
         assert_eq!(hub.forks_any_turn(&meta("opencode")), Some(false));
         assert_eq!(hub.forks_any_turn(&meta("gone")), Some(false));

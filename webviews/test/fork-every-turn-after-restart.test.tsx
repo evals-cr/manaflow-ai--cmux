@@ -210,7 +210,7 @@ async function bubbles(snapshot: AcpmuxSnapshot) {
 }
 
 test("after a restart, every answered message of a Claude Code chat under its own family forks and edits", async () => {
-  const snapshot = await reload({ harness: "claude-sr2", family: "claude-sr2", forksAnyTurn: true });
+  const snapshot = await reload({ harness: "claude-pool", family: "claude-pool", forksAnyTurn: true });
   expect(forksAnyTurn(snapshot)).toBe(true);
   const prompts = snapshot.rows.filter((row) => row.kind === "user");
   // Right-click Fork, on every prompt.
@@ -233,14 +233,14 @@ test("an agent that forks only from its end keeps Fork on earlier messages, sayi
 
 test("an older acpmux that does not say is read by the chat's family", async () => {
   expect(forksAnyTurn(await reload({ harness: "claude", family: "claude" }))).toBe(true);
-  expect(forksAnyTurn(await reload({ harness: "claude-sr2", family: "claude-sr2" }))).toBe(false);
+  expect(forksAnyTurn(await reload({ harness: "claude-pool", family: "claude-pool" }))).toBe(false);
 });
 
 test("a row acpmux built during a config write (no forksAnyTurn) keeps the chat's last answer", () => {
   const snapshot = (forks: boolean | undefined) =>
     ({
       sessionId: "contended-chat",
-      summary: { sessionId: "contended-chat", family: "claude-sr2" },
+      summary: { sessionId: "contended-chat", family: "claude-pool" },
       sessions: [{ sessionId: "contended-chat", ...(forks !== undefined && { forksAnyTurn: forks }) }],
     }) as unknown as AcpmuxSnapshot;
   expect(forksAnyTurn(snapshot(true))).toBe(true);

@@ -197,8 +197,8 @@ pub(super) fn pool_proxy_plan(
     profile.argv = vec![claude.clone()];
     profile.env.insert("ANTHROPIC_BASE_URL".into(), route);
     // The server picks the pooled account and ignores the client token.
-    profile.env.insert("ANTHROPIC_AUTH_TOKEN".into(), "subrouter".into());
-    profile.env.insert("ANTHROPIC_CUSTOM_HEADERS".into(), "X-Subrouter-Agent: claude".into());
+    profile.env.insert("ANTHROPIC_AUTH_TOKEN".into(), "pool".into());
+    profile.env.insert("ANTHROPIC_CUSTOM_HEADERS".into(), "X-Cmux-Pool-Agent: claude".into());
     Ok((claude, args, profile))
 }
 
@@ -1445,7 +1445,7 @@ impl Hub {
                 session,
                 "mux",
                 "remote_sandbox",
-                json!({"sr2": "claude on the pool gateway", "program": program}), // fleet-only-ok: see the branch above
+                json!({"pool": "claude on the pool gateway", "program": program}), // fleet-only-ok: see the branch above
             );
             (crate::claude_stdio::SpawnPlan { program, args }, routed)
         } else {

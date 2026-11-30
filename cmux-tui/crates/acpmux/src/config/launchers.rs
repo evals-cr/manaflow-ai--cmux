@@ -138,8 +138,8 @@ fn verify_launchers_checked(
                 let mut env = claude.env.clone();
                 env.insert("ANTHROPIC_BASE_URL".into(), url.clone());
                 // The server picks the pooled account and ignores the client token.
-                env.insert("ANTHROPIC_AUTH_TOKEN".into(), "subrouter".into());
-                env.insert("ANTHROPIC_CUSTOM_HEADERS".into(), "X-Subrouter-Agent: claude".into());
+                env.insert("ANTHROPIC_AUTH_TOKEN".into(), "pool".into());
+                env.insert("ANTHROPIC_CUSTOM_HEADERS".into(), "X-Cmux-Pool-Agent: claude".into());
                 let previous = cfg.harnesses.get(&name).cloned();
                 cfg.harnesses.insert(
                     name.clone(),
@@ -210,7 +210,7 @@ pub(crate) fn launcher_ok(argv: &[String]) -> std::result::Result<(), String> {
     // Warnings (a peer that could not be reached) are not failures.
     let first = cleaned.find(|l| !l.is_empty() && !l.starts_with("warning:")).unwrap_or_default();
     if !out.status.success()
-        || first.starts_with("subrouter:")
+        || first.starts_with("pool:")
         || text.to_lowercase().contains("unknown command")
     {
         return Err(format!(
@@ -296,7 +296,7 @@ pub(crate) fn which_in(path: &std::ffi::OsStr, bin: &str) -> Option<String> {
     None
 }
 
-/// Claude Code's and Codex's own installers put `claude` and `codex` in `~/.local/bin`, which a login
+/// Claude Code's, Codex's and Antigravity's own installers put `claude`, `codex` and `agy` in `~/.local/bin`, which a login
 /// PATH may not list (the installers only ask the person to add it), and a daemon read that PATH when
 /// it started: so one installed there (`acpmux harness install`, the Harnesses page's Install on a Mac
 /// with no npm) is found on the next look. Without it a fresh Mac's Codex install ended in "cmux can't
@@ -307,7 +307,7 @@ fn native_install(bin: &str) -> Option<String> {
 
 /// [`native_install`] under `home`.
 fn native_install_in(home: &std::path::Path, bin: &str) -> Option<String> {
-    if !matches!(bin, "claude" | "codex") {
+    if !matches!(bin, "claude" | "codex" | "agy") {
         return None;
     }
     let candidate = home.join(".local/bin").join(bin);

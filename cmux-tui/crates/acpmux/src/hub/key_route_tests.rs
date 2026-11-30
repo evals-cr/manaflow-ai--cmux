@@ -172,7 +172,7 @@ async fn a_harness_name_is_refused_with_the_sessions_it_might_mean() {
     };
     hub.remote_sessions
         .write()
-        .insert("lane12/0199aaaa-1111".into(), row("0199aaaa-1111", "claude-sr2", "claude"));
+        .insert("lane12/0199aaaa-1111".into(), row("0199aaaa-1111", "claude-pool", "claude"));
     hub.remote_sessions
         .write()
         .insert("lane12/0199bbbb-2222".into(), row("0199bbbb-2222", "builder", "codex"));

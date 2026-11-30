@@ -108,12 +108,12 @@ async function mountLongChat() {
     canLoadOlder: true,
     catalog: [
       { id: "claude", name: "Claude Code", family: "claude", models },
-      { id: "claude-sr2", name: "Claude Code (pool internal)", family: "claude-sr2", models },
+      { id: "claude-pool", name: "Claude Code (pool internal)", family: "claude-pool", models },
     ],
     summary: {
       sessionId: "s1",
-      harness: "claude-sr2",
-      family: "claude-sr2",
+      harness: "claude-pool",
+      family: "claude-pool",
       model: "claude-opus-5-5",
       turnCount: 704,
       usage: { size: 1_000_000, used: 300_446 },
@@ -138,7 +138,7 @@ async function mountLongChat() {
   function Host() {
     const picker = usePickerCatalog(
       snapshot.catalog,
-      { harness: "claude-sr2", configOptions: snapshot.summary?.configOptions },
+      { harness: "claude-pool", configOptions: snapshot.summary?.configOptions },
       snapshot.sessions,
     );
     return (

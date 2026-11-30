@@ -153,7 +153,7 @@ impl RouteKind {
         match self {
             Self::DirectSubscription => "direct-subscription",
             Self::DirectApiKey => "direct-api-key",
-            Self::ModelPool => "subrouter",
+            Self::ModelPool => "pool",
             Self::Cliproxyapi => "cliproxyapi",
             Self::CustomAnthropic => "custom-anthropic",
             Self::CustomOpenai => "custom-openai",

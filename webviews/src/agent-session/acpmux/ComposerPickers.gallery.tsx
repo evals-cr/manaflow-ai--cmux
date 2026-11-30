@@ -49,7 +49,7 @@ const directAccounts: ChatAccounts = {
         { id: "personal", name: "Personal", kind: "direct-subscription", serves: true },
         { id: "work", name: "Work API", kind: "direct-api-key", serves: true },
         { id: "codex", name: "Codex account", kind: "direct-subscription", serves: false },
-        ...["subrouter", "cliproxyapi", "custom-anthropic", "custom-openai", "local-coderouter", "cmux-router"].map(
+        ...["pool", "cliproxyapi", "custom-anthropic", "custom-openai", "local-coderouter", "cmux-router"].map(
           (kind) => ({ id: kind, name: kind, kind, serves: true }),
         ),
       ],
@@ -84,11 +84,11 @@ const claudeSnapshot: AcpmuxSnapshot = {
   isWorking: false,
   queue: [],
   canLoadOlder: false,
-  catalog: [{ id: "claude-sr2", name: "Claude Code", family: "claude-sr2", models: claudeCodeModels }],
+  catalog: [{ id: "claude-pool", name: "Claude Code", family: "claude-pool", models: claudeCodeModels }],
   summary: {
     sessionId: "gallery-claude",
-    harness: "claude-sr2",
-    family: "claude-sr2",
+    harness: "claude-pool",
+    family: "claude-pool",
     model: "claude-opus-5-5",
     turnCount: 12,
     usage: { used: 300_000, size: 1_000_000 },
@@ -226,9 +226,9 @@ function GalleryComposerPickers(props: Props) {
 /// the chat starts on Haiku's High, and `effortUnfit` names the person's Max so the chip keeps it.
 const effortUnfitCatalog: AcpmuxSnapshot["catalog"] = [
   {
-    id: "claude-sr2",
+    id: "claude-pool",
     name: "Claude Code",
-    family: "claude-sr2",
+    family: "claude-pool",
     models: claudeCodeModels,
     start: {
       model: "haiku",
@@ -247,7 +247,7 @@ function GalleryEffortUnfit({ place }: { place: "here" | "picked" | "cloud" }) {
     ...claudeSnapshot,
     origin: "local",
     catalog: effortUnfitCatalog,
-    summary: { sessionId: "", harness: "claude-sr2", turnCount: 0, cwd: NEW_CHAT_FOLDER, model: "haiku" },
+    summary: { sessionId: "", harness: "claude-pool", turnCount: 0, cwd: NEW_CHAT_FOLDER, model: "haiku" },
     ...(place === "cloud" ? { startsOnCloud: true as const } : {}),
   };
   const copy = {
@@ -269,7 +269,7 @@ function GalleryEffortUnfit({ place }: { place: "here" | "picked" | "cloud" }) {
           onMode={() => undefined}
           onEffort={() => undefined}
           showPlan
-          {...(place === "picked" ? { startLevel: { harness: "claude-sr2", value: "high" } } : {})}
+          {...(place === "picked" ? { startLevel: { harness: "claude-pool", value: "high" } } : {})}
         />
       </div>
     </ChatAccountsContext.Provider>
@@ -280,9 +280,9 @@ function GalleryEffortUnfit({ place }: { place: "here" | "picked" | "cloud" }) {
 /// chat's saved start, and New Tab's own start (`newTab`) is the chain below that pick, Opus 5.5.
 const afterChatPickCatalog: AcpmuxSnapshot["catalog"] = [
   {
-    id: "claude-sr2",
+    id: "claude-pool",
     name: "Claude Code",
-    family: "claude-sr2",
+    family: "claude-pool",
     models: claudeCodeModels,
     start: { model: "haiku", modelSource: "saved", newTab: { model: "opus", modelSource: "catalog" } },
   },
@@ -360,13 +360,13 @@ const NEW_CHAT_FOLDER = "/Users/gallery/cloud-proof";
 function GalleryNewChatPickers({ start, cloud }: NonNullable<Props["newChat"]>) {
   const [answered, setAnswered] = useState(false);
   useEffect(() => {
-    rememberStartMode("claude-sr2", NEW_CHAT_FOLDER, start);
+    rememberStartMode("claude-pool", NEW_CHAT_FOLDER, start);
     setAnswered(true);
   }, [start]);
   const snapshot: AcpmuxSnapshot = {
     ...claudeSnapshot,
     origin: "local",
-    summary: { sessionId: "", harness: "claude-sr2", turnCount: 0, cwd: NEW_CHAT_FOLDER },
+    summary: { sessionId: "", harness: "claude-pool", turnCount: 0, cwd: NEW_CHAT_FOLDER },
     ...(cloud ? { startsOnCloud: true as const } : {}),
   };
   return (

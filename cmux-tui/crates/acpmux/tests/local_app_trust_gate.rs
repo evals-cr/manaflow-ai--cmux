@@ -61,9 +61,9 @@ fn hub_with(d: &Path, policy: &str) -> Arc<Hub> {
             "fcodex": {"argv": ["python3", FAKE], "family": "codex"},
             // A launcher of acpmux's own Claude Code backend under its own family, as
             // `claude-pool` (`the pool launcher`) is configured.
-            "fsr2": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-sr2"},
+            "fsr2": {"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "family": "claude-pool"},
             // An ACP agent that only calls its family by a Claude-like name: not Claude Code.
-            "flookalike": {"argv": ["python3", FAKE], "family": "claude-sr2"},
+            "flookalike": {"argv": ["python3", FAKE], "family": "claude-pool"},
         },
         "defaultHarness": "fclaude",
         "permissionPolicy": policy,
@@ -396,7 +396,7 @@ async fn a_claude_launcher_alias_reads_claudes_own_trust() {
     // An agent that is not Claude Code gets no Claude answer from a Claude-like family name.
     let lookalike = local.new_session(&work, "flookalike").await;
     let r = app.call("acp.trust.get", json!({"cwd": work, "sessionId": lookalike})).await;
-    assert_eq!(r["result"]["family"], json!("claude-sr2"), "{r}");
+    assert_eq!(r["result"]["family"], json!("claude-pool"), "{r}");
     assert_eq!(reason(&app.prompt(&lookalike, "lookalike").await), "trust.pending");
     // A read for no chat names no agent.
     let r = app.call("acp.trust.get", json!({"cwd": work})).await;

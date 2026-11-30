@@ -455,7 +455,7 @@ fn shared_shim_of_a_gone_build_starts_claude_through_the_terminals_own_cmux() {
     );
     // A launcher like `claude-pool`: its own settings, then `exec claude`.
     write_executable(
-        &launcher.join("claude-sr2"),
+        &launcher.join("claude-pool"),
         "#!/bin/sh\nexec claude --settings '{\"env\":{\"OB_LAUNCHER\":\"pool\"}}' \"$@\"\n",
     );
     let exe_a = install_build(&root.join("build-a"), "build-a", &hook_log);
@@ -527,7 +527,7 @@ fn shared_shim_of_a_gone_build_starts_claude_through_the_terminals_own_cmux() {
         root.join("build-a/cmux-tui-hook"),
         "the older terminal's claude ran another helper"
     );
-    assert_eq!(settings["env"]["OB_LAUNCHER"], "sr2", "the launcher's own settings were dropped");
+    assert_eq!(settings["env"]["OB_LAUNCHER"], "pool", "the launcher's own settings were dropped");
     let session_start = hook_commands(&settings, "SessionStart").join("\n");
     assert!(
         session_start.contains(&exe_a.display().to_string()),

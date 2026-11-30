@@ -33,7 +33,7 @@ describe("acpmuxSend", () => {
       read(
         "acpmux send --no-wait --steer --from palette-audit --prompt-id 01a15c51 --timeout=30 claude-pool 'done' --json",
       ),
-    ).toEqual({ target: "claude-sr2", text: "done", noWait: true });
+    ).toEqual({ target: "claude-pool", text: "done", noWait: true });
     expect(read("acpmux send -q --on-permission deny --stall 0 --supersede k lane -- --not-a-flag")?.text).toBe(
       "--not-a-flag",
     );

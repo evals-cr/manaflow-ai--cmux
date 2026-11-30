@@ -55,7 +55,7 @@ pub mod harness {
     /// `ANTHROPIC_BASE_URL` is the model pool route too).
     pub const TEAM_POOL_URLS: [&str; 3] = [
         "http://cmux-lawrences-mac-mini:31415",
-        "http://cmux-lawrences-mac-mini.tail137216.ts.net:31415",
+        "http://cmux-lawrences-mac-mini.example.ts.net:31415",
         "http://100.89.225.106:31415",
     ];
 
@@ -98,7 +98,7 @@ pub mod harness {
             let exe = basename(first);
             match self {
                 Route::ModelPool => {
-                    matches!(exe.as_str(), "sr" | "subrouter")
+                    matches!(exe.as_str(), "sr" | "pool")
                         && argv.get(1..).is_some_and(|rest| rest == ["claude", "proxy"])
                 }
                 Route::Direct => exe == "claude",

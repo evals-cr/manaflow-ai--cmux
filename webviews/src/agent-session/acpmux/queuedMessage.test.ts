@@ -33,18 +33,18 @@ test("a queued agent's message reads as its provenance gives it", () => {
 
 test("acpmux's fromAgent names the sender, and a lead that only repeats it goes", () => {
   expect(queuedMessage({ text: "Rebase first", client: "acpmux", fromAgent: " claude-pool " })).toEqual({
-    name: "claude-sr2",
+    name: "claude-pool",
     text: "Rebase first",
     raw: "Rebase first",
   });
   expect(
-    queuedMessage({ text: "From claude-pool: Rebase first", client: "acpmux", fromAgent: "claude-sr2" })?.text,
+    queuedMessage({ text: "From claude-pool: Rebase first", client: "acpmux", fromAgent: "claude-pool" })?.text,
   ).toBe("Rebase first");
-  expect(queuedMessage({ text: "[claude-pool] Rebase first", client: "acpmux", fromAgent: "claude-sr2" })?.text).toBe(
+  expect(queuedMessage({ text: "[claude-pool] Rebase first", client: "acpmux", fromAgent: "claude-pool" })?.text).toBe(
     "Rebase first",
   );
   // Another name in brackets is the message's own text.
-  expect(queuedMessage({ text: "[WIP] Rebase first", client: "acpmux", fromAgent: "claude-sr2" })?.text).toBe(
+  expect(queuedMessage({ text: "[WIP] Rebase first", client: "acpmux", fromAgent: "claude-pool" })?.text).toBe(
     "[WIP] Rebase first",
   );
 });

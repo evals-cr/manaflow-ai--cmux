@@ -5,7 +5,7 @@ use crate::config::HarnessKind;
 #[test]
 fn a_claude_launcher_is_normal_whatever_the_default_and_claude_itself_takes_the_default() {
     let default = |kind, program: &str| default_for(kind, &[program.to_owned()]);
-    for launcher in ["/Users/me/.local/bin/claude-pool", "/Users/me/bin/sr", "sr2", "python3"] {
+    for launcher in ["/Users/me/.local/bin/claude-pool", "/Users/me/bin/sr", "pool", "python3"] {
         assert_eq!(default(HarnessKind::ClaudeStdio, launcher), CpuClass::Normal, "{launcher}");
     }
     for agent in [
@@ -22,7 +22,7 @@ fn a_claude_launcher_is_normal_whatever_the_default_and_claude_itself_takes_the_
     assert_eq!(default_for(HarnessKind::ClaudeStdio, &[]), DEFAULT);
     // Another protocol keeps the default: no case of a relay is known there.
     assert_eq!(default(HarnessKind::Acp, "/Users/me/.local/bin/codex"), DEFAULT);
-    assert_eq!(default(HarnessKind::Acp, "sr2"), DEFAULT);
+    assert_eq!(default(HarnessKind::Acp, "pool"), DEFAULT);
 }
 
 /// 2026-11-15: Codex's app-server at background class failed its own TLS (`UnknownIssuer`)
@@ -121,7 +121,7 @@ fn a_deadline_clause_names_the_launcher_and_the_agent_it_started() {
         threads_running: 0,
         processes: 2,
         pageins: 1800,
-        name: "sr2".to_owned(),
+        name: "pool".to_owned(),
         first_child: Some(ChildSeen {
             pid: 9120,
             name: "claude".to_owned(),

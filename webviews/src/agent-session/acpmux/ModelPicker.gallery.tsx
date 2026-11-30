@@ -313,7 +313,7 @@ const accounts: ChatAccounts = {
     accounts: [
       { id: "max", name: "Claude Max", kind: "direct-subscription" },
       { id: "api", name: "Anthropic API key", kind: "direct-api-key" },
-      { id: "subrouter", name: "subrouter", kind: "subrouter" },
+      { id: "pool", name: "pool", kind: "pool" },
     ],
     active: "max",
     scope: "chat",

@@ -1076,7 +1076,7 @@ const route = (id: string, name: string, group: string, extra: Partial<QuickFami
 });
 const familyRail = [
   route("claude", "Claude Code", "claude"),
-  route("claude-sr2", "Claude Code (pool)", "claude"),
+  route("claude-pool", "Claude Code (pool)", "claude"),
   route("claude-work", "Claude Code (work)", "claude", { launch: true, models: [] }),
   route("codex", "Codex", "openai"),
   route("codex-app-server", "Codex (app-server)", "openai"),
@@ -1087,7 +1087,7 @@ test("familyTabs: one tab per model family, its routes in rail order", async () 
   const { familyTabs } = await import("./quickModelMenuModel");
   const tabs = familyTabs(familyRail);
   expect(tabs.map((tab) => [tab.key, tab.name, tab.routes.map((entry) => entry.id)])).toEqual([
-    ["claude", "Claude Code", ["claude", "claude-sr2", "claude-work"]],
+    ["claude", "Claude Code", ["claude", "claude-pool", "claude-work"]],
     ["openai", "Codex", ["codex", "codex-app-server"]],
     ["vercel", "Vercel AI Gateway", ["vercel"]],
   ]);
@@ -1202,7 +1202,7 @@ test("familyTabs: the Gemini tab sits directly under Codex, above GitHub Copilot
 test("searchGroups: a family's routes share one heading and list a model once", async () => {
   const { searchGroups } = await import("./quickModelMenuModel");
   const found: QuickModel[] = [
-    { id: "opus", name: "Opus", family: "claude-sr2" },
+    { id: "opus", name: "Opus", family: "claude-pool" },
     { id: "opus", name: "Opus", family: "claude" },
     { id: "sol", name: "Sol", family: "codex-app-server" },
   ];
@@ -1232,7 +1232,7 @@ test("the symbols row draws one tab per family and the Account row switches its 
           current: "claude-pool-m",
           onModel() {},
           harnessPlacement: "symbols",
-          families: { current: "claude-sr2", onPick() {}, onLaunch: (id) => launched.push(id), list: familyRail },
+          families: { current: "claude-pool", onPick() {}, onLaunch: (id) => launched.push(id), list: familyRail },
         }}
       >
         Model

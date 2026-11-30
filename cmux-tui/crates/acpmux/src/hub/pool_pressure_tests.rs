@@ -59,7 +59,7 @@ fn only_background_work_sleeps_sooner_and_only_while_the_pool_sheds() {
     assert!(!sleeps_sooner(shed.as_ref(), INTERACTIVE), "person, coordinator, Chief: never");
     assert!(!sleeps_sooner(tight.as_ref(), BACKGROUND), "tight only warns");
     assert!(!sleeps_sooner(None, BACKGROUND));
-    assert!(is_claude("claude") && is_claude("claude-sr2") && !is_claude("codex"));
+    assert!(is_claude("claude") && is_claude("claude-pool") && !is_claude("codex"));
 }
 
 #[test]

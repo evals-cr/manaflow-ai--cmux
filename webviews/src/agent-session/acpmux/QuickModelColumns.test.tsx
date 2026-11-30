@@ -1177,14 +1177,14 @@ test("the account card's style: its own scrolling popover, and no rule in the me
 // bound, the card names the sign-in acpmux reports for the chat, and the harness by its own name.
 const claudeCode: QuickFamily = { ...claude, name: "Claude Code" };
 const pool: QuickFamily = {
-  id: "claude-sr2",
+  id: "claude-pool",
   name: "Claude Code (pool internal)",
   mark: "claude",
-  accountFamily: "claude-sr2",
-  models: [model("claude-sr2", "Opus", { efforts: ["low", "medium", "high"] }), model("claude-sr2", "Haiku")],
+  accountFamily: "claude-pool",
+  models: [model("claude-pool", "Opus", { efforts: ["low", "medium", "high"] }), model("claude-pool", "Haiku")],
   more: [],
 };
-const noRoutes: ChatAccountList = { accounts: [], family: "claude-sr2" };
+const noRoutes: ChatAccountList = { accounts: [], family: "claude-pool" };
 const cardWho = () => {
   const card = accountCard()!;
   return {
@@ -1196,7 +1196,7 @@ const cardWho = () => {
   };
 };
 const openCard = () => click(popup().querySelector<HTMLElement>(".acpmux-cols-profile")!);
-const onPool = { family: "claude-sr2", current: "claude-pool-Opus", signIn: "Model pool (the pool launcher)" };
+const onPool = { family: "claude-pool", current: "claude-pool-Opus", signIn: "Model pool (the pool launcher)" };
 
 test("a chat on pool names its harness, not CLI login nor the launcher's pool, and the tab under it (#63167, #66547)", async () => {
   await openMenu([claudeCode, pool, codex], "medium", undefined, { ...onPool, accounts: noRoutes });
@@ -1223,7 +1223,7 @@ for (const signIn of [
 ]) {
   test(`a chat on a launcher harness reporting ${signIn ?? "nothing"} shows the composer's default account (#66547)`, async () => {
     await openMenu([claudeCode, pool, codex], "medium", undefined, {
-      family: "claude-sr2",
+      family: "claude-pool",
       current: "claude-pool-Opus",
       accounts: noRoutes,
       ...(signIn ? { signIn } : {}),
@@ -1553,6 +1553,71 @@ test("account card hides uninstalled sibling routes like Gemini CLI under Other 
   await click(popup().querySelector<HTMLElement>(".acpmux-cols-profile")!);
   expect(accountCard()!.textContent).not.toContain("Gemini CLI");
   expect(accountCard()!.textContent).not.toContain("Not installed");
+});
+
+test("account card hides unavailable and legacy Gemini CLI routes beside Antigravity while keeping logged-in profiles", async () => {
+  const antigravity: QuickFamily = {
+    id: "antigravity",
+    name: "Antigravity",
+    mark: "gemini",
+    accountFamily: "antigravity",
+    models: [model("antigravity", "Gemini 4 Neon", { efforts: ["medium"] })],
+    more: [],
+  };
+  const geminiUnavailable: QuickFamily = {
+    id: "gemini",
+    name: "Antigravity",
+    mark: "gemini",
+    accountFamily: "gemini",
+    unavailable: true,
+    note: "Unavailable",
+    models: [],
+    more: [],
+  };
+  await openMenu([geminiUnavailable, antigravity, claude], "medium", undefined, {
+    family: "antigravity",
+    current: "antigravity-Gemini 4 Neon",
+    accounts: {
+      accounts: [{ id: "work", name: "Work", kind: "direct-subscription" }],
+      family: "antigravity",
+    },
+  });
+  await openCard();
+  const who = cardWho();
+  expect(who.name).toBe("CLI login");
+  expect(who.detail).toBe("Antigravity");
+  expect(who.rows).toContain("Work");
+  expect(who.rows).not.toContain("Antigravity");
+  expect(accountCard()!.textContent).not.toContain("Unavailable");
+});
+
+test("account card hides working legacy Gemini CLI route when Antigravity is available", async () => {
+  const antigravity: QuickFamily = {
+    id: "antigravity",
+    name: "Antigravity",
+    mark: "gemini",
+    accountFamily: "antigravity",
+    models: [model("antigravity", "Gemini 4 Neon", { efforts: ["medium"] })],
+    more: [],
+  };
+  const geminiWorking: QuickFamily = {
+    id: "gemini",
+    name: "Antigravity",
+    mark: "gemini",
+    accountFamily: "gemini",
+    models: [model("gemini", "Gemini 4 Neon", { efforts: ["medium"] })],
+    more: [],
+  };
+  await openMenu([antigravity, geminiWorking, claude], "medium", undefined, {
+    family: "antigravity",
+    current: "antigravity-Gemini 4 Neon",
+    accounts: { accounts: [], family: "antigravity" },
+  });
+  await openCard();
+  const who = cardWho();
+  expect(who.name).toBe("CLI login");
+  expect(who.detail).toBe("Antigravity");
+  expect(who.rows).not.toContain("Antigravity");
 });
 
 test("harness install/setup strip sits in the models column, not above the left rail", async () => {

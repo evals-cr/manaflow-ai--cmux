@@ -44,9 +44,7 @@ async fn start(c: &mut TestClient, meta: Value) -> Result<Value, String> {
 async fn a_bare_default_successor_of_a_named_profile_is_refused() {
     let (_hub, mut c) = setup_profiles().await;
     let tags = json!({"area": "fleet", "role": "deputy"});
-    start(&mut c, json!({"name": "dep-fleet", "harness": "fake-pool", "tags": tags}))
-        .await
-        .unwrap();
+    start(&mut c, json!({"name": "dep-fleet", "harness": "fake-pool", "tags": tags})).await.unwrap();
     // Tonight's relaunch: only area and role tags, no -m.
     for meta in [
         json!({"name": "dep-fleet-2", "tags": {"area": "fleet", "role": "deputy"}}),

@@ -378,7 +378,7 @@ async fn the_daemons_turn_values_never_reach_an_agent() {
 #[tokio::test]
 async fn a_turn_session_key_becomes_the_pool_session_header() {
     let dir = scratch("srsession", "export EDITOR=vi\n");
-    let route = "X-Subrouter-Agent: claude";
+    let route = "X-Cmux-Pool-Agent: claude";
     let turn = json!({"ANTHROPIC_API_KEY": "sk-test", "ANTHROPIC_CUSTOM_HEADERS": route,
         "SUBROUTER_SESSION_KEY": "optchat-c0eb-turn", "SUBROUTER_SESSION_HEADER": "1"});
     let bare = json!({"ANTHROPIC_API_KEY": "sk-test",
@@ -390,8 +390,8 @@ async fn a_turn_session_key_becomes_the_pool_session_header() {
     let harnesses = json!({"claude": claude(turn), "bare": claude(bare), "sub": claude(sub), "bad": claude(bad)});
     let daemon_turn = [("SUBROUTER_SESSION_KEY", "daemon-turn"), ("SUBROUTER_SESSION_HEADER", "1")];
     for (harness, want) in [
-        ("claude", json!("X-Subrouter-Agent: claude\nX-Subrouter-Session: optchat-c0eb-turn")),
-        ("bare", json!("X-Subrouter-Session: optchat-c0eb-compact")),
+        ("claude", json!("X-Cmux-Pool-Agent: claude\nX-Subrouter-Session: optchat-c0eb-turn")),
+        ("bare", json!("X-Cmux-Pool-Session: optchat-c0eb-compact")),
         ("sub", json!(route)),
         ("bad", json!(route)),
     ] {
@@ -495,7 +495,9 @@ async fn an_agent_on_another_claude_home_names_both_homes() {
     let dir = scratch("home", "export EDITOR=vi\n");
     std::fs::write(
         dir.join("home/.claude/settings.json"),
-        format!(r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#),
+        format!(
+            r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#
+        ),
     )
     .unwrap();
     std::fs::create_dir_all(dir.join("home/.chief/claude")).unwrap();
@@ -1178,7 +1180,7 @@ async fn session_info_names_host_sign_in_route_settings_and_limits() {
     let env = json!({
         "CLAUDE_CONFIG_DIR": home,
         "ANTHROPIC_AUTH_TOKEN": "status-secret-token",
-        "ANTHROPIC_BASE_URL": "http://sr2-gateway.example:4016",
+        "ANTHROPIC_BASE_URL": "http://pool-gateway.example:4016",
     });
     let profile = json!({"argv": ["python3", FAKE_CLAUDE], "kind": "claude-stdio", "env": env});
     let d = start(&dir, json!({"claude": profile}), &[]).await;
@@ -1200,7 +1202,7 @@ async fn session_info_names_host_sign_in_route_settings_and_limits() {
     // `host` means a chat on another machine to clients: a local chat's detail has none.
     assert!(info.get("host").is_none_or(Value::is_null), "{info}");
     assert_eq!(info["authSource"], "Auth token (ANTHROPIC_AUTH_TOKEN, from its profile)", "{info}");
-    assert_eq!(info["route"], "pool gateway (sr2-gateway.example:4016)", "{info}");
+    assert_eq!(info["route"], "pool gateway (pool-gateway.example:4016)", "{info}");
     let settings: Vec<&str> = info["settingsSources"]
         .as_array()
         .unwrap_or_else(|| panic!("settingsSources: {info}"))

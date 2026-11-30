@@ -9,7 +9,7 @@ fn profile(argv: &[&str], env: &[(&str, &str)]) -> HarnessProfile {
     .unwrap()
 }
 
-const GATEWAY: &str = "http://sr2-gateway.example.ts.net:4016";
+const GATEWAY: &str = "http://pool-gateway.example.ts.net:4016";
 
 fn strings(v: &[&str]) -> Vec<String> {
     v.iter().map(|s| s.to_string()).collect()
@@ -23,7 +23,7 @@ fn pool_runs_claude_on_the_gateway_never_the_launcher() {
     let pool = profile(&["/Users/l/bin/pool", "claude2"], &[]);
     assert!(is_pool(&pool.argv));
     let args = strings(&["claude2", "--autocompact", "149745", "-p"]);
-    for claude in [None, Some("/Users/l/bin/pool".to_string()), Some("claude-sr2".to_string())] {
+    for claude in [None, Some("/Users/l/bin/pool".to_string()), Some("claude-pool".to_string())] {
         let (program, out, routed) =
             pool_plan(&pool, args.clone(), claude, Some(GATEWAY.into())).unwrap();
         assert_eq!(program, "claude");
@@ -37,7 +37,7 @@ fn pool_runs_claude_on_the_gateway_never_the_launcher() {
             .unwrap();
     assert_eq!(program, "/u/.local/bin/claude");
     // The plain `claude` agent word and the `claude-pool` wrapper run the same way.
-    let plain = profile(&["sr2", "claude"], &[]);
+    let plain = profile(&["pool", "claude"], &[]);
     assert!(pool_plan(&plain, strings(&["claude", "-p"]), None, Some(GATEWAY.into())).is_ok());
     let wrapper = profile(&["/u/.local/bin/claude-pool"], &[]);
     let (_, out, _) = pool_plan(&wrapper, strings(&["-p"]), None, Some(GATEWAY.into())).unwrap();
@@ -48,11 +48,11 @@ fn pool_runs_claude_on_the_gateway_never_the_launcher() {
 /// reason, never a launch that hangs.
 #[test]
 fn pool_without_gateway_or_with_other_words_is_refused() {
-    let pool = profile(&["sr2", "claude2"], &[]);
+    let pool = profile(&["pool", "claude2"], &[]);
     let args = strings(&["claude2", "-p"]);
     let why = pool_plan(&pool, args.clone(), None, None).unwrap_err();
     assert!(why.contains(ROUTE_ENV), "{why}");
-    for argv in [&["sr2", "codex"][..], &["sr2", "claude2", "--account", "a"], &["sr2", "claudex"]]
+    for argv in [&["pool", "codex"][..], &["pool", "claude2", "--account", "a"], &["pool", "claudex"]]
     {
         let p = profile(argv, &[]);
         let args: Vec<String> = argv[1..].iter().map(|s| s.to_string()).collect();
@@ -66,11 +66,11 @@ fn pool_without_gateway_or_with_other_words_is_refused() {
 /// The route: the profile's own `pool_wire::LAUNCHER_BASE_URL_ENV` first; only an http(s) URL.
 #[test]
 fn pool_route_reads_the_profile_first() {
-    let p = profile(&["sr2", "claude2"], &[(ROUTE_ENV, " http://g:4016 ")]);
+    let p = profile(&["pool", "claude2"], &[(ROUTE_ENV, " http://g:4016 ")]);
     assert_eq!(route(&p).as_deref(), Some("http://g:4016"));
     let (_, _, routed) = pool_plan(&p, strings(&["claude2"]), None, route(&p)).unwrap();
     assert!(!routed.env.contains_key(ROUTE_ENV));
-    let bad = profile(&["sr2", "claude2"], &[(ROUTE_ENV, "g:4016")]);
+    let bad = profile(&["pool", "claude2"], &[(ROUTE_ENV, "g:4016")]);
     if std::env::var(ROUTE_ENV).is_err() {
         assert_eq!(route(&bad), None);
     }

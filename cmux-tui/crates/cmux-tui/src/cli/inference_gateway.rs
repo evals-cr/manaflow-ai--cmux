@@ -73,7 +73,7 @@ const BUSY_RETRY_AFTER_MAX_S: u64 = 10;
 /// helpers, subagents) reach the limit first, so Leo can still talk to his chats under load.
 const INTERACTIVE_RESERVE: usize = MAX_CALLS / 4;
 /// The request header naming a call's priority; sent upstream too, so the model pool reserves the same.
-const PRIORITY_HEADER: &str = "x-subrouter-priority";
+const PRIORITY_HEADER: &str = "x-cmux-pool-priority";
 /// All calls' request bodies held at once, from the first body frame until the provider call ends.
 const MAX_HELD_BYTES: usize = 64 * 1024 * 1024;
 // timeout: a WebSocket upgrade that never completes fails the connect.
@@ -1162,6 +1162,7 @@ const UPSTREAM_RETRIES: u32 = 3;
 /// The wait before each such retry: uniform in this range (ms), so calls the provider shed do not return at once.
 const UPSTREAM_RETRY_WAIT_MS: std::ops::RangeInclusive<u64> = 500..=2500;
 /// No retry starts past this much of the call's own time: past it the 529 goes to the machine, whose agent waits it out.
+// timeout: a cap on starting more retries, not on the call; past it the 529 goes to the machine, whose agent waits it out.
 const UPSTREAM_RETRY_BUDGET: Duration = Duration::from_secs(10);
 
 /// The wait before sending a call again whose provider answered `status`, after `retries` retries and `elapsed`

@@ -11,7 +11,7 @@ import { SummaryCard } from "./summary/SummaryCard";
 /** `launch`: a Claude chat as acpmux's session detail fills it from the agent's launch
  * (`session_status.rs`): an pool launcher with no limit reported yet, or an API key, whose
  * account has no plan limits, so the row is hidden. */
-type Props = { harness: "claude" | "codex" | "opencode"; overlays?: boolean; launch?: "sr2" | "api-key" };
+type Props = { harness: "claude" | "codex" | "opencode"; overlays?: boolean; launch?: "pool" | "api-key" };
 
 const details: Record<Props["harness"], { version: string; model: string; effort: string; route: string }> = {
   claude: {
@@ -64,7 +64,7 @@ function launched(launch: NonNullable<Props["launch"]>): AcpmuxSnapshot["summary
   return {
     sessionId: `gallery-claude-${launch}-status`,
     cwd: "/Users/you/src/atlas-web",
-    harness: launch === "sr2" ? "claude-sr2" : "claude",
+    harness: launch === "pool" ? "claude-pool" : "claude",
     family: "claude",
     model: "claude-opus-5-5",
     effort: "medium",
@@ -235,9 +235,9 @@ export default componentEntry<Props>({
       note: "Claude status uses the same quiet two-column card for the real harness version, route label, settings sources and the usage limits acpmux reports: each window's share used, and its reset time with time zone only when reported.",
       props: { harness: "claude" },
     },
-    "claude-sr2": {
+    "claude-pool": {
       note: "A Claude chat on the pool launcher, as acpmux fills it: the machine, the launcher's sign-in and route, the settings files in force with the autocompact window, and a plain No limit reported yet until Claude Code reports one.",
-      props: { harness: "claude", launch: "sr2" },
+      props: { harness: "claude", launch: "pool" },
     },
     "claude-api-key": {
       note: "An API key has no plan usage limits, so acpmux says the row does not apply and the card leaves it out; Routing for a direct login reads Direct.",

@@ -41,10 +41,10 @@ struct ProviderDetectionSourcesTests {
 
     static let codexConfig = "/fixture/home/.codex/config.toml"
     static let srConfig = """
-        model_provider = "subrouter"
+        model_provider = "pool"
         openai_base_url = "http://127.0.0.1:31415/v1"
 
-        [model_providers.subrouter]
+        [model_providers.pool]
         name = "Model pool"
         base_url = "http://127.0.0.1:31415/v1"
         experimental_bearer_token = "sr-secret"
@@ -94,8 +94,8 @@ struct ProviderDetectionSourcesTests {
         let config = """
             profile = "sr"
             [profiles.sr]
-            model_provider = "subrouter"
-            [model_providers.subrouter]
+            model_provider = "pool"
+            [model_providers.pool]
             experimental_bearer_token = "t"
             """
         #expect(Self.detector(files: [Self.codexConfig: config]).detectCodex().status == .signedIn)

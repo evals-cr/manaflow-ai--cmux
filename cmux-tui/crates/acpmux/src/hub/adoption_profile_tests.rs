@@ -24,8 +24,8 @@ fn config(home: &std::path::Path) -> crate::config::Config {
         "harnesses": {
             "claude": {"kind": "claude-stdio", "argv": ["claude"],
                        "env": {"CLAUDE_CONFIG_DIR": home}},
-            "claude-sr2": {"kind": "claude-stdio", "argv": ["sr2", "claude2"],
-                           "family": "claude-sr2", "env": {"CLAUDE_CONFIG_DIR": home}},
+            "claude-pool": {"kind": "claude-stdio", "argv": ["pool", "claude2"],
+                           "family": "claude-pool", "env": {"CLAUDE_CONFIG_DIR": home}},
             "codex": {"argv": ["codex-acp"]},
         },
         "defaultHarness": "claude", "store": {"mode": "memory"}
@@ -65,7 +65,7 @@ async fn the_trust_gate_finds_a_claude_pool_chats_folder() {
     std::fs::create_dir_all(transcript.parent().unwrap()).unwrap();
     std::fs::write(&transcript, format!("{}\n", json!({"type": "user", "cwd": project}))).unwrap();
     let hub = hub(&home);
-    for name in ["claude-sr2", "claude"] {
+    for name in ["claude-pool", "claude"] {
         let cwd = hub.adopted_cwd_for_trust(name, chat, false).await;
         assert_eq!(
             cwd.unwrap_or_else(|e| panic!("{name}: {}", e.message)),
@@ -83,14 +83,14 @@ fn the_holding_session_is_matched_by_its_store() {
     let home = home("held");
     let hub = hub(&home);
     let stores = store_families(&hub.config.try_read().unwrap());
-    assert_eq!(stores["claude-sr2"], "claude");
+    assert_eq!(stores["claude-pool"], "claude");
     let sessions = |metas: Vec<crate::store::SessionMeta>| -> HashMap<String, Arc<_>> {
         metas.into_iter().map(|m| (m.id.clone(), hub.make_session(m))).collect()
     };
     let id = |s: Option<Arc<crate::hub::Session>>| s.map(|s| s.id.clone());
 
-    let held = sessions(vec![meta("sr2", "claude-sr2", "claude-sr2", "n1")]);
-    assert_eq!(id(adopted_in(&held, &stores, "claude", "n1")), Some("sr2".into()));
+    let held = sessions(vec![meta("pool", "claude-pool", "claude-pool", "n1")]);
+    assert_eq!(id(adopted_in(&held, &stores, "claude", "n1")), Some("pool".into()));
     assert_eq!(id(adopted_in(&held, &stores, "codex", "n1")), None);
     assert_eq!(id(adopted_in(&held, &stores, "claude", "n2")), None);
 
@@ -117,7 +117,7 @@ fn the_open_plan_counts_a_claude_pool_profile_as_a_claude_store() {
     let homes =
         crate::adopt::HarnessHomes { claude: home.join("default"), codex: home.join("codex") };
     let profiles = crate::chats::store_profiles(&cfg, &homes);
-    let pool = profiles.iter().find(|p| p.name == "claude-sr2").expect("claude-pool adopts");
+    let pool = profiles.iter().find(|p| p.name == "claude-pool").expect("claude-pool adopts");
     assert_eq!(pool.family, "claude");
     assert_eq!(pool.claude.as_deref(), Some(home.as_path()));
     let _ = std::fs::remove_dir_all(home);

@@ -10,15 +10,15 @@ use serde_json::{Value, json};
 fn answer() -> Value {
     json!({"harnesses": {
         "claude": {"kind": "claude-stdio", "argv": ["/u/.local/bin/claude"], "family": "claude"},
-        "claude-sr2": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"], "family": "claude-sr2"},
-        "pool-acp": {"kind": "acp", "argv": ["/u/bin/some-acp"], "family": "claude-sr2"},
+        "claude-pool": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"], "family": "claude-pool"},
+        "pool-acp": {"kind": "acp", "argv": ["/u/bin/some-acp"], "family": "claude-pool"},
         "codex": {"argv": ["/x/codex-acp"], "family": "codex"},
     }, "defaultHarness": "claude"})
 }
 
 #[test]
 fn a_claude_stdio_harness_with_its_own_family_is_claude() {
-    assert_eq!(harness_family(&answer(), "claude-sr2"), Ok(Family::Claude));
+    assert_eq!(harness_family(&answer(), "claude-pool"), Ok(Family::Claude));
     assert_eq!(harness_family(&answer(), "claude"), Ok(Family::Claude));
     assert_eq!(harness_family(&answer(), "codex"), Ok(Family::Codex));
 }
@@ -30,8 +30,8 @@ fn an_acp_harness_with_an_unknown_family_stays_other() {
 
 #[test]
 fn the_gate_admits_claude_pool_as_a_claude_stdio_profile() {
-    let admitted = admit(&answer(), "claude-sr2").expect("claude-pool is admitted");
-    assert_eq!(admitted.profile, "claude-sr2");
+    let admitted = admit(&answer(), "claude-pool").expect("claude-pool is admitted");
+    assert_eq!(admitted.profile, "claude-pool");
     assert_eq!(admitted.kind, "claude-stdio");
     assert_eq!(admitted.family, Family::Claude);
 }
@@ -53,7 +53,7 @@ fn the_default_is_the_users_own_claude_cli_even_when_pool_runs() {
     assert_eq!(admitted.argv0, "/u/.local/bin/claude");
     let down = json!({"harnesses": {
         "claude": {"kind": "claude-stdio", "argv": ["/u/.local/bin/claude"]},
-        "claude-sr2": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"],
+        "claude-pool": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"],
                        "unavailable": "`pool --version` failed"},
     }});
     assert_eq!(default_harness(&down), "claude");
@@ -62,13 +62,13 @@ fn the_default_is_the_users_own_claude_cli_even_when_pool_runs() {
     let no_cli = json!({"harnesses": {
         "claude": {"kind": "claude-stdio", "argv": ["claude"],
                    "unavailable": "claude was not found on PATH"},
-        "claude-sr2": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"]},
+        "claude-pool": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"]},
     }});
     assert_eq!(default_harness(&no_cli), "claude");
     let routed = json!({"harnesses": {
         "claude": {"kind": "claude-stdio", "argv": ["/u/.local/bin/claude"]},
         "claude-cr": {"kind": "claude-stdio", "argv": ["/u/bin/coderouter", "team-route"]},
-        "claude-sr2": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"]},
+        "claude-pool": {"kind": "claude-stdio", "argv": ["/u/.local/bin/pool", "claude"]},
     }});
     assert_eq!(
         default_harness(&routed),
@@ -90,12 +90,12 @@ fn an_empty_engine_compacts_on_the_users_own_claude_cli() {
     );
     // An explicit choice still wins.
     let set = optchat_chief::engine::EngineChoice {
-        harness: Some("claude-sr2".into()),
+        harness: Some("claude-pool".into()),
         ..Default::default()
     };
     assert_eq!(
         compactor_harness_for(&answer(), None, turn, &set),
-        "claude-sr2"
+        "claude-pool"
     );
 }
 

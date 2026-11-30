@@ -1,24 +1,29 @@
 name: Cloud chat matrix (Claude, production, nightly)
 
 # scripts/cmux-next/cloud-claude-matrix.ts against production, every night: Claude in a Cloud chat for every way a
-# person signs in (the pool/CodeRouter default, a Claude Pro/Max login, an Anthropic API key, a team key) on Opus,
+# person signs in (the SR2/CodeRouter default, a Claude Pro/Max login, an Anthropic API key, a team key) on Opus,
 # Sonnet and Haiku, through a first chat, a follow-up, a turn after pause and resume, and rows running at once. Each
 # row is one cloud-journey.ts run on its own new machine, deleted by exact id; at most 3 machines at a time. A row
 # whose credential is not set here is a skip with the reason.
 #
 # Leo, 2026-11-10: "how well does it work though? Does it work across every expected possible workspace?"
 #
+# No row calls a real model: every journey runs `--model stub` (tests/fixtures/model-stub on the machine), and the
+# stub's per-request credential SHA-256 proves each sign-in route's credential reached the agent. Leo, 2026-11-30:
+# "id rather we just remove all the true calls to models cuz we've basically got a handle on what kinds of tools and
+# folders they expect at this point".
+#
 # Same trust rule as cloud-journey-prod.yml: the schedule registers from main, the scripts always come from
 # feat-cmux-next, never a pull request's head. Secrets: the production agent test account (cmux-next-cloud-journey
-# environment), the repository's CLAUDE_CODE_OAUTH_TOKEN for the subscription row, and ANTHROPIC_API_KEY when set.
+# environment) only; no model secret.
 on:
   schedule:
     - cron: "23 9 * * *"
   workflow_dispatch:
     inputs:
       auth:
-        description: comma-separated rows (pool,subscription,api-key,team-key)
-        default: pool,subscription,api-key,team-key
+        description: comma-separated rows (sr2,subscription,api-key,team-key)
+        default: sr2,subscription,api-key,team-key
       models:
         description: comma-separated models (opus,sonnet,haiku)
         default: opus,sonnet,haiku
@@ -60,9 +65,7 @@ jobs:
         env:
           CMUX_DOGFOOD_STACK_EMAIL: ${{ secrets.CMUX_DOGFOOD_STACK_EMAIL }}
           CMUX_DOGFOOD_STACK_PASSWORD: ${{ secrets.CMUX_DOGFOOD_STACK_PASSWORD }}
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AUTH: ${{ inputs.auth || 'pool,subscription,api-key,team-key' }}
+          AUTH: ${{ inputs.auth || 'sr2,subscription,api-key,team-key' }}
           MODELS: ${{ inputs.models || 'opus,sonnet,haiku' }}
         run: |
           set -uo pipefail

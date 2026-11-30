@@ -27,7 +27,7 @@ fn the_chat_profiles_autocompact_is_its_last_one() {
     fs::write(
         harnesses.join("claude-pool-pipe.toml"),
         r#"schema = 1
-id = "claude-sr2-pipe"
+id = "claude-pool-pipe"
 name = "Claude"
 protocol = "claude-stdio"
 command = "/bin/claude-coord-cap"
@@ -36,7 +36,7 @@ args = ["236663", "/bin/claude", "--autocompact", "400000", "--autocompact", "15
     )
     .unwrap();
     let config = root.path().join("config.json");
-    fs::write(&config, r#"{"defaultHarness":"claude-sr2-pipe"}"#).unwrap();
+    fs::write(&config, r#"{"defaultHarness":"claude-pool-pipe"}"#).unwrap();
     assert_eq!(
         chat_claude_autocompact_from(&config, &sources(&harnesses)).as_deref(),
         Some("157125")

@@ -18,7 +18,7 @@ pub const KEY_ENV: &str = "SUBROUTER_SESSION_KEY";
 pub const HEADER_ENV: &str = "SUBROUTER_SESSION_HEADER";
 /// Claude Code's extra request headers, one `Name: value` per line.
 pub const HEADERS_ENV: &str = "ANTHROPIC_CUSTOM_HEADERS";
-const HEADER: &str = "X-Subrouter-Session";
+const HEADER: &str = "X-Cmux-Pool-Session";
 
 /// The `ANTHROPIC_CUSTOM_HEADERS` value for a process whose final env is
 /// `get`: the existing lines (any older `pool_wire::SESSION_HEADER` line dropped)

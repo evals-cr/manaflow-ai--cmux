@@ -18,7 +18,7 @@ fn body(system: &str, first: &str, more: bool) -> serde_json::Value {
 
 #[test]
 fn the_header_is_the_gateways_session_header() {
-    assert_eq!(SESSION_HEADER, "x-subrouter-session");
+    assert_eq!(SESSION_HEADER, "x-cmux-pool-session");
 }
 
 #[test]

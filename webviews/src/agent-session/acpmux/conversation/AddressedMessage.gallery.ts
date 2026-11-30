@@ -15,7 +15,7 @@ const TYPED = "foo -> bar: rename the helper before the release branch is cut.";
 
 /// A prompt as direct.ts reads a recorded `user_message` from `client` in the chat named claude-pool.
 function recorded(text: string, minutes: number, client: string) {
-  const incoming = incomingPrompt(text, { client }, { isThisChat: (name) => name.toLowerCase() === "claude-sr2" });
+  const incoming = incomingPrompt(text, { client }, { isThisChat: (name) => name.toLowerCase() === "claude-pool" });
   return incoming?.kind === "message"
     ? user(incoming.message.text, minutes, { incoming, resend: text, untyped: true })
     : user(text, minutes);
@@ -42,9 +42,9 @@ export default agentPaneEntry({
           summary(4.5, { status: "completed" }),
         ],
         {
-          title: "claude-sr2",
+          title: "claude-pool",
           sessions: [
-            session({ sessionId: SESSION_ID, title: "claude-sr2", name: "claude-sr2" }),
+            session({ sessionId: SESSION_ID, title: "claude-pool", name: "claude-pool" }),
             session({ sessionId: "summary-panel-1", title: "summary-panel", name: "summary-panel" }),
           ],
         },

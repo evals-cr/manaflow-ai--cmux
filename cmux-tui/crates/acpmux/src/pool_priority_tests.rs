@@ -24,14 +24,13 @@ fn a_direct_anthropic_chat_sends_no_priority() {
     // The pool launcher with no base URL still reaches its gateway.
     assert_eq!(
         custom_headers(|k| plain.get(k).cloned(), true).as_deref(),
-        Some("X-Subrouter-Priority: interactive")
+        Some("X-Cmux-Pool-Priority: interactive")
     );
     // A gateway base URL gets it.
-    let pool =
-        env(&[(ENV, BACKGROUND), ("ANTHROPIC_BASE_URL", "http://sr2-gateway.example:4016/")]);
+    let pool = env(&[(ENV, BACKGROUND), ("ANTHROPIC_BASE_URL", "http://pool-gateway.example:4016/")]);
     assert_eq!(
         custom_headers(|k| pool.get(k).cloned(), false).as_deref(),
-        Some("X-Subrouter-Priority: background")
+        Some("X-Cmux-Pool-Priority: background")
     );
 }
 
@@ -83,10 +82,10 @@ fn the_priority_tag_wins_over_the_role() {
 fn appends_after_existing_lines_and_replaces_an_older_priority() {
     let got = run(&[
         (ENV, "interactive"),
-        (HEADERS_ENV, "X-Subrouter-Session: s1\nx-subrouter-priority: background"),
+        (HEADERS_ENV, "X-Cmux-Pool-Session: s1\nx-subrouter-priority: background"),
     ]);
-    assert_eq!(got.as_deref(), Some("X-Subrouter-Session: s1\nX-Subrouter-Priority: interactive"));
-    assert_eq!(run(&[(ENV, "background")]).as_deref(), Some("X-Subrouter-Priority: background"));
+    assert_eq!(got.as_deref(), Some("X-Cmux-Pool-Session: s1\nX-Subrouter-Priority: interactive"));
+    assert_eq!(run(&[(ENV, "background")]).as_deref(), Some("X-Cmux-Pool-Priority: background"));
 }
 
 #[test]

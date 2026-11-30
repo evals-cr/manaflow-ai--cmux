@@ -66,13 +66,13 @@ fn a_wrapped_agent_resumes_through_its_launcher_and_runs() {
     let launch = AgentLaunch {
         args: strings(&["--dangerously-skip-permissions"]),
         env: vec![],
-        wrapper: strings(&["sr2"]),
+        wrapper: strings(&["pool"]),
     };
     assert_eq!(
         resume_command("claude", "abc-123", Some(&launch)).as_deref(),
         Some("the pool launcher --resume abc-123 --dangerously-skip-permissions")
     );
-    let codex = AgentLaunch { args: strings(&["--yolo"]), env: vec![], wrapper: strings(&["sr2"]) };
+    let codex = AgentLaunch { args: strings(&["--yolo"]), env: vec![], wrapper: strings(&["pool"]) };
     assert_eq!(
         resume_command("codex", "s1", Some(&codex)).as_deref(),
         Some("pool codex resume s1 --yolo")

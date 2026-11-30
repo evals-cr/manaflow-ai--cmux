@@ -205,8 +205,8 @@ p0() {
 
 route_on() { # signin=route: quit the signed-out app, stop its daemon, relaunch with the signing route in its env
   [ "$signin" = route ] || return 0
-  curl -fsS -m 10 -o /dev/null "$base_url/_subrouter/ready" 2>>"$log" && note "route ready: $base_url" ||
-    note "route NOT ready: $base_url/_subrouter/ready (chat steps below may still fail signed out)"
+  curl -fsS -m 10 -o /dev/null "$base_url/_pool/ready" 2>>"$log" && note "route ready: $base_url" ||
+    note "route NOT ready: $base_url/_pool/ready (chat steps below may still fail signed out)"
   keys cmd q; sleep_s 1.5; keys cmd q; sleep_s 1
   for _ in $(seq 1 60); do ps -p "$pid" >/dev/null 2>&1 || break; sleep_s 0.5; done
   # The daemon outlives the app and keeps the env it started with: stop this run's processes (all under $work).

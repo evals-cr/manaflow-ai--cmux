@@ -51,7 +51,7 @@ fn is_pool_gateway(url: &str) -> bool {
     let rest = url.split_once("://").map_or(url.as_str(), |(_, rest)| rest);
     let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
     let host = authority.rsplit_once('@').map_or(authority, |(_, host)| host);
-    host.split('.').next().is_some_and(|label| label.starts_with("sr2-gateway"))
+    host.split('.').next().is_some_and(|label| label.starts_with("pool-gateway"))
         || host.ends_with(SR2_LOCAL_PORT)
 }
 

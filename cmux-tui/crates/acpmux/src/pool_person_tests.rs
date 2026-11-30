@@ -8,7 +8,7 @@ fn run(pairs: &[(&str, &str)], launcher: bool) -> Option<String> {
     custom_headers(|k| env.get(k).cloned(), launcher, person)
 }
 
-const GATEWAY: (&str, &str) = ("ANTHROPIC_BASE_URL", "http://sr2-gateway.tail137216.ts.net:4016");
+const GATEWAY: (&str, &str) = ("ANTHROPIC_BASE_URL", "http://pool-gateway.example:4016");
 
 #[test]
 fn a_persons_chat_on_the_gateway_asks_for_the_reserve() {
@@ -25,28 +25,28 @@ fn a_persons_chat_on_the_gateway_asks_for_the_reserve() {
 
 #[test]
 fn the_pool_launcher_gets_it_with_no_base_url() {
-    assert_eq!(run(&[(PERSON_ENV, "1")], true).as_deref(), Some("X-Subrouter-Priority: person"));
-    assert!(is_pool_launcher("sr2"));
+    assert_eq!(run(&[(PERSON_ENV, "1")], true).as_deref(), Some("X-Cmux-Pool-Priority: person"));
+    assert!(is_pool_launcher("pool"));
     assert!(is_pool_launcher("/Users/leoli/bin/pool"));
     assert!(!is_pool_launcher("claude"));
     assert!(!is_pool_launcher("/usr/local/bin/pool-helper"));
     // The app's default chat profile: argv ~/.local/bin/claude-pool, profile
     // claude-pool or claude-pool-pipe, family derived as plain `claude`.
     assert!(is_pool_launcher("/Users/leoli/.local/bin/claude-pool"));
-    assert!(is_pool_launcher("claude-sr2-pipe"));
+    assert!(is_pool_launcher("claude-pool-pipe"));
     assert!(!is_pool_launcher("claude"));
     assert!(!is_pool_launcher("claude-poolx"));
 }
 
 #[test]
 fn a_lane_never_carries_it() {
-    assert_eq!(run(&[GATEWAY, (HEADERS_ENV, "X-Subrouter-Session: k")], false), None);
+    assert_eq!(run(&[GATEWAY, (HEADERS_ENV, "X-Cmux-Pool-Session: k")], false), None);
     // One its login or profile set is dropped: only the daemon's mark asks.
     let got = run(
-        &[GATEWAY, (HEADERS_ENV, "X-Subrouter-Priority: person\nX-Subrouter-Session: k")],
+        &[GATEWAY, (HEADERS_ENV, "X-Cmux-Pool-Priority: person\nX-Subrouter-Session: k")],
         false,
     );
-    assert_eq!(got.as_deref(), Some("X-Subrouter-Session: k"));
+    assert_eq!(got.as_deref(), Some("X-Cmux-Pool-Session: k"));
     assert_eq!(run(&[(PERSON_ENV, "0")], true), None);
 }
 
@@ -58,16 +58,16 @@ fn acpmuxs_own_class_survives_on_the_gateway() {
     let env = |value: &'static str, headers: &'static str| {
         [GATEWAY, (crate::pool_priority::ENV, value), (HEADERS_ENV, headers)]
     };
-    let coord = "X-Subrouter-Session: k\nX-Subrouter-Priority: coordinator";
+    let coord = "X-Cmux-Pool-Session: k\nX-Subrouter-Priority: coordinator";
     assert_eq!(run(&env("coordinator", coord), false), None, "already right");
     assert_eq!(
-        run(&env("coordinator", "X-Subrouter-Priority: person\nX-Subrouter-Session: k"), false)
+        run(&env("coordinator", "X-Cmux-Pool-Priority: person\nX-Subrouter-Session: k"), false)
             .as_deref(),
         Some(coord),
         "a login's line gives way to acpmux's own"
     );
     assert_eq!(
-        run(&env("batch", "X-Subrouter-Priority: batch"), true),
+        run(&env("batch", "X-Cmux-Pool-Priority: batch"), true),
         None,
         "a review keeps batch through the launcher"
     );
@@ -75,7 +75,7 @@ fn acpmuxs_own_class_survives_on_the_gateway() {
     person.push((PERSON_ENV, "1"));
     assert_eq!(
         run(&person, false).as_deref(),
-        Some("X-Subrouter-Session: k\nX-Subrouter-Priority: person"),
+        Some("X-Cmux-Pool-Session: k\nX-Subrouter-Priority: person"),
         "the person's mark wins"
     );
 }

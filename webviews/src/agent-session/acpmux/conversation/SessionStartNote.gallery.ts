@@ -19,7 +19,7 @@ const start = (harness: string) => ({
 const managed = () =>
   chat([
     user("Fix the flaky sidebar test", 4),
-    row("sessionStart", 4, start("claude-sr2")),
+    row("sessionStart", 4, start("claude-pool")),
     assistant("Looking at the sidebar test first.", 3),
     summary(3, { status: "completed", durationMs: 9_000, toolCount: 1 }),
   ]);

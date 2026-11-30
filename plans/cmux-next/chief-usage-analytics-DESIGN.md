@@ -168,5 +168,5 @@ Idle cost: the page reads once when shown and when the window changes; no pollin
 ## 7. Not in v1
 
 - A paired server's Chief (needs `chief.usage.get` through the daemon).
-- Per-account (pool) attribution: the model pool does not say which account served a request.
+- Per-account (pool) attribution: the account gateway does not say which account served a request.
 - Budgets and alerts ("tell me when a day passes $20"): the ledger has what they need.

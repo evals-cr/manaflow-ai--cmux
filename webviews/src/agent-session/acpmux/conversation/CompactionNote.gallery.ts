@@ -82,7 +82,7 @@ export default agentPaneEntry({
       note: "The Claude pool hit its usage limit; acpmux moved the chat to its fallback harness.",
       snapshot: chat([
         user("Keep going on the refactor", 4),
-        row("failover", 4, { failover: { from: "claude-sr2", to: "codex" } }),
+        row("failover", 4, { failover: { from: "claude-pool", to: "codex" } }),
         assistant("Continuing the refactor from the restored context.", 3),
         summary(3, { status: "completed", durationMs: 12_000, toolCount: 0 }),
       ]),

@@ -79,7 +79,7 @@ async fn a_codex_with_no_login_on_a_lane_vm_is_refused_with_the_host_and_fix() {
     assert!(hub.spawn_profile_for(&meta, &keyed, &none).await.is_ok());
 
     // A provider of its own (a lane VM's model pool), though `codex login status` says signed out.
-    std::fs::write(home.join(".codex/config.toml"), "model_provider = \"model pool\"\n").unwrap();
+    std::fs::write(home.join(".codex/config.toml"), "model_provider = \"pool\"\n").unwrap();
     assert!(hub.spawn_profile_for(&meta, &profile(&[]), &none).await.is_ok());
     std::fs::remove_file(home.join(".codex/config.toml")).unwrap();
 

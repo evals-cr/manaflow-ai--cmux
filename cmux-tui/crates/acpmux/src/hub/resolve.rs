@@ -508,7 +508,7 @@ mod tests {
         std::fs::write(&installed, "").unwrap();
         let claude = dir.path().join("claude");
         std::os::unix::fs::symlink(&installed, &claude).unwrap();
-        let launcher = dir.path().join("sr2");
+        let launcher = dir.path().join("pool");
         std::fs::write(&launcher, "").unwrap();
         let class = |program: &Path| {
             let resolved = remote_executable(program.to_str().unwrap()).map_err(|_| "refused");

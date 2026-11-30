@@ -13,11 +13,11 @@ const API_VERSION: &str = "2023-06-01";
 /// The team model pool picks the upstream by client: a request it cannot
 /// identify as Claude Code goes to the Codex backend (and fails there), so
 /// the request says it is a Claude client. Other endpoints ignore the header.
-pub const AGENT_HEADER: (&str, &str) = ("x-subrouter-agent", "claude");
+pub const AGENT_HEADER: (&str, &str) = ("x-cmux-pool-agent", "claude");
 
 /// The team gateway's session header: a caller that names its conversation
 /// keeps it on one subscription account, so its prompt cache keeps hitting.
-pub const SESSION_HEADER: &str = "x-subrouter-session";
+pub const SESSION_HEADER: &str = "x-cmux-pool-session";
 
 /// The session key of a Messages `body` for `scope` (`chief`, `compactor`,
 /// `eval`): a hash of its system prompt, and of its first message too when
@@ -271,7 +271,7 @@ mod tests {
                 if let Some(v) = lower.strip_prefix("x-api-key:") {
                     key = line[line.len() - v.trim_start().len()..].to_owned();
                 }
-                if let Some(v) = lower.strip_prefix("x-subrouter-agent:") {
+                if let Some(v) = lower.strip_prefix("x-cmux-pool-agent:") {
                     agent = v.trim().to_owned();
                 }
                 if let Some(v) = lower.strip_prefix("content-length:") {

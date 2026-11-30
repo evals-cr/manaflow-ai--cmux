@@ -79,7 +79,7 @@ const notice = () =>
             threadId: "from:claude-pool/pr:41780",
             label: "#41780",
             new: 1,
-            from: ["claude-sr2"],
+            from: ["claude-pool"],
             promptIds: [`m-${seq}`],
             blocker: false,
             preview: "Pushed.",

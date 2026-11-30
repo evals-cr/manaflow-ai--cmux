@@ -129,7 +129,7 @@ fn w5s_only_a_mode_that_runs_everything_unasked_drops_the_asking_note() {
         assert!(note.contains("does not hold here"), "{harness} {mode}: {note}");
     }
     // A launcher profile of its own family that runs Claude Code has Claude Code's modes.
-    let pool = json!({"harness": "claude-sr2", "family": "claude-sr2", "policy": null,
+    let pool = json!({"harness": "claude-pool", "family": "claude-pool", "policy": null,
                      "agentInfo": {"name": crate::claude_stdio::AGENT_NAME},
                      "enforcement": {"policy": "ask"},
                      "modes": {"currentModeId": "bypassPermissions", "availableModes": []}});

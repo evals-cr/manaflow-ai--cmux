@@ -418,12 +418,12 @@ test("recorded identity wins over signatures, which still leave the message text
   const envelope = `Another Claude session sent a message:\n<cross-session-message from="uds:/tmp/a.sock" from-name="Leo's chat">\nFrom claude-pool: merge it.\n</cross-session-message>${NOTE}`;
   expect(incomingPrompt(envelope, adopted)).toEqual({
     kind: "message",
-    message: { name: "claude-sr2", text: "merge it.", raw: envelope },
+    message: { name: "claude-pool", text: "merge it.", raw: envelope },
   });
   // A relay from a peer machine: no provenance, the signature is all that names the sender.
   for (const [relayed, name, text] of [
     ["[lane-x] Rebased on #23838.", "lane-x", "Rebased on #23838."],
-    ["From claude-pool. Leo, furious, on nightly 3a63d6d.", "claude-sr2", "Leo, furious, on nightly 3a63d6d."],
+    ["From claude-pool. Leo, furious, on nightly 3a63d6d.", "claude-pool", "Leo, furious, on nightly 3a63d6d."],
   ] as const)
     expect(incomingPrompt(relayed, { client: "acpmux-peer#huge-blue" })).toEqual({
       kind: "message",
@@ -598,7 +598,7 @@ test("a message's closed line previews its first line of text, its spaces collap
 // 2026-10-22, showed summary-panel's report as the person's bubble.
 test("a message addressed sender first is that agent's when it names this chat or a listed sender", () => {
   const peer = { client: "acpmux-peer#01a161" };
-  const here = { isThisChat: (name: string) => name.toLowerCase() === "claude-sr2" };
+  const here = { isThisChat: (name: string) => name.toLowerCase() === "claude-pool" };
   const sent =
     "summary-panel -> claude-pool: Confirmed. On feat-cmux-next today, the overlay card is **as tall** as its content.";
   // Relayed from another machine, so its files are that machine's (#24190).
@@ -642,7 +642,7 @@ test("a message addressed sender first is that agent's when it names this chat o
 
 test("the person's arrow is their own words", () => {
   const here = {
-    isThisChat: (name: string) => name === "claude-sr2",
+    isThisChat: (name: string) => name === "claude-pool",
     isChat: (name: string) => name === "summary-panel" || name === "reviewer",
   };
   // Typed in the pane: the person's, whatever it names.
@@ -757,7 +757,7 @@ test("a turn of several agents' messages shows each under its sender, signatures
 test("a card drops a signature naming its sender that a record still has", () => {
   expect(unsigned("[agent-message-style] MERGED", "agent-message-style")).toBe("MERGED");
   expect(unsigned("[huge-blue/agent-message-style] MERGED", "agent-message-style")).toBe("MERGED");
-  expect(unsigned("From claude-pool: hi", "claude-sr2")).toBe("hi");
+  expect(unsigned("From claude-pool: hi", "claude-pool")).toBe("hi");
   expect(unsigned("[WIP] MERGED", "agent-message-style")).toBe("[WIP] MERGED");
   expect(unsigned("[lane-b] MERGED", "lane-a")).toBe("[lane-b] MERGED");
   // A sender's name and a colon, its machine's prefix on the sender or not.
@@ -1251,4 +1251,20 @@ test("a prompt tooling labeled with a kind of its own draws as a tooling line, n
   expect(incomingPrompt(text, { _meta: { provenance: { kind: "build_watch" } } })).toBeUndefined();
   expect(incomingPrompt(text, { _meta: { provenance: { kind: "user" } } })).toBeUndefined();
   expect(incomingPrompt(text, { _meta: { provenance: { kind: "subagent_resume" } } })?.kind).not.toBe("message");
+});
+
+test("a sender whose harness has no mark draws its model's maker's logo, never a guess from its name", async () => {
+  const { modelMark, senderMarkHarness } = await import("./incomingMessageCardModel");
+  // Leo, 2026-11-30, on received lines with the generic sparkle: "we might want to just show the model logo icon instead".
+  expect(modelMark("claude-opus-5-5")).toBe("claude");
+  expect(modelMark("Opus 5.5")).toBe("claude");
+  expect(modelMark("gpt-6.1-sol")).toBe("openai");
+  expect(modelMark("gemini-3-pro")).toBe("gemini");
+  expect(modelMark("openrouter/x-ai/grok-5")).toBe("grok");
+  expect(modelMark("mystery-model")).toBeUndefined();
+  expect(modelMark(undefined)).toBeUndefined();
+  expect(senderMarkHarness("codex", "claude-opus-5-5")).toBe("codex");
+  expect(senderMarkHarness(undefined, "claude-opus-5-5")).toBe("claude");
+  expect(senderMarkHarness("some-custom", "gpt-6")).toBe("openai");
+  expect(senderMarkHarness(undefined, undefined)).toBeUndefined();
 });

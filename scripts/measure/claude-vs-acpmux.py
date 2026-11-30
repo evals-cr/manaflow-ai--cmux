@@ -637,7 +637,7 @@ def main() -> int:
     p.add_argument("--mcp-runs", type=int, default=8)
     p.add_argument("--model", default="claude-opus-5-5")
     p.add_argument("--effort", default="medium")
-    p.add_argument("--harness", default="claude-sr2", help="acpmux harness profile (acpmux and gui arms)")
+    p.add_argument("--harness", default="claude-pool", help="acpmux harness profile (acpmux and gui arms)")
     p.add_argument("--claude", default=str(Path.home() / ".local/bin/claude-pool"),
                    help="the Claude Code launcher the harness profile runs (stdio and tui arms)")
     p.add_argument("--tui-cmd", nargs="+", help="the TUI command (default: --claude with the same model and effort)")

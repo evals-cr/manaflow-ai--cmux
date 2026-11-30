@@ -43,12 +43,7 @@ afterAll(async () => {
 
 const folder = "/Users/you/src/atlas";
 /// Claude Code trusts the folder, Codex knows nothing of it, no one answered in cmux.
-const claudeOnly = {
-  cwd: folder,
-  level: "unknown",
-  decided: false,
-  harnesses: { claude: "trusted", codex: "unknown" },
-};
+const claudeOnly = { cwd: folder, level: "unknown", decided: false, harnesses: { claude: "trusted", codex: "unknown" } };
 
 function reads(reply: Record<string, unknown>) {
   const sets: [string, string][] = [];
@@ -79,16 +74,16 @@ const settle = () => act(async () => {});
 test("the agent acpmux names for the chat decides its level", () => {
   const read = readTrust({ ...claudeOnly, family: "claude" })!;
   expect(read.family).toBe("claude");
-  expect(sessionTrust(read, "claude-sr2")).toBe("trusted");
+  expect(sessionTrust(read, "claude-pool")).toBe("trusted");
   // An older acpmux names none: the chat's own family, the stricter of both for an alias.
-  expect(sessionTrust(readTrust(claudeOnly)!, "claude-sr2")).toBe("unknown");
-  expect(sessionTrust(readTrust({ ...claudeOnly, family: "codex" })!, "claude-sr2")).toBe("unknown");
+  expect(sessionTrust(readTrust(claudeOnly)!, "claude-pool")).toBe("unknown");
+  expect(sessionTrust(readTrust({ ...claudeOnly, family: "codex" })!, "claude-pool")).toBe("unknown");
 });
 
 test("a claude-pool chat in a folder Claude trusts is not asked", async () => {
   window.localStorage.clear();
   const { source } = reads({ ...claudeOnly, family: "claude" });
-  await open(source, "pool-chat", "claude-sr2");
+  await open(source, "pool-chat", "claude-pool");
   await settle();
   expect(latest!.ask).toBeUndefined();
   expect(latest!.trusted).toBe(true);
@@ -110,7 +105,7 @@ test("a refusal naming no folder does not ask about a folder that reads trusted"
   window.localStorage.clear();
   const trusted = { cwd: folder, level: "trusted", decided: false, harnesses: { claude: "trusted", codex: "trusted" } };
   const { source } = reads(trusted);
-  await open(source, "prewarmed-chat", "claude-sr2");
+  await open(source, "prewarmed-chat", "claude-pool");
   await settle();
   expect(latest!.ask).toBeUndefined();
   await act(async () => {

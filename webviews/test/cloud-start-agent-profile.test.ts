@@ -9,8 +9,8 @@ import { cloudStartAgent } from "../src/agent-session/acpmux/harnessModes";
 
 test("a Mac-only Claude Code or Codex profile starts its base agent on the Cloud machine", () => {
   for (const [family, harness, runs] of [
-    ["claude-sr2", "claude-sr2", "claude"],
-    ["claude", "claude-sr2", "claude"],
+    ["claude-pool", "claude-pool", "claude"],
+    ["claude", "claude-pool", "claude"],
     [undefined, "claude-cr", "claude"],
     ["codex", "codex-acp", "codex"],
     ["codex-cr", "codex-cr", "codex"],
@@ -52,7 +52,7 @@ test("the Cloud picker lists the machine's agents only, and its set-up row opens
   const entry = (id: string, extra: Record<string, unknown> = {}) => ({ id, name: id, models: [], ...extra });
   const shown = cloudPickerEntries([
     entry("claude"),
-    entry("claude-sr2", { family: "claude" }),
+    entry("claude-pool", { family: "claude" }),
     entry("codex", { notInstalled: true, pickable: false }),
     entry("gemini"),
     entry("opencode", { unavailable: "not signed in" }),

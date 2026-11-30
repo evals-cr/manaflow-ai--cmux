@@ -7,7 +7,7 @@ import { isOpaqueName, sessionEntry, sessionTitle } from "./sessionList";
 test("names that read as ids or counters are opaque, task names are not", () => {
   for (const name of ["cloud-item-14", "optchat-sub-6b68ac4a-a26", "optchat-chief-h0me", "dispatch-019a3f2e"])
     expect(isOpaqueName(name)).toBe(true);
-  for (const name of ["session-info-drag-handles", "drain-cx-b-cloud-ios", "fix-27310-crash", "tests", "claude-sr2"])
+  for (const name of ["session-info-drag-handles", "drain-cx-b-cloud-ios", "fix-27310-crash", "tests", "claude-pool"])
     expect(isOpaqueName(name)).toBe(false);
 });
 

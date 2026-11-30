@@ -329,7 +329,7 @@ fn team_mode_keeps_the_spawn_priority_line() {
         "x-personal: 1\nX-Subrouter-Priority: background",
         false,
     );
-    assert_eq!(env[HEADERS], "X-Subrouter-Priority: background");
+    assert_eq!(env[HEADERS], "X-Cmux-Pool-Priority: background");
 }
 
 #[test]

@@ -396,8 +396,8 @@ const waitingSteerPool = () => {
     ...running,
     summary: {
       ...running.summary!,
-      harness: "claude-sr2",
-      family: "claude-sr2",
+      harness: "claude-pool",
+      family: "claude-pool",
       steering: true,
       backgroundsWork: true,
     },
@@ -436,8 +436,8 @@ const steerThenQueued = (sentNow: boolean) => {
     sessionId: "steer-send-now-queued",
     summary: {
       ...running.summary!,
-      harness: "claude-sr2",
-      family: "claude-sr2",
+      harness: "claude-pool",
+      family: "claude-pool",
       steering: true,
       backgroundsWork: true,
     },
@@ -604,13 +604,13 @@ function footerChat(mode: "default" | "full-access") {
 
 // A chat on a Claude profile acpmux lists under its own id (claude-pool), its models by id only.
 function profileIdsChat() {
-  const base = chat(finished, { harness: "claude-sr2" });
+  const base = chat(finished, { harness: "claude-pool" });
   return {
     ...base,
     catalog: [
       ...CATALOG,
       {
-        id: "claude-sr2",
+        id: "claude-pool",
         name: "Claude Code (pool)",
         models: ["claude-opus-5-5", "claude-sonnet-5-5"].map((id) => ({ id, name: id })),
       },

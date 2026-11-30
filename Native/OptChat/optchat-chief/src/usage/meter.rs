@@ -19,7 +19,7 @@ pub fn payer_provider(harness: &str, base_url: Option<&str>) -> (&'static str, &
     if platform
         || matches!(
             harness,
-            "cmux" | "cmux-router" | "claude-cr" | "codex-cr" | "claude-sr" | "claude-sr2"
+            "cmux" | "cmux-router" | "claude-cr" | "codex-cr" | "claude-sr" | "claude-pool"
         )
     {
         return ("platform", "cmux-router");

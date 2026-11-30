@@ -151,7 +151,7 @@ async fn serve(
     }
     let body: Value = serde_json::from_slice(&buf[head_end..]).unwrap_or(Value::Null);
     let model = body["model"].as_str().unwrap_or_default().to_owned();
-    let priority = header("x-subrouter-priority").unwrap_or_default();
+    let priority = header("x-cmux-pool-priority").unwrap_or_default();
     let interactive = priority == pool_priority_interactive();
     let big = !model.contains("sonnet") && !model.contains("haiku");
     let storming = storm.lock().unwrap().is_some_and(|end| tokio::time::Instant::now() < end);

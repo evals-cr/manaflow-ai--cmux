@@ -37,6 +37,12 @@ export const INSTALL_COMMANDS: Readonly<Record<string, string>> = {
   ),
   opencode: npmOrNative("opencode-ai", "curl -fsSL https://opencode.ai/install | bash", "https://opencode.ai"),
   gemini: npmOrNative("@google/gemini-cli", "brew install gemini-cli", "https://registry.npmjs.org"),
+  // Google's own Antigravity CLI installer: puts `agy` in ~/.local/bin (acpmux harness_install.rs).
+  antigravity: withNetworkRetry(
+    // l10n-allow: a shell command Install runs, never shown as text
+    "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+    { probeUrl: "https://antigravity.google" },
+  ),
 };
 
 export type HarnessRow = {
@@ -63,7 +69,7 @@ export type HarnessRow = {
 const CHIEF_FAMILY = "chief";
 /** The Chief's own Claude routes: with one configured the Chief answers through it (optchat-chief
  * `host::default_harness`), so its row is left as acpmux reports it. */
-const CHIEF_ROUTES = ["claude-cr", "claude-sr2"];
+const CHIEF_ROUTES = ["claude-cr", "claude-pool"];
 /** The harness a Chief answers through when no route is configured: the person's own Claude Code. */
 const CHIEF_AGENT = "claude";
 

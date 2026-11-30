@@ -71,13 +71,16 @@ fn the_route_is_its_name_its_gateway_or_direct() {
     assert_eq!(route_label(&none, None, None), "Direct (Anthropic)");
     let named = found(&[], &[], Some("router.example:443"));
     assert_eq!(route_label(&named, Some("Team router"), None), "Team router (router.example:443)");
-    let pool = found(&[], &[], Some("sr2-gateway.tail:4016"));
+    let pool = found(&[], &[], Some("pool-gateway.tail:4016"));
     assert_eq!(
-        route_label(&pool, None, Some("http://sr2-gateway.tail:4016")),
-        "pool gateway (sr2-gateway.tail:4016)"
+        route_label(&pool, None, Some("http://pool-gateway.tail:4016")),
+        "pool gateway (pool-gateway.tail:4016)"
     );
     let sub = found(&[], &[], Some("pool.example"));
-    assert_eq!(route_label(&sub, None, Some("https://pool.example")), "Model pool (pool.example)");
+    assert_eq!(
+        route_label(&sub, None, Some("https://pool.example")),
+        "Model pool (pool.example)"
+    );
     let api = found(&[], &[], Some("api.anthropic.com"));
     assert_eq!(
         route_label(&api, None, Some("https://api.anthropic.com")),
@@ -109,11 +112,11 @@ fn a_launcher_brings_its_own_sign_in_and_route() {
         Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
     );
     assert_eq!(
-        launcher(&argv(&["claude-sr2-pipe"])),
+        launcher(&argv(&["claude-pool-pipe"])),
         Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
     );
     // `pool` alone launches Claude only with `claude` after it.
-    assert_eq!(launcher(&argv(&["sr2", "health"])), None);
+    assert_eq!(launcher(&argv(&["pool", "health"])), None);
     assert_eq!(launcher(&argv(&["claude"])), None);
     assert_eq!(launcher(&argv(&["/opt/homebrew/bin/claude"])), None);
 }
@@ -147,7 +150,7 @@ fn plan_limits_apply_to_a_subscription_or_a_router_only() {
     ));
     assert!(has_plan_limits(
         "Auth token (ANTHROPIC_AUTH_TOKEN, from its profile)",
-        "pool gateway (sr2-gateway:4016)"
+        "pool gateway (pool-gateway:4016)"
     ));
     assert!(!has_plan_limits(
         "API key (ANTHROPIC_API_KEY, from the environment)",

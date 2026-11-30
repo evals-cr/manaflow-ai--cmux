@@ -115,7 +115,7 @@ async fn doctor_checks_a_folder_profile_only_when_enabled_and_inside_its_folder(
 #[tokio::test(flavor = "multi_thread")]
 async fn doctor_turns_a_launcher_that_takes_only_stream_json() {
     let root = temp("doctor-pool-stream-json");
-    let launcher = root.join("claude-sr2");
+    let launcher = root.join("claude-pool");
     crate::test_exec::write_executable(
         &launcher,
         r#"#!/usr/bin/env python3
@@ -145,7 +145,7 @@ print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "re
     );
     std::fs::write(&path, &text).unwrap();
     let (id, profile, meta, warnings) =
-        profiles::parse_profile_toml(&text, &path, Some("claude-sr2"), ProfileSource::UserFile)
+        profiles::parse_profile_toml(&text, &path, Some("claude-pool"), ProfileSource::UserFile)
             .unwrap();
     assert!(warnings.is_empty(), "{warnings:?}");
     assert_eq!(profile.kind, HarnessKind::ClaudeStdio);
@@ -153,7 +153,7 @@ print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "re
     cfg.harnesses.insert(id.clone(), profile);
     cfg.profile_meta.insert(id, meta);
 
-    let report = doctor(&cfg, "claude-sr2", &options(&[])).await;
+    let report = doctor(&cfg, "claude-pool", &options(&[])).await;
     let prompt = step(&report, "prompt");
     assert_eq!(prompt.status, StepStatus::Pass, "{}", report.text());
     assert_eq!(report.reply.as_deref(), Some("OK"), "{}", report.text());

@@ -42,7 +42,7 @@ function namedReport(minutes: number, sessionId: string, fromName: string) {
 
 /// Mango is the coordinator chat `coordinator-old` on studio-mac.
 const mangoSessions = (displayName?: string) => [
-  session({ sessionId: SESSION_ID, title: "claude-sr2", name: "claude-sr2" }),
+  session({ sessionId: SESSION_ID, title: "claude-pool", name: "claude-pool" }),
   session({
     sessionId: "coordinator-old-1",
     title: "coordinator-old",
@@ -76,7 +76,7 @@ function taskResult(minutes: number) {
 /// codex-lane runs on studio-mac beside two more chats; one chat there is archived (off its menu).
 const ON_STUDIO = { host: "studio-mac", hostKind: "cloud" as const };
 const studioSessions = [
-  session({ sessionId: SESSION_ID, title: "claude-sr2", name: "claude-sr2" }),
+  session({ sessionId: SESSION_ID, title: "claude-pool", name: "claude-pool" }),
   session({ sessionId: "codex-lane-1", title: "codex-lane", name: "codex-lane", harness: "codex", ...ON_STUDIO }),
   session({
     sessionId: "studio-2",
@@ -113,7 +113,7 @@ function snapshot(
   from?: string,
   last = report(3, from),
   sessions = [
-    session({ sessionId: SESSION_ID, title: "claude-sr2", name: "claude-sr2" }),
+    session({ sessionId: SESSION_ID, title: "claude-pool", name: "claude-pool" }),
     session({ sessionId: "codex-lane-1", title: "codex-lane", name: "codex-lane" }),
   ],
 ) {
@@ -125,7 +125,7 @@ function snapshot(
       last,
     ],
     {
-      title: "claude-sr2",
+      title: "claude-pool",
       sessions,
     },
   );
@@ -203,8 +203,8 @@ export default agentPaneEntry({
           summary(8.5, { status: "completed" }),
         ],
         {
-          title: "claude-sr2",
-          sessions: [session({ sessionId: SESSION_ID, title: "claude-sr2", name: "claude-sr2" })],
+          title: "claude-pool",
+          sessions: [session({ sessionId: SESSION_ID, title: "claude-pool", name: "claude-pool" })],
         },
       ),
     },

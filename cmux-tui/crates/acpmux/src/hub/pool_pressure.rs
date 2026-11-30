@@ -85,7 +85,7 @@ fn cache_path() -> Option<PathBuf> {
     }
     std::env::var_os("HOME")
         .filter(|h| !h.is_empty())
-        .map(|h| PathBuf::from(h).join(".cache/sr2-pool/health.json"))
+        .map(|h| PathBuf::from(h).join(".cache/pool-cache/health.json"))
 }
 
 /// The verdict in the file at `path` now.

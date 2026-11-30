@@ -119,7 +119,7 @@ fn launched_args(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Vec<String
     for dir in [&home, &bin, &acpmux, &harnesses, &home.join(".claude")] {
         fs::create_dir_all(dir).unwrap();
     }
-    fs::write(acpmux.join("config.json"), r#"{"defaultHarness":"claude-sr2"}"#).unwrap();
+    fs::write(acpmux.join("config.json"), r#"{"defaultHarness":"claude-pool"}"#).unwrap();
     fs::write(
         harnesses.join("claude-pool.toml"),
         "schema = 1\nid = \"claude-pool\"\nname = \"Claude (pool)\"\nprotocol = \"claude-stdio\"\n\

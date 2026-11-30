@@ -81,10 +81,10 @@ const families: QuickFamily[] = [
 const routeFamilies: QuickFamily[] = [
   families[0]!,
   {
-    id: "claude-sr2",
-    name: "claude-sr2",
+    id: "claude-pool",
+    name: "claude-pool",
     mark: "claude",
-    models: models("claude-sr2", ["Opus 5.5", "Sonnet 5.5"]),
+    models: models("claude-pool", ["Opus 5.5", "Sonnet 5.5"]),
     more: [],
   },
   families[1]!,

@@ -113,7 +113,7 @@ test("a start another chat's selection overtook is superseded, not failed", asyn
 test("the start card says an unclassified plain reason in its sentence; raw text stays under Details", async () => {
   const { startFailureView } = await import("../src/agent-session/acpmux/startFailure");
   const plain = startFailureView(translate, {
-    harness: "claude-sr2",
+    harness: "claude-pool",
     name: "Claude Code (pool internal)",
     error: "the model pool has no account free for this model right now",
   });
@@ -121,7 +121,7 @@ test("the start card says an unclassified plain reason in its sentence; raw text
     "Couldn't start Claude Code (pool internal): the model pool has no account free for this model right now",
   );
   const raw = startFailureView(translate, {
-    harness: "claude-sr2",
+    harness: "claude-pool",
     name: "Claude Code (pool internal)",
     error: "internal error: thread 'main' panicked at src/session.rs:42:5",
   });

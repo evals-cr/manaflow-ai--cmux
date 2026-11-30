@@ -54,7 +54,7 @@ test("capacity, a quit agent and a typed exit keep their own kind", () => {
 // happened, with the wait the gateway names; a deadline after the model was called stays capacity.
 test("the gateway's own deadline before calling the model is not a rate limit", () => {
   const t = translatorFor("en");
-  const pool = { name: "Claude Code (pool internal)", harness: "claude-sr2" };
+  const pool = { name: "Claude Code (pool internal)", harness: "claude-pool" };
   const stalled =
     "API Error: 503 model pool gateway had no response within 1m0s (before the upstream call); retry. This is a server-side issue, usually temporary \u2014 try again in a moment. If it persists, check your inference gateway (127.0.0.1:58741).";
   expect(failureKind(stalled, pool)).toBe("gateway-stalled");

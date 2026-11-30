@@ -41,7 +41,7 @@ trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 echo "SRR host=$(scutil --get ComputerName 2>/dev/null || hostname) macos=$(sw_vers -productVersion) harness_rev=$(git rev-parse HEAD) build=${build:-harness} model=$model"
-curl -fsS -m 10 -o /dev/null "$base_url/_subrouter/ready" || { echo "SRR FAIL rig: the route $base_url is not reachable" >&2; exit 3; }
+curl -fsS -m 10 -o /dev/null "$base_url/_pool/ready" || { echo "SRR FAIL rig: the route $base_url is not reachable" >&2; exit 3; }
 
 dl="https://downloads.claude.ai/claude-code-releases/$claude_version"
 curl -fsSL --proto '=https' -m 60 "$dl/manifest.json" -o "$tmp/claude-manifest.json" || exit 3

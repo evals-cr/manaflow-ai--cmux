@@ -49,10 +49,10 @@ fn err(r: Result<Arc<Session>, RpcError>) -> RpcError {
 /// `claude-pool/mac-ci-3`: its last name segments name it, on a `/` boundary only.
 #[test]
 fn a_sub_session_is_found_by_its_short_name() {
-    let hub = hub_with(&[("m1", "claude-pool/mac-ci-3"), ("m2", "claude-sr2"), ("m3", "x")]);
+    let hub = hub_with(&[("m1", "claude-pool/mac-ci-3"), ("m2", "claude-pool"), ("m3", "x")]);
     assert_eq!(id(hub.resolve("mac-ci-3")), "m1");
     assert_eq!(id(hub.resolve("claude-pool/mac-ci-3")), "m1");
-    assert_eq!(id(hub.resolve("claude-sr2")), "m2", "a whole name beats a prefix");
+    assert_eq!(id(hub.resolve("claude-pool")), "m2", "a whole name beats a prefix");
     let e = err(hub.resolve("ci-3"));
     assert!(e.message.starts_with("no session matches \"ci-3\""), "{}", e.message);
     assert!(e.data.is_none(), "a probe's miss lists nothing: {e:?}");

@@ -131,7 +131,7 @@ async function mount(chat: Chat) {
         ...harness.models.map((model) => ({ id: model.id, name: model.name })),
       ],
     })),
-    { id: "claude-sr2", name: "claude-sr2", family: "claude-sr2", models: chat.rows ?? PROFILE_MODELS },
+    { id: "claude-pool", name: "claude-pool", family: "claude-pool", models: chat.rows ?? PROFILE_MODELS },
   ] as Snapshot["catalog"];
   const sent: string[] = [];
   function Host() {
@@ -233,7 +233,7 @@ const shownEffort = (popup: HTMLElement) => checked(popup)[0];
 // The profile's probed Opus 5.5 row names no default level; the catalog's Opus 5.5 does (Medium).
 // Inline effort controls use the catalogued level when the model is resolved.
 test("a profile chat on the agent's default effort names the model's own level on the button", async () => {
-  await mount({ harness: "claude-sr2", family: "claude-sr2", effort: "default" });
+  await mount({ harness: "claude-pool", family: "claude-pool", effort: "default" });
   const face = modelButton().textContent ?? "";
   expect(face).toContain("Opus 5.5");
   expect(face).toContain("Medium");
@@ -241,7 +241,7 @@ test("a profile chat on the agent's default effort names the model's own level o
 });
 
 test("its inline effort control names that level and checks it", async () => {
-  await mount({ harness: "claude-sr2", family: "claude-sr2", effort: "default" });
+  await mount({ harness: "claude-pool", family: "claude-pool", effort: "default" });
   const levels = await openEffort();
   expect(shownEffort(levels)).toBe("Medium");
   expect(checked(levels)).toEqual(["Medium"]);
@@ -251,7 +251,7 @@ test("its inline effort control names that level and checks it", async () => {
 });
 
 test("a level the chat picked wins over the model's default", async () => {
-  const { sent } = await mount({ harness: "claude-sr2", family: "claude-sr2", effort: "default" });
+  const { sent } = await mount({ harness: "claude-pool", family: "claude-pool", effort: "default" });
   const levels = await openEffort();
   const high = levelRows(levels).find((row) => levelName(row) === "High")!;
   await act(async () => high.click());
@@ -274,8 +274,8 @@ test("a catalogued Claude chat on its default effort still names Medium", async 
 // checked. The alias is looked up as the release it runs.
 test("a profile chat on the alias opus, which runs Opus 5.5, names Medium and checks it", async () => {
   await mount({
-    harness: "claude-sr2",
-    family: "claude-sr2",
+    harness: "claude-pool",
+    family: "claude-pool",
     effort: "default",
     model: "opus",
     running: "claude-opus-5-5",
@@ -288,8 +288,8 @@ test("a profile chat on the alias opus, which runs Opus 5.5, names Medium and ch
 
 test("an alias row that names its release resolves the same way", async () => {
   await mount({
-    harness: "claude-sr2",
-    family: "claude-sr2",
+    harness: "claude-pool",
+    family: "claude-pool",
     effort: "default",
     model: "opus",
     rows: [
@@ -304,7 +304,7 @@ test("an alias row that names its release resolves the same way", async () => {
 });
 
 test("an alias whose release is unknown still names no level, never a guess", async () => {
-  await mount({ harness: "claude-sr2", family: "claude-sr2", effort: "default", model: "opus" });
+  await mount({ harness: "claude-pool", family: "claude-pool", effort: "default", model: "opus" });
   expect(host.querySelector(".acpmux-model-detail")).toBeNull();
 });
 
@@ -315,8 +315,8 @@ test("an alias whose release is unknown still names no level, never a guess", as
 for (const running of ["opus", "claude-opus-9-9"]) {
   test(`an alias another profile folded does not lend its level (model option ${running})`, async () => {
     await mount({
-      harness: "claude-sr2",
-      family: "claude-sr2",
+      harness: "claude-pool",
+      family: "claude-pool",
       effort: "default",
       model: "opus",
       running,
@@ -333,8 +333,8 @@ for (const running of ["opus", "claude-opus-9-9"]) {
 
 test("with that fold in place, the chat's own resolved release still names its level", async () => {
   await mount({
-    harness: "claude-sr2",
-    family: "claude-sr2",
+    harness: "claude-pool",
+    family: "claude-pool",
     effort: "default",
     model: "opus",
     running: "claude-opus-5-5",
@@ -346,6 +346,6 @@ test("with that fold in place, the chat's own resolved release still names its l
 });
 
 test("with that fold in place, a profile chat on the release itself names its level", async () => {
-  await mount({ harness: "claude-sr2", family: "claude-sr2", effort: "default", claudeOpus: true });
+  await mount({ harness: "claude-pool", family: "claude-pool", effort: "default", claudeOpus: true });
   expect(host.querySelector(".acpmux-model-detail")?.textContent).toBe("Medium");
 });

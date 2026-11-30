@@ -511,7 +511,7 @@ async fn a_send_to_a_peers_session_lands_the_attachment_on_the_peer() {
     let mut ca = client(&a, Origin::Local);
     let (shot, id) = (png(64 << 10), v7());
     let mut sent = json!({"sessionId": "b/attach-far", "prompt": [{"type": "text", "text": "see"},
-        image("leo.png", &shot)], "_meta": {"acpmux": {"promptId": id, "fromAgent": "claude-sr2"}}});
+        image("leo.png", &shot)], "_meta": {"acpmux": {"promptId": id, "fromAgent": "claude-pool"}}});
     let (reply, echoed) = ca.call_text(method::SESSION_PROMPT, sent.take()).await;
     assert!(reply.get("error").is_none(), "{reply}");
     assert_eq!(reply["result"]["peer"], "b", "{reply}");
@@ -520,7 +520,7 @@ async fn a_send_to_a_peers_session_lands_the_attachment_on_the_peer() {
     let messages = cb.user_messages(&remote).await;
     assert_eq!(messages.len(), 1, "{messages:?}");
     assert_eq!(messages[0]["images"][0]["id"], sha(&shot), "{messages:?}");
-    assert_eq!(messages[0]["_meta"]["provenance"]["fromName"], "claude-sr2", "{messages:?}");
+    assert_eq!(messages[0]["_meta"]["provenance"]["fromName"], "claude-pool", "{messages:?}");
     let read =
         ca.call("_acpmux/attachment", json!({"sessionId": "b/attach-far", "id": sha(&shot)})).await;
     assert_eq!(read["result"]["data"], b64(&shot), "{read}");

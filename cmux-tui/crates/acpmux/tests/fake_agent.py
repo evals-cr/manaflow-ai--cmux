@@ -764,11 +764,11 @@ def answer_review_threads(text):
 
 
 def upstream_priority():
-    """The X-Subrouter-Priority this process's requests carry, as Claude Code sends it: the line
+    """The X-Cmux-Pool-Priority this process's requests carry, as Claude Code sends it: the line
     in ANTHROPIC_CUSTOM_HEADERS, else the SUBROUTER_PRIORITY acpmux put in its env."""
     for line in os.environ.get("ANTHROPIC_CUSTOM_HEADERS", "").splitlines():
         name, _, value = line.partition(":")
-        if name.strip().lower() == "x-subrouter-priority":
+        if name.strip().lower() == "x-cmux-pool-priority":
             return value.strip()
     return os.environ.get("SUBROUTER_PRIORITY", "")
 
@@ -776,7 +776,7 @@ def upstream_priority():
 def upstream_turn(rid, sid, text):
     """FAKE_UPSTREAM_URL=<url>: every prompt is one Anthropic-shaped model call (POST
     <url>/v1/messages), as Claude Code makes one: the session's model (FAKE_PICKER's), its
-    X-Subrouter-Priority, and X-Fake-Session=<ACPMUX_SESSION_ID or pid>. A 200 completes the turn;
+    X-Cmux-Pool-Priority, and X-Fake-Session=<ACPMUX_SESSION_ID or pid>. A 200 completes the turn;
     a 529 (or any error) is retried FAKE_UPSTREAM_RETRIES times inside the turn, as Claude Code
     retries an overload itself, waiting the answer's Retry-After (seconds, fractions allowed) or
     FAKE_UPSTREAM_BACKOFF_MS doubling; then the turn fails as Claude Code's does, "API Error: 529
@@ -788,7 +788,7 @@ def upstream_turn(rid, sid, text):
     body = json.dumps({"model": model, "max_tokens": 16,
                        "messages": [{"role": "user", "content": text[:200]}]}).encode()
     headers = {"content-type": "application/json", "anthropic-version": "2023-06-01",
-               "x-subrouter-priority": upstream_priority(), "x-fake-session": who}
+               "x-cmux-pool-priority": upstream_priority(), "x-fake-session": who}
     retries = int(os.environ.get("FAKE_UPSTREAM_RETRIES", "0") or 0)
     backoff = int(os.environ.get("FAKE_UPSTREAM_BACKOFF_MS", "50") or 50) / 1000
     status, reply = 0, ""

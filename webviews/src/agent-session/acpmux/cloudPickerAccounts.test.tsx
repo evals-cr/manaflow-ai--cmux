@@ -93,14 +93,14 @@ const MODELS = [{ id: "opus", name: "Opus" }];
 const CATALOG: AcpmuxSnapshot["catalog"] = [
   { id: "claude", name: "Claude Code", models: MODELS },
   { id: "claude-sr", name: "Claude through the Model pool", models: MODELS },
-  { id: "claude-sr2", name: "Claude Code (pool internal)", family: "claude-sr2", icon: "claude", models: MODELS },
+  { id: "claude-pool", name: "Claude Code (pool internal)", family: "claude-pool", icon: "claude", models: MODELS },
   { id: "codex", name: "Codex", models: [] },
   { id: "codex-acp", name: "Codex (same as codex)", models: [] },
   { id: "claude-repo", name: "Claude Code (repo)", models: [], folder: { folder: "/r", state: "enabled" } },
   { id: "gemini", name: "Gemini CLI", models: [] },
   { id: "github-copilot", name: "GitHub Copilot", models: [] },
 ];
-const LOCAL_ONLY = ["claude-sr", "claude-sr2", "codex-acp", "claude-repo"];
+const LOCAL_ONLY = ["claude-sr", "claude-pool", "codex-acp", "claude-repo"];
 
 const SERVED: CloudServed = { runnableFamilies: ["claude", "codex"], families: { claude: true, codex: true } };
 
@@ -159,7 +159,7 @@ test("a Cloud chat's picker lists only the machine's agents before the host answ
 
 test("a chat on this Mac keeps its launch profiles", async () => {
   const listed = await pickerHarnesses(chat(false));
-  for (const id of ["claude-sr", "claude-sr2", "codex-acp"]) expect(listed).toContain(id);
+  for (const id of ["claude-sr", "claude-pool", "codex-acp"]) expect(listed).toContain(id);
 });
 
 test("every Cloud entry list drops local-only profiles; host-named harnesses stay", () => {

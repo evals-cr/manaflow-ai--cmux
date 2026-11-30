@@ -29,7 +29,7 @@ use crate::pool_session::HEADERS_ENV;
 /// `batch` (the pool service `internal/proxy/admission_class.go`; the
 /// gateway finds a `/compact` from the request body itself).
 pub const ENV: &str = "SUBROUTER_PRIORITY";
-const HEADER: &str = "X-Subrouter-Priority";
+const HEADER: &str = "X-Cmux-Pool-Priority";
 pub const INTERACTIVE: &str = "interactive";
 pub const BACKGROUND: &str = "background";
 

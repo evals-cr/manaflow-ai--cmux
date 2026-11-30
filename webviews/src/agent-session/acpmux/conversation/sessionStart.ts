@@ -8,14 +8,14 @@ import type { AcpmuxSessionStart } from "../model";
 import { modelIdName } from "../defaultChoice";
 
 /// pool's harness (`~/.config/cmux/harnesses/claude-pool.toml`).
-export const SR2_HARNESS = "claude-sr2";
+export const SR2_HARNESS = "claude-pool";
 
 /// Which way the chat reaches Claude: pool's gateway, or the person's own Claude Code setup (their
 /// `claude` and its settings).
-export type ClaudeRoute = "sr2" | "own";
+export type ClaudeRoute = "pool" | "own";
 
 export function routeOf(harness: string | undefined): ClaudeRoute {
-  if (harness === SR2_HARNESS) return "sr2";
+  if (harness === SR2_HARNESS) return "pool";
   return "own";
 }
 
@@ -79,12 +79,12 @@ export function sessionStartLabels(start: AcpmuxSessionStart, t: Translate): { s
   const short = [
     t("sessionStart.agent"),
     start.model ? modelIdName(start.model, t) : undefined,
-    route === "sr2" ? t("sessionStart.routeShort.pool") : undefined,
+    route === "pool" ? t("sessionStart.routeShort.pool") : undefined,
   ].filter((fact): fact is string => !!fact);
   const facts = [
     t("sessionStart.claudeCode", { version: start.version }),
     start.model,
-    route === "sr2" ? t("sessionStart.route.pool") : t("sessionStart.route.own"),
+    route === "pool" ? t("sessionStart.route.pool") : t("sessionStart.route.own"),
     start.cwd ? foldHome(start.cwd) : undefined,
   ].filter((fact): fact is string => !!fact);
   return { short: short.join(" · "), facts: facts.join(" · ") };

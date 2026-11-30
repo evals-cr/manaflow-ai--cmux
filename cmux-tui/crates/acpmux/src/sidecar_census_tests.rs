@@ -778,7 +778,7 @@ async fn a_claude_wrapper_profile_reads_claude_codes_configs() {
         cwd: cwd.clone(),
     };
     let read =
-        LaunchServers::read(&launch, "claude-sr2".into(), crate::config::HarnessKind::ClaudeStdio)
+        LaunchServers::read(&launch, "claude-pool".into(), crate::config::HarnessKind::ClaudeStdio)
             .await;
     let LaunchServers::Known { servers, .. } = read else { panic!("the configs were not read") };
     assert_eq!(
@@ -787,7 +787,7 @@ async fn a_claude_wrapper_profile_reads_claude_codes_configs() {
     );
     // An ACP profile's family still decides (its own configs, none here).
     let acp =
-        LaunchServers::read(&launch, "claude-sr2".into(), crate::config::HarnessKind::Acp).await;
+        LaunchServers::read(&launch, "claude-pool".into(), crate::config::HarnessKind::Acp).await;
     assert!(matches!(acp, LaunchServers::Known { servers, .. } if servers.is_empty()));
     let _ = std::fs::remove_dir_all(root);
 }
@@ -813,7 +813,7 @@ async fn a_launch_read_that_missed_its_budget_is_read_again() {
     // What `read` keeps when its budget passes.
     let read = |running: bool| LaunchRead {
         launch: launch.clone(),
-        family: "claude-sr2".into(),
+        family: "claude-pool".into(),
         kind: crate::config::HarnessKind::ClaudeStdio,
         running: std::sync::Arc::new(std::sync::atomic::AtomicBool::new(running)),
     };

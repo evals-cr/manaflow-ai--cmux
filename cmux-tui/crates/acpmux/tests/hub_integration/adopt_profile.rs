@@ -32,7 +32,7 @@ fn two_claude_profiles(config_dir: &std::path::Path, mode: StoreMode) -> Config 
     let mut cfg = Config {
         harnesses: BTreeMap::from([
             ("claude".to_owned(), profile(None)),
-            ("claude-sr2".to_owned(), profile(Some("claude-sr2"))),
+            ("claude-pool".to_owned(), profile(Some("claude-pool"))),
         ]),
         default_harness: Some("claude".into()),
         ..Default::default()
@@ -83,7 +83,7 @@ async fn a_restart_and_adopt_bring_a_claude_pool_chat_back_on_claude_pool() {
         .request(
             method::SESSION_NEW,
             json!({"cwd": project, "mcpServers": [],
-                   "_meta": {"acpmux": {"harness": "claude-sr2", "name": "dep-fleet"}}}),
+                   "_meta": {"acpmux": {"harness": "claude-pool", "name": "dep-fleet"}}}),
         )
         .await
         .unwrap();
@@ -103,13 +103,13 @@ async fn a_restart_and_adopt_bring_a_claude_pool_chat_back_on_claude_pool() {
     // The daemon restarts; a recovery adopts the chat by its Claude id.
     let hub = Hub::new(cfg.clone(), acpmux::store::open(&cfg.store, &state).unwrap());
     let mut c = connect(&hub, &config_dir).await;
-    for asked in ["claude", "claude-sr2"] {
+    for asked in ["claude", "claude-pool"] {
         let again = c.request(method::SESSION_NEW, adopt(asked, &chat, &project)).await;
         let again = again.unwrap_or_else(|e| panic!("adopt as {asked}: {e}"));
         assert_eq!(again["sessionId"], id.as_str(), "adopt as {asked} opens the chat's session");
     }
     assert_eq!(hub.sessions().len(), 1);
-    assert_eq!(hub.resolve(&id).unwrap().meta().harness, "claude-sr2");
+    assert_eq!(hub.resolve(&id).unwrap().meta().harness, "claude-pool");
     hub.shutdown_all().await;
     let _ = std::fs::remove_dir_all(root);
 }
@@ -133,9 +133,9 @@ async fn adopt_names_a_claude_profile_of_another_family_and_runs_on_it() {
     let store = acpmux::store::open(&cfg.store, std::path::Path::new("/nonexistent")).unwrap();
     let hub = Hub::new(cfg, store);
     let mut c = connect(&hub, &config_dir).await;
-    let s = c.request(method::SESSION_NEW, adopt("claude-sr2", &chat, &project)).await.unwrap();
+    let s = c.request(method::SESSION_NEW, adopt("claude-pool", &chat, &project)).await.unwrap();
     let meta = hub.resolve(s["sessionId"].as_str().unwrap()).unwrap().meta();
-    assert_eq!(meta.harness, "claude-sr2");
+    assert_eq!(meta.harness, "claude-pool");
     assert_eq!(meta.agent_session_id.as_deref(), Some(chat.as_str()));
     assert_eq!(meta.cwd, project);
     hub.shutdown_all().await;

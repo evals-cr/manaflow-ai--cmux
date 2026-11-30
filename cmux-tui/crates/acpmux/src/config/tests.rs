@@ -137,7 +137,7 @@ fn an_sr_without_claude_proxy_routes_claude_sr_through_the_pool_server() {
     assert_eq!(routed.kind, HarnessKind::ClaudeStdio);
     assert_eq!(routed.argv, vec!["/opt/bin/claude".to_owned()]);
     assert_eq!(routed.env["ANTHROPIC_BASE_URL"], "http://router.example:31415");
-    assert_eq!(routed.env["ANTHROPIC_CUSTOM_HEADERS"], "X-Subrouter-Agent: claude");
+    assert_eq!(routed.env["ANTHROPIC_CUSTOM_HEADERS"], "X-Cmux-Pool-Agent: claude");
     assert!(routed.env.contains_key("ANTHROPIC_AUTH_TOKEN"));
     assert_eq!(routed.fallback, None);
     assert!(!cfg.unavailable.contains_key("claude-sr"));
@@ -333,10 +333,10 @@ fn discovery_gives_claude_no_automatic_fallback() {
 /// so adopt finds its chats there; other profiles keep their family.
 #[test]
 fn a_claude_code_profile_of_its_own_family_reads_the_claude_store() {
-    let mut pool = prof(HarnessKind::ClaudeStdio, &["sr2", "claude2"]);
-    pool.family = Some("claude-sr2".into());
-    assert_eq!(derive_family("claude-sr2", &pool), "claude-sr2");
-    assert_eq!(store_family("claude-sr2", &pool), "claude");
+    let mut pool = prof(HarnessKind::ClaudeStdio, &["pool", "claude2"]);
+    pool.family = Some("claude-pool".into());
+    assert_eq!(derive_family("claude-pool", &pool), "claude-pool");
+    assert_eq!(store_family("claude-pool", &pool), "claude");
     assert_eq!(store_family("claude", &prof(HarnessKind::ClaudeStdio, &["claude"])), "claude");
     let codex = prof(HarnessKind::Acp, &["codex-acp"]);
     assert_eq!(store_family("codex", &codex), "codex");

@@ -647,15 +647,8 @@ async fn a_watched_chat_the_bridge_did_not_list_is_still_read_only() {
 fn an_agents_message_tells_the_app_how_to_answer_and_the_persons_goes_as_typed() {
     assert_eq!(with_reply_hint("hi", None, None, None, false, false, true), "hi");
     assert_eq!(with_reply_hint("hi", Some("  "), None, None, false, true, true), "hi");
-    let hinted = with_reply_hint(
-        "hi",
-        Some("cosmic-gray/claude-pool-coord"),
-        None,
-        None,
-        false,
-        false,
-        true,
-    );
+    let hinted =
+        with_reply_hint("hi", Some("cosmic-gray/claude-pool-coord"), None, None, false, false, true);
     assert!(
         hinted.starts_with(
             "From another agent (cosmic-gray/claude-pool-coord), not the person:\nhi\n\n"

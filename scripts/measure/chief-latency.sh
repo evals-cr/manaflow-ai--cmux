@@ -94,7 +94,7 @@ case "$(uname -s)" in
   *) echo "chief-latency.sh: unsupported OS $(uname -s)" >&2; exit 2 ;;
 esac
 echo "CHIEF-LAT-MACHINE $machine harness_rev=$(git rev-parse HEAD) before=$before after=${after:-none} harness=$harness model=$model effort=$effort rounds=$rounds env=${host_env[*]+"${host_env[*]}"}"
-curl -fsS -m 10 -o /dev/null "$base_url/_subrouter/ready" || { echo "CHIEF-LAT the route $base_url is not reachable from this worker" >&2; exit 1; }
+curl -fsS -m 10 -o /dev/null "$base_url/_pool/ready" || { echo "CHIEF-LAT the route $base_url is not reachable from this worker" >&2; exit 1; }
 # Ready says nothing about Claude: one tiny real request, else stop before any build.
 probe_status=0
 python3 -I Native/OptChat/optchat-chief/measure/first_turn_cost.py probe --url "$base_url" || probe_status=$?

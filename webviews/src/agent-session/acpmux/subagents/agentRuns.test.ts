@@ -47,7 +47,7 @@ describe("agentRun", () => {
       ),
     ).toEqual({ harness: "codex", effort: "xhigh", session: "wn-review-24143" });
     expect(agentRun(`acpmux run -m claude-pool/opus --host big-red "Review #24977"`)).toEqual({
-      harness: "claude-sr2",
+      harness: "claude-pool",
       model: "opus",
       host: "big-red",
       prompt: "Review #24977",

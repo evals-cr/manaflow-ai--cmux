@@ -217,7 +217,7 @@ test("a failover to the fallback harness is noted", async () => {
     record([
       ["mux", "user_message", { text: "keep going" }],
       ["mux", "turn_started", {}],
-      ["mux", "failover", { from: "claude-sr2", to: "codex", reason: "Claude AI usage limit reached", turnId: "t1" }],
+      ["mux", "failover", { from: "claude-pool", to: "codex", reason: "Claude AI usage limit reached", turnId: "t1" }],
     ]),
   );
   const { rows } = await connect(daemon);
@@ -225,7 +225,7 @@ test("a failover to the fallback harness is noted", async () => {
     rows()
       .filter((row) => row.kind === "failover")
       .map((row) => row.failover),
-  ).toEqual([{ from: "claude-sr2", to: "codex" }]);
+  ).toEqual([{ from: "claude-pool", to: "codex" }]);
 });
 
 test("token counts read as thousands", () => {

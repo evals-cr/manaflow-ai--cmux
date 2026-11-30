@@ -374,7 +374,7 @@ test("Account lists the routes that serve this chat and switches to one", async 
   const { sent, asked } = await mount({
     routes: [
       { id: "work", name: "Work Max", kind: "direct-subscription", serves: true },
-      { id: "sr", name: "Model pool", kind: "subrouter", serves: true },
+      { id: "sr", name: "Model pool", kind: "pool", serves: true },
       { id: "openai", name: "OpenAI key", kind: "custom-openai", serves: false },
     ],
     active: { routeId: "sr", scope: "chat" },
@@ -415,7 +415,7 @@ test("Account lists this harness's direct accounts and Cmux providers without un
       { id: "work", name: "Work Max", kind: "direct-subscription", serves: true },
       { id: "key", name: "Work API key", kind: "direct-api-key", serves: true },
       { id: "codex", name: "Codex account", kind: "direct-subscription", serves: false },
-      ...["subrouter", "cliproxyapi", "custom-anthropic", "custom-openai", "local-coderouter", "cmux-router"].map(
+      ...["pool", "cliproxyapi", "custom-anthropic", "custom-openai", "local-coderouter", "cmux-router"].map(
         (kind) => ({ id: kind, name: kind, kind, serves: true }),
       ),
       { id: "legacy", name: "Unbound legacy route", serves: true },
@@ -435,7 +435,7 @@ test("Account preserves the selected legacy route while hiding other unknown rou
     routes: [
       { id: "bound", name: "Selected account", serves: true },
       { id: "other", name: "Other legacy route", serves: true },
-      { id: "proxy", name: "Proxy transport", kind: "subrouter", serves: true },
+      { id: "proxy", name: "Proxy transport", kind: "pool", serves: true },
     ],
     active: { routeId: "bound", scope: "chat" },
   });
