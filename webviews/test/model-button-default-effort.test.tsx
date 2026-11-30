@@ -1,4 +1,4 @@
-// Leo 2026-10-22, on a claude-sr2 chat's model button and its Effort submenu: "this should just
+// Leo 2026-10-22, on a claude-pool chat's model button and its Effort submenu: "this should just
 // show the effort too right? and then the effort tells you what you're already currrently on?"
 // The button read "Opus 5.5" alone and no level was checked: the chat ran the agent's default
 // effort, and the profile's own model row names no default level, so it resolved to nothing. The
@@ -90,7 +90,7 @@ afterAll(async () => {
   await teardownDom(saved, { window: dom.window, scope });
 });
 
-/// A chat on Claude Code's profile `claude-sr2` (a second account's harness id the model catalog
+/// A chat on Claude Code's profile `claude-pool` (a second account's harness id the model catalog
 /// does not map): acpmux lists its models by name only, as its probe reports them.
 const PROFILE_MODELS = [
   { id: "default", name: "Default (Claude Code's choice)" },
@@ -310,7 +310,7 @@ test("an alias whose release is unknown still names no level, never a guess", as
 
 // Codex review of #24376 at 03c55364: another profile's alias is not this chat's. The catalogued
 // `claude` profile reports `opus` as Opus 5.5, so the join folds `opus` into a row whose level is
-// Medium. A claude-sr2 chat on `opus` that names no release, or one the catalog does not know, runs
+// Medium. A claude-pool chat on `opus` that names no release, or one the catalog does not know, runs
 // a model nobody here has resolved: its button names no level and its effort control checks none.
 for (const running of ["opus", "claude-opus-9-9"]) {
   test(`an alias another profile folded does not lend its level (model option ${running})`, async () => {

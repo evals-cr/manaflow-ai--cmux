@@ -15,6 +15,6 @@ import Testing
             "shell": ["family": "shell", "kind": "terminal"],
             "opencode": ["family": "opencode"],
         ]
-        #expect(AgentHarnessCenter.chiefEngines(in: harnesses) == ["claude", "claude-sr2", "codex", "opencode"])
+        #expect(AgentHarnessCenter.chiefEngines(in: harnesses) == ["claude", "claude-pool", "codex", "opencode"])
     }
 }

@@ -60,7 +60,7 @@ fn claude_limit_texts_are_limits() {
         "Claude AI usage limit reached|1760000000",
         "You have hit your usage limit for Opus.",
         "API Error: 429 rate_limit_error",
-        // claude-sr2-coord-old, 2026-11-16: 207 of 400 turns failed with this one.
+        // claude-pool-coord-old, 2026-11-16: 207 of 400 turns failed with this one.
         "API Error: Request rejected (429) · This request would exceed your account's rate limit",
     ] {
         assert!(is_limit_error(m), "{m}");
@@ -265,7 +265,7 @@ fn limits_sign_in_bad_requests_and_refusals_are_never_continued() {
     assert!(!is_refused_request("retry after 4003s"));
 }
 
-/// The SR2 gateway's own 529s (RFD 0205 §3.3, subrouter-internal#89 and #185), as Claude Code
+/// The pool gateway's own 529s (RFD 0205 §3.3, the pool service#89 and #185), as Claude Code
 /// shows them: each is a capacity wait whose time is the gateway's `retry after`, so the chat
 /// reads "Waiting for capacity, about 1m" and never the raw text.
 #[test]

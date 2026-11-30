@@ -409,7 +409,7 @@ test("Starred lists each model once when multiple routes or harnesses share the 
     },
     {
       id: "claude-sr2",
-      name: "Claude Code SR2",
+      name: "Claude Code pool",
       models: [
         { id: "claude-opus-5-5", name: "Opus 5.5" },
         { id: "claude-fable-5-2", name: "Fable 5.2" },
@@ -450,7 +450,7 @@ test("Starred prefers the running route when a later route shares a starred mode
     },
     {
       id: "claude-sr2",
-      name: "Claude Code SR2",
+      name: "Claude Code pool",
       models: [
         { id: "claude-opus-5-5", name: "Opus 5.5" },
         { id: "claude-fable-5-2", name: "Fable 5.2" },

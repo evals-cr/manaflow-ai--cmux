@@ -254,12 +254,12 @@ fn the_shims_arguments_need_the_harness_process() {
 }
 
 /// https://github.com/manaflow-ai/cmux/issues/55601: the launcher that ran the
-/// CLI by name (`sr2 claude`) is kept, so the resume goes through it.
+/// CLI by name (`the pool launcher`) is kept, so the resume goes through it.
 #[test]
 fn a_launcher_that_runs_the_cli_by_name_is_kept() {
-    let sr2 = strings(&["/Users/a/.local/bin/sr2", "claude", "--dangerously-skip-permissions"]);
-    let launch = agent_launch_from_job("claude", &sr2, &[]).unwrap();
-    assert_eq!(launch.wrapper, strings(&["/Users/a/.local/bin/sr2"]));
+    let pool = strings(&["/Users/a/.local/bin/pool", "claude", "--dangerously-skip-permissions"]);
+    let launch = agent_launch_from_job("claude", &pool, &[]).unwrap();
+    assert_eq!(launch.wrapper, strings(&["/Users/a/.local/bin/pool"]));
     assert_eq!(launch.args, strings(&["--dangerously-skip-permissions"]));
     let codex = agent_launch_from_job("codex", &strings(&["sr2", "codex", "--yolo"]), &[]).unwrap();
     assert_eq!(codex.wrapper, strings(&["sr2"]));

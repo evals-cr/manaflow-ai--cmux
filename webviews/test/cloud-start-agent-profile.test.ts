@@ -1,7 +1,7 @@
 // A Cloud machine carries Claude Code, Codex, OpenCode and pi (web/services/vms/images/agents.ts), never
 // this Mac's own harness profiles. A composer on a profile that routes Claude Code or Codex its own way
-// (claude-sr2, a ~/.config/cmux/harnesses file) sent that id to the machine, which refused the start as
-// `agent_session.harness_missing` ("Claude (SR2) isn't installed on lease-…", cmux#51731).
+// (claude-pool, a ~/.config/cmux/harnesses file) sent that id to the machine, which refused the start as
+// `agent_session.harness_missing` ("Claude (pool) isn't installed on lease-…", cmux#51731).
 import { expect, test } from "bun:test";
 
 import { cloudSendAgent } from "../src/agent-session/acpmux/cloudModePick";

@@ -1,7 +1,7 @@
 // l10n-allow-file: gallery fixtures (sample messages and replies), not shipped UI.
 // Another agent's message that `acpmux send` relayed from another machine: acpmux records only its
 // client (`acpmux-peer#…`) and its text, which names its sender and this chat first
-// ("summary-panel -> claude-sr2: …"). Each prompt here goes through the pane's own reading
+// ("summary-panel -> claude-pool: …"). Each prompt here goes through the pane's own reading
 // (incomingMessage.ts `incomingPrompt`, with this chat's name as direct.ts gives it), so the entry
 // shows what the parser makes of the recorded text: the sender's card, and the person's own
 // "foo -> bar:" left as their bubble.
@@ -10,10 +10,10 @@ import { SESSION_ID, assistant, chat, session, summary, user } from "../../../ga
 import { incomingPrompt } from "./incomingMessage";
 
 const CONFIRMED =
-  "summary-panel -> claude-sr2: Confirmed. On feat-cmux-next today, the overlay card is as tall as its content and ends 15px under its last section (the body padding). Measured over the chat and with a diff in place, at 1400px and 900px tall: a 140px card each time. 560px / 80% is only a cap for content taller than that, and the body scrolls past it. Nothing stretches it, so no fix needed. The only full-height column is the opt-in Push placement setting; the default is overlay.";
+  "summary-panel -> claude-pool: Confirmed. On feat-cmux-next today, the overlay card is as tall as its content and ends 15px under its last section (the body padding). Measured over the chat and with a diff in place, at 1400px and 900px tall: a 140px card each time. 560px / 80% is only a cap for content taller than that, and the body scrolls past it. Nothing stretches it, so no fix needed. The only full-height column is the opt-in Push placement setting; the default is overlay.";
 const TYPED = "foo -> bar: rename the helper before the release branch is cut.";
 
-/// A prompt as direct.ts reads a recorded `user_message` from `client` in the chat named claude-sr2.
+/// A prompt as direct.ts reads a recorded `user_message` from `client` in the chat named claude-pool.
 function recorded(text: string, minutes: number, client: string) {
   const incoming = incomingPrompt(text, { client }, { isThisChat: (name) => name.toLowerCase() === "claude-sr2" });
   return incoming?.kind === "message"

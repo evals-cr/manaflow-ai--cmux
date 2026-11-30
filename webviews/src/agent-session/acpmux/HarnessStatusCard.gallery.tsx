@@ -9,7 +9,7 @@ import { ImageViewer } from "./conversation/ImageViewer";
 import { SummaryCard } from "./summary/SummaryCard";
 
 /** `launch`: a Claude chat as acpmux's session detail fills it from the agent's launch
- * (`session_status.rs`): an SR2 launcher with no limit reported yet, or an API key, whose
+ * (`session_status.rs`): an pool launcher with no limit reported yet, or an API key, whose
  * account has no plan limits, so the row is hidden. */
 type Props = { harness: "claude" | "codex" | "opencode"; overlays?: boolean; launch?: "sr2" | "api-key" };
 
@@ -18,13 +18,13 @@ const details: Record<Props["harness"], { version: string; model: string; effort
     version: "2.1.309",
     model: "claude-sonnet-5-5",
     effort: "high",
-    route: "sr/subrouter · sonnet-5-5",
+    route: "sr/model pool · sonnet-5-5",
   },
   codex: {
     version: "0.163.0",
     model: "gpt-6.1-sol",
     effort: "xhigh",
-    route: "sr/subrouter · gpt-6.1-sol",
+    route: "sr/model pool · gpt-6.1-sol",
   },
   opencode: {
     version: "1.18.18",
@@ -45,10 +45,10 @@ const CLAUDE_USAGE_LIMITS = {
 
 // What acpmux's session detail sets for these launches: top-level fields, no agentInfo labels.
 const LAUNCHES = {
-  sr2: {
+  pool: {
     machine: "studio-mac",
-    authSource: "SR2 account pool (sr2 claude)",
-    route: "SR2 (sr2 claude)",
+    authSource: "pool account pool (the pool launcher)",
+    route: "pool (the pool launcher)",
     settingsSources: ["~/.claude/settings.json", "~/src/atlas-web/.claude/settings.json", "autocompact at 400K"],
   },
   "api-key": {
@@ -236,7 +236,7 @@ export default componentEntry<Props>({
       props: { harness: "claude" },
     },
     "claude-sr2": {
-      note: "A Claude chat on the SR2 launcher, as acpmux fills it: the machine, the launcher's sign-in and route, the settings files in force with the autocompact window, and a plain No limit reported yet until Claude Code reports one.",
+      note: "A Claude chat on the pool launcher, as acpmux fills it: the machine, the launcher's sign-in and route, the settings files in force with the autocompact window, and a plain No limit reported yet until Claude Code reports one.",
       props: { harness: "claude", launch: "sr2" },
     },
     "claude-api-key": {

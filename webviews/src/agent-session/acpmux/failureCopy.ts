@@ -93,7 +93,7 @@ function saysRateLimited(message: string): boolean {
   return isUpstreamCapacity(message) || isUpstreamAccountLimit(message) || RATE_WORDS.test(message);
 }
 
-/// The sr2 gateway hit its own first-byte deadline before calling the model (subrouter `first_byte_deadline.go`: "subrouter gateway had no response within 1m0s (before the upstream call); retry"). It is a 503 `overloaded_error`, so the card wrongly said "rate limited or out of capacity" while the gateway was stuck (cmux#57823: failover moves queued behind one lock). The wait time is the capture.
+/// The pool gateway hit its own first-byte deadline before calling the model (model pool `first_byte_deadline.go`: "model pool gateway had no response within 1m0s (before the upstream call); retry"). It is a 503 `overloaded_error`, so the card wrongly said "rate limited or out of capacity" while the gateway was stuck (cmux#57823: failover moves queued behind one lock). The wait time is the capture.
 const GATEWAY_STALLED = /gateway had no response within (\d[\dhms.]*)\s*\(before the upstream call\)/i;
 const UNREACHABLE =
   /ECONNREFUSED|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|ECONNRESET|EHOSTUNREACH|fetch failed|socket hang up|connection (?:refused|reset|closed|error)|could not (?:connect|resolve)|network (?:error|is unreachable)|\bunreachable\b|timed out/i;

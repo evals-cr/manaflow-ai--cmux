@@ -19,7 +19,7 @@
 # ref's numbers (a baseline). after= equal to before= is an A/A run: the
 # noise floor of this harness.
 # base_url= is a Claude route that needs no credential (a router that signs
-# requests itself, SR2 http://100.120.48.119:4016); Claude Code gets only that
+# requests itself, pool http://100.120.48.119:4016); Claude Code gets only that
 # base URL and a placeholder key, so no credential reaches the worker.
 # env=KEY=VALUE (repeatable; KEY is OPTCHAT_*, CHIEF_* or MUX_*) goes to the
 # host on both sides.

@@ -1,5 +1,5 @@
 //! Adopt reads a Claude Code profile's chats from Claude's store, whatever family the profile
-//! declares (`claude-sr2`), and opens the session holding a chat only when its store is known
+//! declares (`claude-pool`), and opens the session holding a chat only when its store is known
 //! to be the asked one.
 
 use super::super::Hub;
@@ -17,7 +17,7 @@ fn home(name: &str) -> PathBuf {
     home
 }
 
-/// `claude` and `claude-sr2` (a Claude Code profile of its own family) over one Claude store,
+/// `claude` and `claude-pool` (a Claude Code profile of its own family) over one Claude store,
 /// and a Codex profile.
 fn config(home: &std::path::Path) -> crate::config::Config {
     serde_json::from_value(json!({
@@ -54,9 +54,9 @@ fn meta(id: &str, harness: &str, family: &str, native: &str) -> crate::store::Se
 }
 
 /// Red on the base: the folder-trust gate resolved an adopt that names no `cwd` with the
-/// profile name as the family, and `claude-sr2` was "not supported".
+/// profile name as the family, and `claude-pool` was "not supported".
 #[tokio::test]
-async fn the_trust_gate_finds_a_claude_sr2_chats_folder() {
+async fn the_trust_gate_finds_a_claude_pool_chats_folder() {
     let home = home("trust");
     let project = home.join("project");
     std::fs::create_dir_all(&project).unwrap();
@@ -108,17 +108,17 @@ fn the_holding_session_is_matched_by_its_store() {
 }
 
 /// Red on the base: the chat list's open plan offered only profiles of the `claude` family, so a
-/// machine whose Claude Code runs on `claude-sr2` alone could not adopt from its store.
+/// machine whose Claude Code runs on `claude-pool` alone could not adopt from its store.
 #[test]
-fn the_open_plan_counts_a_claude_sr2_profile_as_a_claude_store() {
+fn the_open_plan_counts_a_claude_pool_profile_as_a_claude_store() {
     let home = home("open");
     let mut cfg = config(&home);
     cfg.harnesses.remove("claude");
     let homes =
         crate::adopt::HarnessHomes { claude: home.join("default"), codex: home.join("codex") };
     let profiles = crate::chats::store_profiles(&cfg, &homes);
-    let sr2 = profiles.iter().find(|p| p.name == "claude-sr2").expect("claude-sr2 adopts");
-    assert_eq!(sr2.family, "claude");
-    assert_eq!(sr2.claude.as_deref(), Some(home.as_path()));
+    let pool = profiles.iter().find(|p| p.name == "claude-sr2").expect("claude-pool adopts");
+    assert_eq!(pool.family, "claude");
+    assert_eq!(pool.claude.as_deref(), Some(home.as_path()));
     let _ = std::fs::remove_dir_all(home);
 }

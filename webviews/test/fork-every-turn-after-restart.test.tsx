@@ -1,7 +1,7 @@
 // l10n-allow-file: test fixture prompts and replies, not shipped UI.
 //
 // Leo, 2026-11-11: "why are only some chats forkable". His Claude Code chat runs a profile under its
-// own family name (`claude-sr2`), and the pane read "forks every turn" from the family alone
+// own family name (`claude-pool`), and the pane read "forks every turn" from the family alone
 // (`claude` or `codex`), so after a restart, reloading the chat from its history, only the latest
 // message offered Fork and none offered Edit. acpmux forks such a chat through any completed turn
 // (its harness is Claude Code: `config::turn_cut`, by kind). It now says so on the chat's row
@@ -27,7 +27,7 @@ import { TurnActionsContext, type TurnActions } from "../src/agent-session/acpmu
 import { UserBubble } from "../src/agent-session/acpmux/conversation/UserBubble";
 
 const START = Date.UTC(2026, 10, 11, 9, 0, 0);
-const CHAT = "sr2-chat";
+const CHAT = "pool-chat";
 const scope = globalThis as Record<string, unknown>;
 const saved = new Map<string, unknown>();
 let dom: JSDOM | undefined;

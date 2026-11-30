@@ -899,7 +899,7 @@ async fn deny_all_in_config_holds_on_every_chat_from_startup() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// claude-sr2, 2026-10-25 (item L): "acpmux refuses read-only reviews it should allow": a
+/// claude-pool, 2026-10-25 (item L): "acpmux refuses read-only reviews it should allow": a
 /// reviewer started from an agent's shell with `acpmux new -m codex --mode read-only` was refused
 /// on the unix socket, because the start gate knew only the Web table's asking modes, which list
 /// no Codex mode. The Codex bridge's `ask` asks before every change and its `read-only` only
@@ -1243,7 +1243,7 @@ async fn a_set_to_the_mode_a_chat_already_runs_needs_no_person() {
 const FAKE_AUTO: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_claude_auto.py");
 
 /// A Claude Code launcher profile on acpmux's own Claude Code backend that names its own family,
-/// as `claude-sr2` (`sr2 claude`) does, running a Claude Code that runs every tool without asking
+/// as `claude-pool` (`the pool launcher`) does, running a Claude Code that runs every tool without asking
 /// (`fake_claude_auto.py`: Claude Code's `auto`, or a call its settings allow). It logs each call
 /// to `log`.
 fn launcher_profile(log: &Path) -> acpmux::config::HarnessProfile {
@@ -1539,7 +1539,7 @@ fn auto_tools(calls: &Value) -> Value {
     json!([{"type": "text", "text": format!("auto-tools: {calls}")}])
 }
 
-/// W5-L: a chat on a `claude-sr2` profile under deny-all or review ran a `touch` and a Write with
+/// W5-L: a chat on a `claude-pool` profile under deny-all or review ran a `touch` and a Write with
 /// no prompt and no deny: the profile's own family hid Claude Code's asking mode from the policy
 /// tables, the chat stayed in `auto`, and the daemon only warned. A policy is now held whatever
 /// the harness's mode: every tool call the harness makes passes acpmux's PreToolUse gate, which

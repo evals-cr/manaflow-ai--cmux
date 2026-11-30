@@ -1,5 +1,5 @@
 //! Files sent with a message between sessions (`acpmux send --attach FILE`, `src/attach.rs`;
-//! claude-sr2 scp'd Leo's screenshots to big-red one at a time on 2026-10-25). The receiving
+//! claude-pool scp'd Leo's screenshots to big-red one at a time on 2026-10-25). The receiving
 //! daemon saves each owner-only in the session's uploads, an image reaches the agent and the
 //! transcript as an image, a peer's session gets it over the link, and files past the old caps,
 //! the names, a retried delivery and a held one are checked.

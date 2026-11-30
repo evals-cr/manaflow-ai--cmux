@@ -568,7 +568,7 @@ fn auto_passes_over_a_host_without_the_chats_harness() {
     assert_eq!(w.skipped.len(), 1);
     assert_eq!(w.skipped[0].0, "fs-lane");
     assert!(
-        w.skipped[0].1.contains("agent \"claude-sr2\" is not configured there"),
+        w.skipped[0].1.contains("agent \"claude-pool\" is not configured there"),
         "{:?}",
         w.skipped
     );
@@ -581,7 +581,7 @@ fn auto_passes_over_a_host_without_the_chats_harness() {
 /// The about script's fourth line is `acpmux harness list --json`: its ids are the harnesses.
 #[test]
 fn about_reads_the_targets_harness_ids() {
-    let out = "/home/cmux\n{\"socket\":\"/home/cmux/.acpmux/acpmux.sock\"}\n1024\n{\"diagnostics\":[],\"harnesses\":[{\"id\":\"claude\"},{\"id\":\"claude-sr2\"}]}\n";
+    let out = "/home/cmux\n{\"socket\":\"/home/cmux/.acpmux/acpmux.sock\"}\n1024\n{\"diagnostics\":[],\"harnesses\":[{\"id\":\"claude\"},{\"id\":\"claude-pool\"}]}\n";
     let r = parse_about(out).unwrap();
     assert_eq!(r.disk_free, Some(1024 * 1024));
     assert_eq!(r.harnesses.as_deref(), Some(&["claude".to_owned(), "claude-sr2".to_owned()][..]));

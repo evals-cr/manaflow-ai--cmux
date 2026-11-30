@@ -1,10 +1,10 @@
-//! A launcher profile of Claude Code (`claude-sr2`: `sr2 claude`, kind `claude-stdio`, its own
+//! A launcher profile of Claude Code (`claude-pool`: `the pool launcher`, kind `claude-stdio`, its own
 //! family so it stays out of the default Claude row) runs Claude Code with Claude Code's modes.
 //! A client that is not the person (the CLI outside any chat, an agent) may start or move it into
 //! a mode that asks (`default`, `plan`) as it may on `claude`, and Claude Code's own Auto under a
 //! level that covers it (here `standard`, whose plain start is Auto); a mode that does not ask and
 //! the level does not cover (`acceptEdits`, `bypassPermissions`) still needs the person
-//! (`hub/start_gate.rs`, `hub/person.rs`). Bench round 5, row 9: `acpmux new -m claude-sr2 --mode default` was refused
+//! (`hub/start_gate.rs`, `hub/person.rs`). Bench round 5, row 9: `acpmux new -m claude-pool --mode default` was refused
 //! with "mode default does not ask before it acts". From a remote (Web) connection the launcher
 //! profile gets exactly Claude's remote set, and a family with no reviewed row fails closed.
 
@@ -31,7 +31,7 @@ const FAKE_AGENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_agent.
 mod launcher_modes {
     use super::*;
 
-    /// `claude` and the launcher profile `claude-sr2` run the same Claude Code stand-in. The person's
+    /// `claude` and the launcher profile `claude-pool` run the same Claude Code stand-in. The person's
     /// start level is `standard` (Claude Code's own start mode), so no start reaches full access by
     /// the person's rule.
     fn hub() -> Arc<Hub> {
@@ -342,10 +342,10 @@ mod launcher_modes {
             };
             starts.push(outcome);
         }
-        assert_eq!(starts[0], starts[1], "claude-sr2 starts from the Web as claude does");
+        assert_eq!(starts[0], starts[1], "claude-pool starts from the Web as claude does");
         // A chat the unix socket started is local: the Web may not control a local Claude Code
         // chat on any mode (D13, `remote.local_claude_session`: it runs with the Mac's Claude
-        // permissions). `claude-sr2` gets the same answer as `claude` for every mode.
+        // permissions). `claude-pool` gets the same answer as `claude` for every mode.
         let mut answers = Vec::new();
         for harness in ["claude", "claude-sr2"] {
             let r = cli
@@ -373,7 +373,7 @@ mod launcher_modes {
             }
             answers.push(answer);
         }
-        assert_eq!(answers[0], answers[1], "claude-sr2 answers the Web as claude does");
+        assert_eq!(answers[0], answers[1], "claude-pool answers the Web as claude does");
         hub.shutdown_all().await;
         let _ = std::fs::remove_dir_all(&d);
     }

@@ -18,7 +18,7 @@ const galleryAccounts: ChatAccounts = {
   set: async () => undefined,
 };
 
-/** `claude`: Leo's started claude-sr2 chat (2026-10-21), whose model menu listed nine models. */
+/** `claude`: Leo's started claude-pool chat (2026-10-21), whose model menu listed nine models. */
 /** `managed`: acpmux answered `"fullAccess": "managed"` (MDM keeps full access off, #23322). */
 /** `unlisted`: acpmux has not answered with its harnesses yet; the bundled catalog is the menu. */
 type Props = {
@@ -61,7 +61,7 @@ const directAccounts: ChatAccounts = {
 
 /// Claude Code's model list as Leo's chat reported it: its aliases named as the releases they run,
 /// its 1M and plan modes, and Fable 5.1 pinned. The chat runs the pinned release claude-opus-5-5
-/// on claude-sr2, a Claude Code profile the model catalog does not map; Claude Code's `opus` is the
+/// on claude-pool, a Claude Code profile the model catalog does not map; Claude Code's `opus` is the
 /// same model, so the menu lists it once.
 const claudeCodeModels = [
   { id: "default", name: "Default (recommended)" },
@@ -852,7 +852,7 @@ export default componentEntry<Props>({
       play: effortPick,
     },
     "claude-model-menu": {
-      note: "Leo's started claude-sr2 chat (2026-10-21; nine numbered rows, Opus 5.5 twice): the menu lists four models, Opus 5.5 once and checked; Effort names Medium, Account names CLI login, Fast mode names Off, and the rest are under More models.",
+      note: "Leo's started claude-pool chat (2026-10-21; nine numbered rows, Opus 5.5 twice): the menu lists four models, Opus 5.5 once and checked; Effort names Medium, Account names CLI login, Fast mode names Off, and the rest are under More models.",
       props: { menu: true, claude: true },
       play: openModel,
     },

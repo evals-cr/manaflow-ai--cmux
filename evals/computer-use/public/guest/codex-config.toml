@@ -7,7 +7,7 @@ approval_policy = "never"
 sandbox_mode = "danger-full-access"
 
 [model_providers.subrouter]
-name = "Team Subrouter"
+name = "Team model pool"
 base_url = "http://100.89.225.106:31415/v1"
 wire_api = "responses"
 requires_openai_auth = false

@@ -8,7 +8,7 @@ fn run(pairs: &[(&str, &str)]) -> Option<String> {
 }
 
 #[test]
-fn sr2_route_gets_labels_and_keeps_other_lines() {
+fn pool_route_gets_labels_and_keeps_other_lines() {
     let got = run(&[
         ("ANTHROPIC_BASE_URL", "http://sr2-gateway.tail137216.ts.net:4016"),
         ("ACPMUX_SESSION_NAME", "optchat-sub-2e448bc2-a444"),
@@ -49,15 +49,15 @@ fn a_value_never_adds_a_header_line() {
 
 #[test]
 fn gateway_detection() {
-    assert!(is_sr2_gateway("http://sr2-gateway.tail137216.ts.net:4016"));
-    assert!(is_sr2_gateway("http://100.89.1.2:4016/v1"));
-    assert!(!is_sr2_gateway("https://api.anthropic.com"));
-    assert!(!is_sr2_gateway("http://127.0.0.1:1"));
-    assert!(!is_sr2_gateway("http://cmux-lawrences-mac-mini:31415"));
+    assert!(is_pool_gateway("http://sr2-gateway.tail137216.ts.net:4016"));
+    assert!(is_pool_gateway("http://100.89.1.2:4016/v1"));
+    assert!(!is_pool_gateway("https://api.anthropic.com"));
+    assert!(!is_pool_gateway("http://127.0.0.1:1"));
+    assert!(!is_pool_gateway("http://cmux-lawrences-mac-mini:31415"));
     // The lane VM's model front relays only to the gateway.
-    assert!(is_sr2_gateway("http://127.0.0.1:4026"));
-    assert!(is_sr2_gateway("http://localhost:4026/"));
-    assert!(!is_sr2_gateway("http://10.0.0.5:4026"));
+    assert!(is_pool_gateway("http://127.0.0.1:4026"));
+    assert!(is_pool_gateway("http://localhost:4026/"));
+    assert!(!is_pool_gateway("http://10.0.0.5:4026"));
 }
 
 #[test]

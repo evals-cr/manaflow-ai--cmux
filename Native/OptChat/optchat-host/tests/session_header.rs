@@ -1,5 +1,5 @@
 //! Raw Messages API callers name their conversation to the team gateway
-//! (`X-Subrouter-Session`), so the gateway keeps it on one account and its
+//! (`pool_wire::SESSION_HEADER`), so the gateway keeps it on one account and its
 //! prompt cache keeps hitting (Oct 29: without a session id, 5-18 of 70 later
 //! Chief turns per run were sent to another account and re-wrote their whole
 //! prefix).

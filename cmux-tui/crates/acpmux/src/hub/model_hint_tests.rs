@@ -22,9 +22,9 @@ fn claude_model_shapes() {
 
 #[test]
 fn harness_profile_gets_no_claude_model_suggestion() {
-    let err = "unknown harness \"claude-sr2\"".to_owned();
+    let err = "unknown harness \"claude-pool\"".to_owned();
     let out = hint_text(err, "claude-sr2", &[], Some("claude"));
-    assert!(!out.contains("claude/claude-sr2"), "{out}");
+    assert!(!out.contains("claude/claude-pool"), "{out}");
     assert!(!out.contains("is a model id"), "{out}");
     assert!(out.contains("harness profile this host does not have"), "{out}");
     assert!(out.contains("-m claude/claude-opus-5-5 -e medium"), "{out}");

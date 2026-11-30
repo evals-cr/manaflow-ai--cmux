@@ -24,18 +24,18 @@ fn a_persons_chat_on_the_gateway_asks_for_the_reserve() {
 }
 
 #[test]
-fn the_sr2_launcher_gets_it_with_no_base_url() {
+fn the_pool_launcher_gets_it_with_no_base_url() {
     assert_eq!(run(&[(PERSON_ENV, "1")], true).as_deref(), Some("X-Subrouter-Priority: person"));
-    assert!(is_sr2_launcher("sr2"));
-    assert!(is_sr2_launcher("/Users/leoli/bin/sr2"));
-    assert!(!is_sr2_launcher("claude"));
-    assert!(!is_sr2_launcher("/usr/local/bin/sr2-helper"));
-    // The app's default chat profile: argv ~/.local/bin/claude-sr2, profile
-    // claude-sr2 or claude-sr2-pipe, family derived as plain `claude`.
-    assert!(is_sr2_launcher("/Users/leoli/.local/bin/claude-sr2"));
-    assert!(is_sr2_launcher("claude-sr2-pipe"));
-    assert!(!is_sr2_launcher("claude"));
-    assert!(!is_sr2_launcher("claude-sr2x"));
+    assert!(is_pool_launcher("sr2"));
+    assert!(is_pool_launcher("/Users/leoli/bin/pool"));
+    assert!(!is_pool_launcher("claude"));
+    assert!(!is_pool_launcher("/usr/local/bin/pool-helper"));
+    // The app's default chat profile: argv ~/.local/bin/claude-pool, profile
+    // claude-pool or claude-pool-pipe, family derived as plain `claude`.
+    assert!(is_pool_launcher("/Users/leoli/.local/bin/claude-pool"));
+    assert!(is_pool_launcher("claude-sr2-pipe"));
+    assert!(!is_pool_launcher("claude"));
+    assert!(!is_pool_launcher("claude-poolx"));
 }
 
 #[test]
@@ -50,13 +50,13 @@ fn a_lane_never_carries_it() {
     assert_eq!(run(&[(PERSON_ENV, "0")], true), None);
 }
 
-// Until 2026-11-24 this pass dropped the line subrouter_priority had just
-// set, so on sr2 a coordinator ran as a lane and its /compact got the
+// Until 2026-11-24 this pass dropped the line pool_wire::PRIORITY_ENV had just
+// set, so on pool a coordinator ran as a lane and its /compact got the
 // pool's 503.
 #[test]
 fn acpmuxs_own_class_survives_on_the_gateway() {
     let env = |value: &'static str, headers: &'static str| {
-        [GATEWAY, (crate::subrouter_priority::ENV, value), (HEADERS_ENV, headers)]
+        [GATEWAY, (crate::pool_priority::ENV, value), (HEADERS_ENV, headers)]
     };
     let coord = "X-Subrouter-Session: k\nX-Subrouter-Priority: coordinator";
     assert_eq!(run(&env("coordinator", coord), false), None, "already right");

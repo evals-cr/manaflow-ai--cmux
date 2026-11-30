@@ -1,5 +1,5 @@
 //! The compactor's model over the Anthropic Messages API (`POST /v1/messages`),
-//! through the team subrouter by default. Rust has no official Anthropic SDK,
+//! through the team model pool by default. Rust has no official Anthropic SDK,
 //! so this is raw HTTP with a blocking client.
 
 use serde_json::{json, Value};
@@ -10,7 +10,7 @@ use crate::config::Config;
 use crate::model::{CompactModel, Followup, ModelError, Reply};
 
 const API_VERSION: &str = "2023-06-01";
-/// The team subrouter picks the upstream by client: a request it cannot
+/// The team model pool picks the upstream by client: a request it cannot
 /// identify as Claude Code goes to the Codex backend (and fails there), so
 /// the request says it is a Claude client. Other endpoints ignore the header.
 pub const AGENT_HEADER: (&str, &str) = ("x-subrouter-agent", "claude");
@@ -247,7 +247,7 @@ mod tests {
         assert_eq!(api_key("http://gw.example", explicit), "sk-for-gw");
     }
 
-    /// Audit round 2: the key was the constant "subrouter", so any other
+    /// Audit round 2: the key was the constant "model pool", so any other
     /// base URL answered every compactor call with a 401, forever.
     #[test]
     fn the_configured_key_is_sent() {
@@ -302,7 +302,7 @@ mod tests {
         };
         let reply = AnthropicModel::new(&config).call(&request(), &[]).unwrap();
         assert_eq!(reply.text, "user: hi");
-        // The subrouter routes a request it cannot tell from Codex to Codex.
+        // The model pool routes a request it cannot tell from Codex to Codex.
         assert_eq!(
             server.join().unwrap(),
             ("sk-real".to_owned(), "claude".to_owned())

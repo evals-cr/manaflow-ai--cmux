@@ -253,7 +253,7 @@ fn warn_is_one_word_and_shows_only_while_a_row_has_one() {
     // Wide names each rule with its number and the command that answers it.
     assert!(
         wide.contains(
-            "no-cap: sessions rotate big --harness claude-sr2; \
+            "no-cap: sessions rotate big --harness claude-pool; \
              ctx 955k: acpmux send big /compact | sessions rotate big; \
              90 sub/h: acpmux session cancel big"
         ),
@@ -339,7 +339,7 @@ fn wide_usage_cells_say_unknown_as_a_question_mark() {
     // The wide table puts them before LAST; the compact one has none.
     let out =
         render(&[with(lane("a"), row)], Some(&[]), View { all: false, wide: true }, false, NOW);
-    assert!(out.lines().nth(1).unwrap().contains("claude-sr2  none  312k"), "{out}");
+    assert!(out.lines().nth(1).unwrap().contains("claude-pool  none  312k"), "{out}");
     assert!(!compact(&[lane("a")]).contains("LAUNCHER"));
 }
 

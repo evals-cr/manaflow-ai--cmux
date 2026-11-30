@@ -48,7 +48,7 @@ pub struct Config {
     /// never blocks rule 3.
     pub fallback_model: Option<String>,
     /// Also send the Messages API's server-side `fallbacks: "default"` (beta
-    /// `server-side-fallback-2026-07-01`). Off by default: the team subrouter
+    /// `server-side-fallback-2026-07-01`). Off by default: the team model pool
     /// may not forward the beta, and a 400 there would fail every call.
     pub server_fallback: bool,
     /// `output_config.effort` (`DEFAULT_EFFORT`); low effort overshot the

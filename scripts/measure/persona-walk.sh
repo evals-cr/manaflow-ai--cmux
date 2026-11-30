@@ -22,7 +22,7 @@
 # signin=route      the chat steps reach a signed agent: p0's first message still goes out signed out (that finding
 #                   stays), then the app quits and relaunches with ANTHROPIC_BASE_URL at the signing route and the
 #                   placeholder key (the route signs; no credential reaches the host), as chief-latency.sh does.
-#                   base_url=URL picks the route (default the SR2 router).
+#                   base_url=URL picks the route (default the pool router).
 # The gallery is artifacts/persona-walk/report.tgz: pass --artifact artifacts/persona-walk/report.tgz or it is lost.
 # New terminals open with Ctrl-` (Cmd-T opens a chat); Cmd-Q asks once, so quit presses it twice.
 # Each task is judged by its effect, not by the keys sent: the command typed writes a marker file, and a task whose
