@@ -3,7 +3,7 @@
 // the peer link, or over ssh with `reach`. acpmux records the sender it was told (`fromAgent`, from
 // the lane's session or `ACPMUX_FROM`) as the prompt's provenance (prompt_provenance.rs
 // `named_sender`), and the pane draws that lane's card. A daemon that recorded no sender left the
-// same report as the person's bubble (claude-sr2, 2026-10-24). A task's result (`acpmux task done`,
+// same report as the person's bubble (claude-pool, 2026-10-24). A task's result (`acpmux task done`,
 // acpmux hub/tasks.rs) is the lane's card too, opening its chat.
 import { agentPaneEntry } from "../../../gallery/format";
 import type { Play } from "../../../gallery/play";

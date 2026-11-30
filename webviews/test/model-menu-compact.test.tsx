@@ -374,7 +374,7 @@ test("Account lists the routes that serve this chat and switches to one", async 
   const { sent, asked } = await mount({
     routes: [
       { id: "work", name: "Work Max", kind: "direct-subscription", serves: true },
-      { id: "sr", name: "Subrouter", kind: "subrouter", serves: true },
+      { id: "sr", name: "Model pool", kind: "subrouter", serves: true },
       { id: "openai", name: "OpenAI key", kind: "custom-openai", serves: false },
     ],
     active: { routeId: "sr", scope: "chat" },
@@ -383,11 +383,11 @@ test("Account lists the routes that serve this chat and switches to one", async 
   await open();
   expect(asked).toEqual(["s1"]);
   expect(cols()!.querySelector("button.acpmux-cols-profile")?.getAttribute("aria-label")).toBe(
-    "Claude Code · Account: Subrouter",
+    "Claude Code · Account: Model pool",
   );
   const card = await openCard();
   // The card's head is the account in use; its list, the others that serve the chat.
-  expect(cardName(card)).toBe("Subrouter");
+  expect(cardName(card)).toBe("Model pool");
   expect(cardRows(card).map(nameOf)).toEqual(["CLI login", "Work Max"]);
   await click(cardRow(card, "Work Max"));
   expect(sent).toEqual([{ method: "route", value: "work" }]);

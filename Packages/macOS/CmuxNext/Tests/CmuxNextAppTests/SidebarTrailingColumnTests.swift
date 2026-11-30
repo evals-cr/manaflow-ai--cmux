@@ -197,7 +197,7 @@ import Testing
                 .group(deepGroup),
                 .group(SidebarGroup(id: T.folded, name: "Folded loading", color: .blue, isCollapsed: true,
                                     workspaces: [SidebarWorkspace(id: T.loading, title: "Loading member", agentWorking: true, activity: .working)])),
-                .workspace(SidebarWorkspace(id: T.busy, title: "subrouter 2", agentWorking: true, activity: .working)),
+                .workspace(SidebarWorkspace(id: T.busy, title: "model pool 2", agentWorking: true, activity: .working)),
                 .workspace(SidebarWorkspace(id: T.unread, title: "Tailscale SSH audit", unread: .dot)),
                 .workspace(SidebarWorkspace(id: T.waiting, title: "Needs you", agentWorking: true, activity: .waiting)),
             ]

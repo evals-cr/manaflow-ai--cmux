@@ -1,4 +1,4 @@
-// Leo 2026-10-21 on nightly 3a63d6d: in his long claude-sr2 chat, clicking the "Opus 5.5  Medium"
+// Leo 2026-10-21 on nightly 3a63d6d: in his long claude-pool chat, clicking the "Opus 5.5  Medium"
 // model button did nothing. The model button (and every ui/Menu chip) opens on the mouse press
 // (pointerdown). When the browser then delivers the press's mousedown after React has drawn the
 // open menu (WebKit dispatches a mousedown after a pointerdown, ui/Menu.tsx), Base UI's own
@@ -85,7 +85,7 @@ afterAll(async () => {
   await teardownDom(saved, { window: dom.window, scope });
 });
 
-/// Leo's chat: a claude-sr2 chat 704 turns in, its turn running, a long transcript and a queued prompt.
+/// Leo's chat: a claude-pool chat 704 turns in, its turn running, a long transcript and a queued prompt.
 async function mountLongChat() {
   const { createRoot } = await import("react-dom/client");
   const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
@@ -108,7 +108,7 @@ async function mountLongChat() {
     canLoadOlder: true,
     catalog: [
       { id: "claude", name: "Claude Code", family: "claude", models },
-      { id: "claude-sr2", name: "Claude Code (sr2 internal)", family: "claude-sr2", models },
+      { id: "claude-sr2", name: "Claude Code (pool internal)", family: "claude-sr2", models },
     ],
     summary: {
       sessionId: "s1",

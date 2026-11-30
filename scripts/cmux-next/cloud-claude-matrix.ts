@@ -4,7 +4,7 @@
  * one backend, with the reply read back (Leo, 2026-11-10: "Does it work across every expected possible workspace?").
  *
  *   bun scripts/cmux-next/cloud-claude-matrix.ts --backend prod --credentials ~/.secrets/cmuxterm-prod.env --out DIR
- *   bun scripts/cmux-next/cloud-claude-matrix.ts --backend prod --auth sr2 --models sonnet --out DIR
+ *   bun scripts/cmux-next/cloud-claude-matrix.ts --backend prod --auth pool --models sonnet --out DIR
  *   bun scripts/cmux-next/cloud-claude-matrix.ts --plan            # the cells and why each would skip, no machines
  *
  * Rows are auth x model; columns are the chats. Each row is one cloud-journey.ts run (`--agent claude/MODEL`) on its
@@ -21,7 +21,7 @@
  * time of the first chat, the time to first token as the journey sees it (it reads whole replies, not a stream).
  *
  * Auth:
- *   sr2           no login passed: the machine's team mode, the SR2/CodeRouter gateway (the default)
+ *   pool           no login passed: the machine's team mode, the pool/CodeRouter gateway (the default)
  *   subscription  a Claude Pro/Max login, CLAUDE_CODE_OAUTH_TOKEN, sent with the agent's start as the app sends a Cloud model connection (cmux#40159)
  *   api-key       ANTHROPIC_API_KEY, put in Claude's settings on the machine (the chat card's API-key route)
  *   team-key      a key from the team's settings (CMUX_MATRIX_TEAM_KEY_TEAM names the team that has one)

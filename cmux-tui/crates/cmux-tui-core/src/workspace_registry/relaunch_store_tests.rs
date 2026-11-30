@@ -116,7 +116,7 @@ fn a_stored_agent_launcher_reads_back_filtered() {
     for wrapper in [
         serde_json::json!(["node"]),
         serde_json::json!(["sr2", "--api-key=sk-ant-abcdefghijklmnopqrst"]),
-        serde_json::json!(["sr2\nrm -rf ~"]),
+        serde_json::json!(["pool\nrm -rf ~"]),
         serde_json::json!([1]),
     ] {
         let mut record = record.clone();

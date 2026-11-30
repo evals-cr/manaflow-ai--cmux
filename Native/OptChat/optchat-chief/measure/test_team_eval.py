@@ -225,7 +225,7 @@ class PinTests(unittest.TestCase):
         self.assertFalse(team_eval.pin_check(self.ENV, set(), blind)["ok"])  # no args: unproven
 
 
-# One response's ANTHROPIC_LOG=debug lines from a real `claude -p` (2.1.305, through the sr2
+# One response's ANTHROPIC_LOG=debug lines from a real `claude -p` (2.1.305, through the pool
 # gateway, 2026-10-21), trimmed to the response's parts: the log prints its headers twice.
 DEBUG_SAMPLE = """[log_d90acf, anthropic-workspace-id: "wrkspc_01CaViq8ZY5W7TomnzyPenGh", request-id: "req_010UkMXn2kP8WvvTaLbryLXo"] post http://sr2-gateway.tail137216.ts.net:4016/v1/messages?beta=true succeeded with status 200 in 2414ms
 [log_d90acf] response start {

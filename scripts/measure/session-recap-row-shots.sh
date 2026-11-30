@@ -6,7 +6,7 @@
 #   cmux-ci run --class exclusive --display --label measure --script scripts/measure/session-recap-row-shots.sh \
 #     --ref <sha> --arg=base_url=http://100.120.48.119:4016 [--arg=build=SHA] [--arg=model=claude-haiku-5-5] \
 #     [--arg=claude=2.1.325] --artifact .build/session-recap-row-shots/report.tgz --timeout 3600
-# base_url= is a Claude route that needs no credential (a router that signs requests itself, SR2), as
+# base_url= is a Claude route that needs no credential (a router that signs requests itself, pool), as
 # local-chat-first-reply.sh: Claude Code gets only that base URL and a placeholder key.
 # The recap pair waits for real: the daemon's away threshold (acpmux hub/away_recap.rs AWAY, 5 minutes) is a constant
 # with no setting or environment override, so the two chats stay hidden for AWAY plus a margin.

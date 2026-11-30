@@ -1,5 +1,5 @@
 // A Cloud chat's model picker lists only what its Cloud machine runs (cmux#66503): this Mac's own
-// launch profiles (`claude-sr2`, a Claude Code profile only this Mac's acpmux has) and a folder's
+// launch profiles (`claude-pool`, a Claude Code profile only this Mac's acpmux has) and a folder's
 // profile never list there, as a harness or as an account in the Claude tab's card ("Other Claude Code
 // accounts"). The host's served-readiness path (cmux#54956) once skipped that filter. A chat on this
 // Mac keeps them all.
@@ -88,12 +88,12 @@ afterEach(teardown);
 
 const MODELS = [{ id: "opus", name: "Opus" }];
 /// This Mac's acpmux catalog, as acpmux reports it: the machine agents; this Mac's launch profiles of
-/// them (`claude-sr2` as its harness file declares it: its own family, Claude's icon; `claude-sr` and
+/// them (`claude-pool` as its harness file declares it: its own family, Claude's icon; `claude-sr` and
 /// `codex-acp` with no family); a folder's profile; and other products Cloud lists as "Runs on Cloud soon".
 const CATALOG: AcpmuxSnapshot["catalog"] = [
   { id: "claude", name: "Claude Code", models: MODELS },
-  { id: "claude-sr", name: "Claude through the subrouter account pool", models: MODELS },
-  { id: "claude-sr2", name: "Claude Code (sr2 internal)", family: "claude-sr2", icon: "claude", models: MODELS },
+  { id: "claude-sr", name: "Claude through the model pool account pool", models: MODELS },
+  { id: "claude-sr2", name: "Claude Code (pool internal)", family: "claude-sr2", icon: "claude", models: MODELS },
   { id: "codex", name: "Codex", models: [] },
   { id: "codex-acp", name: "Codex (same as codex)", models: [] },
   { id: "claude-repo", name: "Claude Code (repo)", models: [], folder: { folder: "/r", state: "enabled" } },

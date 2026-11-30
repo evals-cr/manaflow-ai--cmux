@@ -7,7 +7,7 @@ import { UpdateOfferContext, type UpdateOffer } from "./harnessHealthNoticeModel
 import type { AcpmuxSnapshot } from "./model";
 import { BUNDLED_MODEL_CATALOG, buildPickerCatalog } from "./modelCatalogData";
 
-// Leo 2026-10-22 on a claude-sr2 chat: "this should just show the effort too right? and then the
+// Leo 2026-10-22 on a claude-pool chat: "this should just show the effort too right? and then the
 // effort tells you what you're already currrently on?" The chat ran the agent's default effort on
 // a Claude Code profile the model catalog does not map; its model button names the model's own
 // level (Medium) and the inline effort control checks it.
@@ -160,7 +160,7 @@ export default componentEntry<Props>({
     ]),
   variants: {
     "profile-default": {
-      note: "A claude-sr2 chat on the agent's default effort: the button reads Opus 5.5 and the model's own level, Medium.",
+      note: "A claude-pool chat on the agent's default effort: the button reads Opus 5.5 and the model's own level, Medium.",
       props: { effort: "default" },
     },
     "profile-default-effort-menu": {

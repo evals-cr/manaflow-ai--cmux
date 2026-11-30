@@ -41,7 +41,7 @@ fn the_notice_shows_after_two_minutes_with_no_brain() {
 #[test]
 fn agents_and_retracted_messages_wait_for_nothing() {
     let late = SENT + 600.0;
-    let s = summary("u1", "human", "agent~claude-sr2-coord~result~~abc123", Value::Null);
+    let s = summary("u1", "human", "agent~claude-pool-coord~result~~abc123", Value::Null);
     assert_eq!(watchdog(s, late, false)["notice"], Value::Null);
     let s = summary("agent_mux", "agent", "c1", Value::Null);
     assert_eq!(watchdog(s, late, false)["notice"], Value::Null);

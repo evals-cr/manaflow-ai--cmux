@@ -372,7 +372,7 @@ export default agentPaneEntry({
       },
     },
     "folded-run": {
-      note: 'Four consecutive messages from claude-sr2: one "Received 4 messages" row (#32720), closed, with claude-sr2\'s mark; opened, each message is its own line, and each line opens its whole message.',
+      note: 'Four consecutive messages from claude-pool: one "Received 4 messages" row (#32720), closed, with claude-pool\'s mark; opened, each message is its own line, and each line opens its whole message.',
       snapshot: foldedRun(),
     },
     "folded-run-mixed": {

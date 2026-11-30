@@ -32,7 +32,7 @@ export default agentPaneEntry({
   covers: ["agent-session/acpmux/conversation/SessionStartNote.tsx"],
   variants: {
     managed: {
-      note: "Play: a chat on sr2 with a session start row draws no line for it; the prompt and the reply alone.",
+      note: "Play: a chat on pool with a session start row draws no line for it; the prompt and the reply alone.",
       snapshot: managed(),
       play: async (ctx) => {
         await ctx.waitFor(() => ctx.document.body.textContent?.includes("Looking at the sidebar test first."));

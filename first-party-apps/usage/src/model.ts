@@ -29,7 +29,7 @@ export interface Account {
   weekly: Window | null
   /** Extra usage money still available, in USD. */
   extraUsd: number | null
-  /** "subrouter" or "coderouter": which router reported it. */
+  /** "model pool" or "coderouter": which router reported it. */
   source: string | null
 }
 

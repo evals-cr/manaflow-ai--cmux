@@ -14180,7 +14180,7 @@
           "type": "integer"
         },
         "displayName": {
-          "description": "The name every human-visible surface shows for it (tab, sidebar row, lists, chat header,\nnotices, a message's sender): its handle when one was given (`acpmux rename @ Mango\n--handle`), absent otherwise (a derived handle is no name a person chose; show `name`).\nIts former names and handles are `formerNames` (\"Mango (fka claude-sr2-coord-old)\").",
+          "description": "The name every human-visible surface shows for it (tab, sidebar row, lists, chat header,\nnotices, a message's sender): its handle when one was given (`acpmux rename @ Mango\n--handle`), absent otherwise (a derived handle is no name a person chose; show `name`).\nIts former names and handles are `formerNames` (\"Mango (fka claude-pool-coord-old)\").",
           "type": [
             "string",
             "null"
@@ -15171,7 +15171,7 @@
           "type": "integer"
         },
         "displayName": {
-          "description": "The name every human-visible surface shows for it (tab, sidebar row, lists, chat header,\nnotices, a message's sender): its handle when one was given (`acpmux rename @ Mango\n--handle`), absent otherwise (a derived handle is no name a person chose; show `name`).\nIts former names and handles are `formerNames` (\"Mango (fka claude-sr2-coord-old)\").",
+          "description": "The name every human-visible surface shows for it (tab, sidebar row, lists, chat header,\nnotices, a message's sender): its handle when one was given (`acpmux rename @ Mango\n--handle`), absent otherwise (a derived handle is no name a person chose; show `name`).\nIts former names and handles are `formerNames` (\"Mango (fka claude-pool-coord-old)\").",
           "type": [
             "string",
             "null"

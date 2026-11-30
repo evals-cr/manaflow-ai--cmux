@@ -14,7 +14,7 @@ prompt, the turn isolation args (host.rs turn_isolation_args), Claude Code's own
 cache marks off (DISABLE_PROMPT_CACHING=1) and ours on the input blocks: the
 frozen view's end, the previous request's end, this request's end
 (prompt.rs input_layout). With --sticky it also sends X-Subrouter-Session, as
-acpmux now does for a Chief turn (subrouter_session.rs).
+acpmux now does for a Chief turn (pool_session.rs).
 
 Both get the same synthetic view (VIEW_KB of `id+n|text` lines) and the same
 turns; each turn appends the previous reply and a new user message. Numbers:
@@ -26,7 +26,7 @@ usage:
   unii_bench.py --harness chief --chief-system FILE [--model M] [--turns N] [--sticky KEY]
   unii_bench.py --harness chief-keep --chief-system FILE ...   (one kept Claude Code session)
 Route: ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_CUSTOM_HEADERS from
-the environment (the team sr2 gateway signs requests itself). Prints one JSON
+the environment (the team pool gateway signs requests itself). Prints one JSON
 line per turn ("UNII-BENCH {...}") and a summary line. Cheap, network-bound: a
 build host or a Mac with the route; it never builds anything.
 """

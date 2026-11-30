@@ -428,7 +428,7 @@ jobs:
     # refuses PR jobs: glaeda-promote-trusted-light-xcode-26.6), every attempt, push or dispatch. Only this
     # workflow reads it, so cmux-next.yml's push Release compile keeps vars.CI_NEXT_PROMOTE_POOL. Unset keeps
     # the routes below.
-    # RELEASE_FIRST (claude-sr2-coord, 2026-11-16: "release and pin jobs ...
+    # RELEASE_FIRST (claude-pool-coord, 2026-11-16: "release and pin jobs ...
     # and nightlies ... go ahead of PR jobs"): every attempt, push or dispatch,
     # first takes glaeda's nightly slot label, mac-nightly,
     # one runner per owned std mini that no pull request job asks for. glaeda's
