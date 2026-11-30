@@ -76,11 +76,8 @@ fn the_route_is_its_name_its_gateway_or_direct() {
         route_label(&pool, None, Some("http://sr2-gateway.tail:4016")),
         "pool gateway (sr2-gateway.tail:4016)"
     );
-    let sub = found(&[], &[], Some("model pool.example"));
-    assert_eq!(
-        route_label(&sub, None, Some("https://model pool.example")),
-        "Model pool (model pool.example)"
-    );
+    let sub = found(&[], &[], Some("pool.example"));
+    assert_eq!(route_label(&sub, None, Some("https://pool.example")), "Model pool (pool.example)");
     let api = found(&[], &[], Some("api.anthropic.com"));
     assert_eq!(
         route_label(&api, None, Some("https://api.anthropic.com")),
@@ -100,20 +97,20 @@ fn a_launcher_brings_its_own_sign_in_and_route() {
     let argv = |words: &[&str]| words.iter().map(|w| (*w).to_owned()).collect::<Vec<_>>();
     assert_eq!(
         launcher(&argv(&["/usr/local/bin/pool", "claude"])),
-        Some(("pool account pool (the pool launcher)", "pool (the pool launcher)"))
+        Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
     );
     assert_eq!(
         launcher(&argv(&["sr", "claude", "proxy"])),
-        Some(("Model pool account pool (sr claude proxy)", "Model pool (sr claude proxy)"))
+        Some(("Model pool (sr claude proxy)", "Model pool (sr claude proxy)"))
     );
     // The wrapper a harness profile runs (cmux#63167): `claude-pool` execs `the pool launcher`.
     assert_eq!(
         launcher(&argv(&["/Users/me/.local/bin/claude-pool"])),
-        Some(("pool account pool (the pool launcher)", "pool (the pool launcher)"))
+        Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
     );
     assert_eq!(
         launcher(&argv(&["claude-sr2-pipe"])),
-        Some(("pool account pool (the pool launcher)", "pool (the pool launcher)"))
+        Some(("Model pool (the pool launcher)", "pool (the pool launcher)"))
     );
     // `pool` alone launches Claude only with `claude` after it.
     assert_eq!(launcher(&argv(&["sr2", "health"])), None);

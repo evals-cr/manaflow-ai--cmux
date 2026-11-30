@@ -47,7 +47,7 @@ const CLAUDE_USAGE_LIMITS = {
 const LAUNCHES = {
   pool: {
     machine: "studio-mac",
-    authSource: "pool account pool (the pool launcher)",
+    authSource: "Model pool (the pool launcher)",
     route: "pool (the pool launcher)",
     settingsSources: ["~/.claude/settings.json", "~/src/atlas-web/.claude/settings.json", "autocompact at 400K"],
   },

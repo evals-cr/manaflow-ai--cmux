@@ -1196,7 +1196,7 @@ const cardWho = () => {
   };
 };
 const openCard = () => click(popup().querySelector<HTMLElement>(".acpmux-cols-profile")!);
-const onPool = { family: "claude-sr2", current: "claude-pool-Opus", signIn: "pool account pool (the pool launcher)" };
+const onPool = { family: "claude-sr2", current: "claude-pool-Opus", signIn: "Model pool (the pool launcher)" };
 
 test("a chat on pool names its harness, not CLI login nor the launcher's pool, and the tab under it (#63167, #66547)", async () => {
   await openMenu([claudeCode, pool, codex], "medium", undefined, { ...onPool, accounts: noRoutes });
@@ -1218,8 +1218,8 @@ const poolDefault = { name: "Claude Code (pool internal)", detail: "Claude Code"
 for (const signIn of [
   undefined,
   "pool token (the pool launcher)",
-  "pool account pool (the pool launcher)",
-  "Model pool account pool (sr claude proxy)",
+  "Model pool (the pool launcher)",
+  "Model pool (sr claude proxy)",
 ]) {
   test(`a chat on a launcher harness reporting ${signIn ?? "nothing"} shows the composer's default account (#66547)`, async () => {
     await openMenu([claudeCode, pool, codex], "medium", undefined, {
