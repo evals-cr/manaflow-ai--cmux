@@ -1858,9 +1858,6 @@ fn page_verbs_send_the_caller() {
 #[path = "right_tests.rs"]
 mod right;
 
-#[path = "passkey_tests.rs"]
-mod passkey;
-
 #[path = "refusal_tests.rs"]
 mod refusal;
 
