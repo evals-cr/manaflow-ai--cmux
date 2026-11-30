@@ -401,6 +401,7 @@ impl Hub {
         let pooled = if shaped {
             // The priority this chat's own start would give its agent (`lifecycle_cold_start.rs`):
             // only an entry warmed at it matches (`pool_spec_for`).
+            // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
             let pool_priority = crate::subrouter_priority::classify_role(
                 &meta.name,
                 super::host_level::made_for_a_person(meta.created_by.as_ref(), person),

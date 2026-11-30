@@ -118,13 +118,13 @@ async fn a_claim_waiting_on_a_warming_entry_is_seen_by_its_warm_call() {
     assert!(lock(&hub.pool.claim_waits).is_empty());
 }
 
-/// A pooled Claude Code starts with the subrouter priority its chat's own start would give it
+/// A pooled Claude Code starts with the priority its chat's own start would give it
 /// (`lifecycle_cold_start.rs` `profile_with`): in a team-mode Cloud launch only the profile env's
 /// priority reaches the `--settings` env (`claude_cloud_auth::apply_team`), and a pooled one
 /// started with none, so a Cloud chat that took it called the model as background work. The key
 /// covers the priority, so a chat that would start at another one never takes the entry.
 #[tokio::test]
-async fn a_pooled_claude_starts_at_its_chats_subrouter_priority() {
+async fn a_pooled_claude_starts_at_its_chats_priority() {
     let root = tempfile::tempdir().unwrap();
     let store = crate::store::LocalStore::new(root.path().join("sessions"), 64 * 1024).unwrap();
     let hub = Hub::new(crate::config::Config::default(), Box::new(store));
@@ -132,8 +132,9 @@ async fn a_pooled_claude_starts_at_its_chats_subrouter_priority() {
     std::fs::create_dir_all(&cwd).unwrap();
     let spec = hub.pool_spec(Some("claude".to_owned()), None, cwd).await.unwrap();
     assert_eq!(
+        // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
         spec.spawn.env.get(crate::subrouter_priority::ENV).map(String::as_str),
-        Some(crate::subrouter_priority::INTERACTIVE),
+        Some(crate::subrouter_priority::INTERACTIVE), // fleet-only-ok: as above
     );
     let r = {
         let cfg = hub.config.read().await;
@@ -142,6 +143,8 @@ async fn a_pooled_claude_starts_at_its_chats_subrouter_priority() {
     let claim =
         |priority| hub.pool_spec_for(&spec.draft, &r.profile, &r.defaults.env, None, priority);
     // A person's chat (interactive) takes the entry; a background one does not.
+    // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
     assert_eq!(claim(crate::subrouter_priority::INTERACTIVE).await.unwrap().key, spec.key);
+    // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
     assert_ne!(claim(crate::subrouter_priority::BACKGROUND).await.unwrap().key, spec.key);
 }

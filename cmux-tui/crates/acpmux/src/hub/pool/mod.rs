@@ -524,13 +524,13 @@ impl Hub {
         credential: Option<&crate::agent_credentials::AgentCredential>,
         priority: &'static str,
     ) -> Result<PoolSpec, RpcError> {
-        // The subrouter priority goes into the profile as a cold start puts it there
-        // (`lifecycle_cold_start.rs` `profile_with`), before the spawn reads it: a team-mode
-        // Claude Code's `--settings` env (`claude_cloud_auth::apply_team`) outranks the process
-        // env, so only a priority in the profile env reaches its calls. A pooled one started
-        // without it, and every Cloud chat that took it called the model with no
-        // `X-Subrouter-Priority` (the pool's background class). The key hashes the spawn env
-        // and argv, so only a chat that would start at the same priority takes the entry.
+        // The priority goes into the profile as a cold start puts it there (`lifecycle_cold_start.rs`
+        // `profile_with`), before the spawn reads it: a team-mode Claude Code's `--settings` env
+        // (`claude_cloud_auth::apply_team`) outranks the process env, so only a priority in the
+        // profile env reaches its calls. A pooled one started without it, so a Cloud chat that took it
+        // was served as background work. The key hashes the spawn env and argv, so only a chat that
+        // would start at the same priority takes the entry.
+        // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
         let profile = &crate::subrouter_priority::profile_with(profile, priority);
         // The credential goes into the spawn as the session's own would (`spawn_profile_read`),
         // so the key's auth fingerprint below hashes it: only the same credential matches.
@@ -685,12 +685,13 @@ impl Hub {
             workspace: shape.workspace_id.clone(),
             session: None,
         });
-        // A person's chat starts interactive (`subrouter_priority::classify`), so its entry does.
+        // A person's chat starts interactive (`classify`), so its entry does.
         self.pool_spec_for(
             &draft,
             &r.profile,
             &r.defaults.env,
             shape.credential.as_ref(),
+            // fleet-only-ok: the cold start applies the same priority (lifecycle_cold_start.rs), and custom_headers sends it only via a gateway
             crate::subrouter_priority::INTERACTIVE,
         )
         .await
