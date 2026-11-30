@@ -52,6 +52,7 @@ mod nightly;
 mod open;
 mod open_link;
 mod page;
+mod passkey;
 mod phone;
 mod published;
 mod record;
@@ -213,6 +214,11 @@ pub(super) enum AppCommand {
     },
     /// Local settings completion/schema/validation (`app/settings.rs`).
     Settings(settings::Command),
+    /// `browser.page.passkey`, then its status until the person answers or `limit` passes (app/passkey.rs).
+    PasskeyWait {
+        params: Value,
+        limit: Duration,
+    },
     /// `browser.page.right`'s tab, then `then` (app/right.rs).
     Right {
         params: Value,
@@ -1116,6 +1122,9 @@ fn call(global: &GlobalArgs, stream: &mut UnixStream, command: AppCommand) -> Ra
         AppCommand::Record(request) => return Ran::Done(record::run(global, request)),
         AppCommand::Settings(command) => return Ran::Done(command.run(global)),
         AppCommand::Right { params, then } => return right::run(global, stream, params, *then),
+        AppCommand::PasskeyWait { params, limit } => {
+            return Ran::Done(passkey::run(global, stream, &params, limit));
+        }
         AppCommand::Version => return Ran::Done(version::run(global)),
         AppCommand::Nightly(command) => return Ran::Done(nightly::run(global, &command)),
         AppCommand::Live(command) => {
