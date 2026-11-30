@@ -239,7 +239,7 @@ mod tests {
         let env = |k: &str| (k == "ANTHROPIC_API_KEY").then(|| "sk-real".to_string());
         assert_eq!(
             api_key("http://typo.example:8080", env),
-            crate::config::SUBROUTER_KEY
+            crate::config::POOL_PROXY_KEY
         );
         assert_eq!(api_key(crate::config::DEFAULT_BASE_URL, env), "sk-real");
         assert_eq!(api_key("https://api.anthropic.com/", env), "sk-real");

@@ -34,7 +34,14 @@ const PANEL_ENTRY = { ...base, sessionId: PANEL, name: "huge-blue/summary-panel"
 /// `socket()` is the open connection, for a notification.
 function fakeDaemon(history: Rec[], listed: object[] = [PANEL_ENTRY], chat: object = {}) {
   let socket: any;
-  const session = { ...base, sessionId: CHAT, name: "claude-pool", title: "Reply with only: OK", turnCount: 2, ...chat };
+  const session = {
+    ...base,
+    sessionId: CHAT,
+    name: "claude-pool",
+    title: "Reply with only: OK",
+    turnCount: 2,
+    ...chat,
+  };
   const answer = (method: string) => {
     switch (method) {
       case "initialize":

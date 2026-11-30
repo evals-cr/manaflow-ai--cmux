@@ -390,7 +390,7 @@ async fn a_turn_session_key_becomes_the_pool_session_header() {
     let harnesses = json!({"claude": claude(turn), "bare": claude(bare), "sub": claude(sub), "bad": claude(bad)});
     let daemon_turn = [("SUBROUTER_SESSION_KEY", "daemon-turn"), ("SUBROUTER_SESSION_HEADER", "1")];
     for (harness, want) in [
-        ("claude", json!("X-Cmux-Pool-Agent: claude\nX-Subrouter-Session: optchat-c0eb-turn")),
+        ("claude", json!("X-Cmux-Pool-Agent: claude\nX-Cmux-Pool-Session: optchat-c0eb-turn")),
         ("bare", json!("X-Cmux-Pool-Session: optchat-c0eb-compact")),
         ("sub", json!(route)),
         ("bad", json!(route)),
@@ -495,9 +495,7 @@ async fn an_agent_on_another_claude_home_names_both_homes() {
     let dir = scratch("home", "export EDITOR=vi\n");
     std::fs::write(
         dir.join("home/.claude/settings.json"),
-        format!(
-            r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#
-        ),
+        format!(r#"{{"env": {{"ANTHROPIC_BASE_URL": "{POOL}", "ANTHROPIC_AUTH_TOKEN": "x"}}}}"#),
     )
     .unwrap();
     std::fs::create_dir_all(dir.join("home/.chief/claude")).unwrap();

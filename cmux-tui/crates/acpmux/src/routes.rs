@@ -112,7 +112,8 @@ pub enum RouteKind {
     DirectSubscription,
     /// The provider's API with a key.
     DirectApiKey,
-    /// A team model pool.
+    /// A team model pool (stored configs may still name it `pool_wire::PROXY_PROGRAM`).
+    #[serde(rename = "pool", alias = "subrouter")]
     ModelPool,
     /// CLIProxyAPI (an Anthropic/OpenAI-compatible proxy over subscription logins).
     Cliproxyapi,
@@ -166,6 +167,9 @@ impl RouteKind {
     }
 
     pub fn parse(text: &str) -> Option<Self> {
+        if text == cmux_upstream_error::pool_wire::PROXY_PROGRAM {
+            return Some(Self::ModelPool);
+        }
         Self::ALL.iter().copied().find(|k| k.as_str() == text)
     }
 

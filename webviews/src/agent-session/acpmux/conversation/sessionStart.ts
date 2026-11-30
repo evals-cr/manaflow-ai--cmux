@@ -8,14 +8,15 @@ import type { AcpmuxSessionStart } from "../model";
 import { modelIdName } from "../defaultChoice";
 
 /// pool's harness (`~/.config/cmux/harnesses/claude-pool.toml`).
-export const SR2_HARNESS = "claude-pool";
+// Wire name: the harness id the daemon reports for the pool launcher.
+export const POOL_HARNESS = "claude-sr2";
 
 /// Which way the chat reaches Claude: pool's gateway, or the person's own Claude Code setup (their
 /// `claude` and its settings).
 export type ClaudeRoute = "pool" | "own";
 
 export function routeOf(harness: string | undefined): ClaudeRoute {
-  if (harness === SR2_HARNESS) return "pool";
+  if (harness === POOL_HARNESS) return "pool";
   return "own";
 }
 

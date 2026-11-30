@@ -14,7 +14,8 @@ fn claude_model_shapes() {
     ] {
         assert!(looks_like_claude_model_id(id), "{id}");
     }
-    for name in ["claude-pool", "claude-pool-pipe", "claude", "claude-opus", "claude-work", "claude-"]
+    for name in
+        ["claude-pool", "claude-pool-pipe", "claude", "claude-opus", "claude-work", "claude-"]
     {
         assert!(!looks_like_claude_model_id(name), "{name}");
     }

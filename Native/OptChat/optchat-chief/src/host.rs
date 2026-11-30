@@ -127,7 +127,7 @@ pub fn probe_harnesses(
     ]
     .into_iter()
     .flatten()
-    .chain([DEFAULT_HARNESS, SR2_HARNESS])
+    .chain([DEFAULT_HARNESS, POOL_HARNESS])
     .collect();
     names.into_iter().collect::<Vec<_>>().join(",")
 }
@@ -218,7 +218,7 @@ fn trace_codex(paths: &Paths, trace: &crate::trace::Trace, log: &dyn Fn(String))
 
 /// acpmux's profile for Claude Code through the pool launcher gateway
 /// (`~/.config/cmux/harnesses/claude-pool.toml`, command `the pool launcher`).
-pub const SR2_HARNESS: &str = "claude-pool";
+pub const POOL_HARNESS: &str = cmux_upstream_error::pool_wire::LAUNCHER_WRAPPER;
 
 /// The turn sessions' acpmux preset, or None when a turn needs none: on
 /// a Claude harness it carries each turn's system prompt (the cached
@@ -294,13 +294,13 @@ pub fn turn_preset(
         // claude-sr (when chosen): every turn of this Chief on one sticky
         // model pool account. Other Claude routes ignore the variable.
         env.insert(
-            crate::compactor::SUBROUTER_SESSION_KEY_ENV.to_owned(),
+            crate::compactor::POOL_SESSION_KEY_ENV.to_owned(),
             codex_cache_key(home, "turn"),
         );
         // acpmux sends it as pool_wire::SESSION_HEADER (pool and plain routes too):
         // a fresh Claude process per turn stays on one account and its cache.
         env.insert(
-            crate::compactor::SUBROUTER_SESSION_HEADER_ENV.to_owned(),
+            crate::compactor::POOL_SESSION_HEADER_ENV.to_owned(),
             "1".to_owned(),
         );
     }
@@ -390,7 +390,7 @@ pub fn subagent_preset(
     }
     if family == Family::Claude {
         env.insert(
-            crate::compactor::SUBROUTER_SESSION_KEY_ENV.to_owned(),
+            crate::compactor::POOL_SESSION_KEY_ENV.to_owned(),
             codex_cache_key(home, "sub"),
         );
     }
@@ -1156,7 +1156,7 @@ fn start(
     let (base_url, api_key) = (config.base_url.clone(), config.api_key.clone());
     let direct_base_url = optchat_host::DEFAULT_BASE_URL.to_owned();
     let direct_api_key = optchat_host::api_key(&direct_base_url, env);
-    let has_direct_credentials = direct_api_key != optchat_host::SUBROUTER_KEY;
+    let has_direct_credentials = direct_api_key != optchat_host::POOL_PROXY_KEY;
     let (payer, provider) = crate::usage::payer_provider("native", Some(&base_url));
     trace.emit(
         "usage.native_route",

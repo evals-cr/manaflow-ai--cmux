@@ -311,10 +311,10 @@ fn team_mode_keeps_the_spawn_priority_line() {
         &mut argv,
         None,
         team_pair_value(),
-        "x-personal: 1\nX-Subrouter-Priority: background\nx-cmux-workspace-id: ws-1",
+        "x-personal: 1\nX-Cmux-Pool-Priority: background\nx-cmux-workspace-id: ws-1",
         false,
     );
-    let want = "x-cmux-workspace-id: ws-1\nX-Subrouter-Priority: interactive";
+    let want = "x-cmux-workspace-id: ws-1\nX-Cmux-Pool-Priority: interactive";
     assert_eq!(env[HEADERS], want);
     let settings: Value = serde_json::from_str(argv.last().unwrap()).unwrap();
     assert_eq!(settings["env"][HEADERS], want);
@@ -326,7 +326,7 @@ fn team_mode_keeps_the_spawn_priority_line() {
         &mut argv,
         None,
         team_pair_value(),
-        "x-personal: 1\nX-Subrouter-Priority: background",
+        "x-personal: 1\nX-Cmux-Pool-Priority: background",
         false,
     );
     assert_eq!(env[HEADERS], "X-Cmux-Pool-Priority: background");

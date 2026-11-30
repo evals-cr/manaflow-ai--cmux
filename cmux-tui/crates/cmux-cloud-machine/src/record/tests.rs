@@ -414,9 +414,15 @@ fn fleet_names_are_agent_infrastructure() {
     ] {
         assert!(is_agent_infrastructure(Some(name)), "{name}");
     }
-    for name in
-        ["brave-teal-otter", "calm-amber-heron", "Cloud Machine 2", "my-fs-box", "fsbox", "pool", ""]
-    {
+    for name in [
+        "brave-teal-otter",
+        "calm-amber-heron",
+        "Cloud Machine 2",
+        "my-fs-box",
+        "fsbox",
+        "pool",
+        "",
+    ] {
         assert!(!is_agent_infrastructure(Some(name)), "{name}");
     }
     assert!(!is_agent_infrastructure(None));

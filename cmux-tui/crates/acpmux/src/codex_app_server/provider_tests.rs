@@ -27,7 +27,9 @@ fn a_resume_waits_for_the_configured_provider_and_names_it() {
     // Anything else from codex is not the answer.
     assert!(pin.answer(&json!({"jsonrpc":"2.0","id":7,"result":{}})).is_none());
     let released = pin
-        .answer(&json!({"jsonrpc":"2.0","id":ask["id"],"result":{"config":{"model_provider":"pool"}}}))
+        .answer(
+            &json!({"jsonrpc":"2.0","id":ask["id"],"result":{"config":{"model_provider":"pool"}}}),
+        )
         .unwrap();
     assert_eq!(released.len(), 1, "the resume");
     assert_eq!(server(&released[0])["params"]["modelProvider"], "pool");

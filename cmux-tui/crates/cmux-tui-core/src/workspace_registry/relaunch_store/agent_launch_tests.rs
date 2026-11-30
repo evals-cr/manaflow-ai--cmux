@@ -261,7 +261,8 @@ fn a_launcher_that_runs_the_cli_by_name_is_kept() {
     let launch = agent_launch_from_job("claude", &pool, &[]).unwrap();
     assert_eq!(launch.wrapper, strings(&["/Users/a/.local/bin/pool"]));
     assert_eq!(launch.args, strings(&["--dangerously-skip-permissions"]));
-    let codex = agent_launch_from_job("codex", &strings(&["pool", "codex", "--yolo"]), &[]).unwrap();
+    let codex =
+        agent_launch_from_job("codex", &strings(&["pool", "codex", "--yolo"]), &[]).unwrap();
     assert_eq!(codex.wrapper, strings(&["pool"]));
     // The CLI itself, and interpreters that run its script, are no launcher.
     for argv in [

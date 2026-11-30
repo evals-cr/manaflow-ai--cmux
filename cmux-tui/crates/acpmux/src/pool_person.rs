@@ -50,8 +50,7 @@ pub fn mark(env: &mut std::collections::BTreeMap<String, String>, person: bool) 
 /// its family derives to plain `claude`: the program and profile name are what
 /// say it goes to pool.
 pub fn is_pool_launcher(program: &str) -> bool {
-    let base = std::path::Path::new(program.trim()).file_name().and_then(|n| n.to_str());
-    base.is_some_and(|b| b == "pool" || b == "claude-pool" || b.starts_with("claude-pool-"))
+    cmux_upstream_error::pool_wire::is_launcher(program)
 }
 
 /// The `ANTHROPIC_CUSTOM_HEADERS` value for a launch whose final env is `get`,

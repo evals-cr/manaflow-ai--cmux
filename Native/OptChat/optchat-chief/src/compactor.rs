@@ -2268,10 +2268,10 @@ pub fn compactor_presets(paths: &Paths, home: &Path, harness: &str, family: Fami
     // One sticky model pool account for every node of this Chief, so nodes
     // read each other's cached context (claude-sr; harmless elsewhere).
     env.insert(
-        SUBROUTER_SESSION_KEY_ENV.to_owned(),
+        POOL_SESSION_KEY_ENV.to_owned(),
         codex_cache_key(home, "compact"),
     );
-    env.insert(SUBROUTER_SESSION_HEADER_ENV.to_owned(), "1".to_owned());
+    env.insert(POOL_SESSION_HEADER_ENV.to_owned(), "1".to_owned());
     for key in [
         "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
         "CLAUDE_CODE_DISABLE_CLAUDE_MDS",
@@ -2390,13 +2390,13 @@ pub use crate::codex_home::*;
 /// the model pool keeps every process with one key on one sticky account, so
 /// fresh per-turn Claude Code processes of one Chief share its prompt cache.
 /// Earlier `sr` builds ignore it.
-pub const SUBROUTER_SESSION_KEY_ENV: &str = "SUBROUTER_SESSION_KEY";
+pub const POOL_SESSION_KEY_ENV: &str = "SUBROUTER_SESSION_KEY";
 
 /// `1`: acpmux sends [`pool_wire::SESSION_KEY_ENV_ENV`] as the
 /// `pool_wire::SESSION_HEADER` header itself (acpmux `pool_session.rs`), so
 /// routes whose launcher ignores the key (`the pool launcher`) stay sticky too.
 /// Turns and compactor nodes opt in; subagents (one long session each) do not.
-pub const SUBROUTER_SESSION_HEADER_ENV: &str = "SUBROUTER_SESSION_HEADER";
+pub const POOL_SESSION_HEADER_ENV: &str = "SUBROUTER_SESSION_HEADER";
 
 /// Which model builds the compactor's nodes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

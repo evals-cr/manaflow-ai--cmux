@@ -27,10 +27,10 @@ pub(super) enum Compaction {
 }
 
 /// The pool supervisor's hook socket variable (`sr claude2`, interactive).
-pub(super) const SR2_HOOK_SOCKET_ENV: &str = "SR2_CLAUDE2_HOOK_SOCKET";
+pub(super) const POOL_HOOK_SOCKET_ENV: &str = "SR2_CLAUDE2_HOOK_SOCKET";
 
 /// The local pool server's port (`pool serve-local`).
-const SR2_LOCAL_PORT: &str = ":31416";
+const POOL_LOCAL_PORT: &str = ":31416";
 
 /// Classifies a session from its environment: the pool hook socket and the
 /// API base URL Claude Code runs with.
@@ -51,8 +51,10 @@ fn is_pool_gateway(url: &str) -> bool {
     let rest = url.split_once("://").map_or(url.as_str(), |(_, rest)| rest);
     let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
     let host = authority.rsplit_once('@').map_or(authority, |(_, host)| host);
-    host.split('.').next().is_some_and(|label| label.starts_with("pool-gateway"))
-        || host.ends_with(SR2_LOCAL_PORT)
+    host.split('.')
+        .next()
+        .is_some_and(|label| label.starts_with(acpmux::pool_wire::GATEWAY_HOST_LABEL))
+        || host.ends_with(POOL_LOCAL_PORT)
 }
 
 /// The line for a `SessionStart` of `source`, or nil when there is none.
@@ -70,7 +72,7 @@ pub(super) fn message(compaction: Compaction, source: &str) -> Option<&'static s
 /// The session's own environment, read in the hook (Claude Code passes its
 /// environment, settings `env` included, to every hook it runs).
 pub(super) fn from_environment() -> Compaction {
-    let socket = std::env::var(SR2_HOOK_SOCKET_ENV).ok();
+    let socket = std::env::var(POOL_HOOK_SOCKET_ENV).ok();
     let base = std::env::var("ANTHROPIC_BASE_URL").ok();
     compaction(socket.as_deref(), base.as_deref())
 }
