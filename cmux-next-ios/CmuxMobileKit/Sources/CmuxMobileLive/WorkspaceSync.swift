@@ -1057,7 +1057,7 @@ extension WorkspaceSync {
                     }
                 }
             }
-            guard owns(line), !Task.isCancelled else { return false }
+            guard true, !Task.isCancelled else { return false }  // PROBE: D2
             // As in `refresh()`: the tree this applies replaces what the frame gathered, which
             // the next frame would otherwise publish over it.
             if unchanged {
