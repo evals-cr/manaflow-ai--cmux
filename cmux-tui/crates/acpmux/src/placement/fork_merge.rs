@@ -18,7 +18,7 @@
 //! [`note`] is the line the parent chat gets. Off unless `cloud.autoCloud` is on: the callers check
 //! [`super::auto_cloud_on`]; nothing here reads a setting.
 
-use super::sub_fork::{git, snapshot};
+use super::sub_fork::{git, scratch_index, snapshot};
 use serde::Serialize;
 use std::path::Path;
 
@@ -147,19 +147,61 @@ pub fn merge_back(checkout: &Path, bundle: &[u8], branch: &str) -> Result<Merged
     let ours_tree = snapshot(checkout)?;
     let ours =
         commit(checkout, &ours_tree, head(checkout).as_deref(), "cmux parent at merge-back")?;
-    let (tree, conflicts) = merge_tree(checkout, &base, &ours, &theirs)?;
+    let merged = write_merge(checkout, branch, &base, &ours, &ours_tree, &theirs)?;
+    let keep = format!("{BASE_REF_PREFIX}{}", branch.rsplit('/').next().unwrap_or_default());
+    let _ = git(checkout, None, &["update-ref", "-d", &keep], None);
+    Ok(merged)
+}
+
+/// The sub-agent path's merge-back: `patch` is the fork's changes against `base_tree` (what
+/// [`super::sub_fork::capture`] sends back over the fork's stream). The fork's version is kept as
+/// one commit on `branch` (its parent: the base on the checkout's `HEAD`), then merged three-way
+/// with the checkout as it is now, as [`merge_back`] does: a clean merge writes the fork's files,
+/// a conflict leaves markers. Changes no file when the patch does not fit its own base.
+pub fn merge_patch(
+    checkout: &Path,
+    base_tree: &str,
+    patch: &[u8],
+    branch: &str,
+) -> Result<Merged, String> {
+    valid_branch(branch)?;
+    if patch.is_empty() {
+        return Ok(Merged { branch: branch.to_owned(), files: 0, conflicts: Vec::new() });
+    }
+    let index = scratch_index(checkout, Some(base_tree))?;
+    git(checkout, Some(&index), &["apply", "--cached", "--binary", "-"], Some(patch))
+        .map_err(|e| format!("the fork's patch does not fit its base: {e}"))?;
+    let theirs_tree = git(checkout, Some(&index), &["write-tree"], None).map(text)?;
+    let parent_head = head(checkout);
+    let base = commit(checkout, base_tree, parent_head.as_deref(), "cmux fork base")?;
+    let theirs = commit(checkout, &theirs_tree, Some(&base), &format!("cmux fork {branch}"))?;
+    git(checkout, None, &["update-ref", &format!("refs/heads/{branch}"), &theirs], None)?;
+    let ours_tree = snapshot(checkout)?;
+    let ours = commit(checkout, &ours_tree, parent_head.as_deref(), "cmux parent at merge-back")?;
+    write_merge(checkout, branch, &base, &ours, &ours_tree, &theirs)
+}
+
+/// Merge `theirs` into the checkout (`ours`, its tree `ours_tree`) over `base`, and write the
+/// difference to the checkout's files.
+fn write_merge(
+    checkout: &Path,
+    branch: &str,
+    base: &str,
+    ours: &str,
+    ours_tree: &str,
+    theirs: &str,
+) -> Result<Merged, String> {
+    let (tree, conflicts) = merge_tree(checkout, base, ours, theirs)?;
     let patch = git(
         checkout,
         None,
-        &["diff", "--binary", "--full-index", "--no-color", "--no-ext-diff", &ours_tree, &tree],
+        &["diff", "--binary", "--full-index", "--no-color", "--no-ext-diff", ours_tree, &tree],
         None,
     )?;
     let files = patch.split(|b| *b == b'\n').filter(|l| l.starts_with(b"diff --git ")).count();
     if !patch.is_empty() {
         git(checkout, None, &["apply", "--binary", "-"], Some(&patch))?;
     }
-    let keep = format!("{BASE_REF_PREFIX}{}", branch.rsplit('/').next().unwrap_or_default());
-    let _ = git(checkout, None, &["update-ref", "-d", &keep], None);
     Ok(Merged { branch: branch.to_owned(), files, conflicts })
 }
 

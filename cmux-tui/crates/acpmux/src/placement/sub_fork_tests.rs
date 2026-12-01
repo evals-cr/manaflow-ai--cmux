@@ -295,21 +295,30 @@ async fn a_failed_run_falls_back_and_deletes_the_fork() {
 }
 
 #[tokio::test]
-async fn a_patch_that_does_not_apply_falls_back_and_deletes_the_fork() {
+async fn a_patch_the_parent_also_changed_merges_with_conflicts_never_overwrites() {
     let parent = checkout();
     let machines = Arc::new(FakeMachines::default());
     let out =
         place(true, Some("m"), machines.clone(), &FakeRun::Conflict, "edit", parent.path()).await;
-    assert!(
-        matches!(out, Outcome::Fallback { cause: Cause::Apply, fork_deleted: Some(true), .. }),
-        "{out:?}"
-    );
+    let Outcome::Applied { branch, conflicts, note, fork_deleted: true, .. } = &out else {
+        panic!("{out:?}")
+    };
     assert_eq!(machines.deleted(), vec!["m-fork-0"]);
-    // Only the parent's own edit is there: nothing of the patch.
+    assert_eq!(branch, "fork/m/m-fork-0");
+    // The fork deleted gone.txt while the parent edited it: the parent's edit stays, and it is
+    // named as a conflict.
+    assert_eq!(conflicts, &vec!["gone.txt".to_owned()]);
     assert_eq!(std::fs::read_to_string(parent.path().join("gone.txt")).unwrap(), "meanwhile\n");
+    assert!(note.contains("conflicts in 1 file: gone.txt") && note.contains(branch), "{note}");
+    // The rest of the fork's work merged cleanly.
     assert!(
-        parent.path().join("old_name.rs").exists() && !parent.path().join("new_name.rs").exists()
+        !parent.path().join("old_name.rs").exists() && parent.path().join("new_name.rs").exists()
     );
+    // The fork's own version is a branch away.
+    let fork_side = super::git(parent.path(), None, &["ls-tree", "--name-only", branch], None)
+        .map(|o| String::from_utf8_lossy(&o).into_owned())
+        .unwrap();
+    assert!(!fork_side.lines().any(|l| l == "gone.txt"), "{fork_side}");
 }
 
 #[tokio::test]

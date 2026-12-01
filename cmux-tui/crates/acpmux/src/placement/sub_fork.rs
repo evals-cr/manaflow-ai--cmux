@@ -129,8 +129,16 @@ pub enum Outcome {
         fork_ms: u64,
         /// Whether the fork was a warm one, made ahead of this sub-agent.
         warm: bool,
-        /// The patch's way back and its apply to the parent's checkout.
+        /// The patch's way back and its merge into the parent's checkout.
         files_back_ms: u64,
+        /// The branch the fork's own version is kept on in the parent's repository
+        /// (RFD 0168 row 7, [`super::fork_merge::merge_patch`]).
+        branch: String,
+        /// Files the parent also changed meanwhile, left with conflict markers: a merge to
+        /// resolve in the parent's chat, never an overwrite. Empty on a clean merge.
+        conflicts: Vec<String>,
+        /// The line the parent chat shows for the merge-back ([`super::fork_merge::note`]).
+        note: String,
     },
     /// Something failed: the sub-agent runs on the parent's machine, as today.
     #[serde(rename_all = "camelCase")]
@@ -593,16 +601,22 @@ async fn place_on<M: Machines, R: SubRun>(
         }
     };
     let applying = Instant::now();
-    let applied = apply(checkout, &ran.patch);
+    // RFD 0168 row 7: merged three-way with what the parent changed meanwhile, never applied
+    // over it; the fork's version stays on its branch.
+    let branch = super::fork_merge::branch_name(machine, &fork_id);
+    let applied = super::fork_merge::merge_patch(checkout, &task.base_tree, &ran.patch, &branch);
     let files_back_ms = ran.files_back_ms.unwrap_or(0) + applying.elapsed().as_millis() as u64;
     let deleted = fork.delete().await;
     match applied {
-        Ok(files) => {
+        Ok(merged) => {
+            let note = super::fork_merge::note(&merged);
+            let super::fork_merge::Merged { files, branch, conflicts } = merged;
             tracing::info!(
-                fork = %fork_id, files, fork_ms, warm, files_back_ms,
+                fork = %fork_id, files, fork_ms, warm, files_back_ms, %branch,
+                conflicts = conflicts.len(),
                 first_output_ms = ?ran.first_output_ms,
                 total_ms = started.elapsed().as_millis() as u64,
-                "sub_fork: the sub-agent ran on a fork and its patch is applied"
+                "sub_fork: the sub-agent ran on a fork and its work is merged back"
             );
             Outcome::Applied {
                 fork: fork_id,
@@ -613,6 +627,9 @@ async fn place_on<M: Machines, R: SubRun>(
                 fork_ms,
                 warm,
                 files_back_ms,
+                branch,
+                conflicts,
+                note,
             }
         }
         Err(e) => fallback(Cause::Apply, e, Some(deleted)),

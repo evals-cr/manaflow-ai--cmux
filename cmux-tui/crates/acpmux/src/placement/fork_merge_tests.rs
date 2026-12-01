@@ -132,3 +132,24 @@ fn a_base_the_child_does_not_have_is_named() {
             .unwrap_err();
     assert!(err.contains("fork base"), "{err}");
 }
+
+#[test]
+fn a_forks_patch_merges_with_the_parents_meanwhile_edit_on_other_lines() {
+    let parent = checkout();
+    std::fs::write(parent.path().join("lines.txt"), "one\ntwo\nthree\nfour\nfive\n").unwrap();
+    let base_tree = snapshot(parent.path()).unwrap();
+    let child = fork_of(parent.path());
+    std::fs::write(child.path().join("lines.txt"), "one\ntwo\nthree\nfour\nFIVE\n").unwrap();
+    let patch = crate::placement::sub_fork::capture(child.path(), &base_tree).unwrap();
+    std::fs::write(parent.path().join("lines.txt"), "ONE\ntwo\nthree\nfour\nfive\n").unwrap();
+    let head_before = head(parent.path());
+
+    let merged = merge_patch(parent.path(), &base_tree, &patch, "fork/m/f1").unwrap();
+    assert_eq!((merged.files, merged.conflicts.len()), (1, 0), "{merged:?}");
+    assert_eq!(read(parent.path(), "lines.txt"), "ONE\ntwo\nthree\nfour\nFIVE\n");
+    assert_eq!(head(parent.path()), head_before);
+    let fork_side = git(parent.path(), None, &["show", "fork/m/f1:lines.txt"], None).unwrap();
+    assert_eq!(String::from_utf8_lossy(&fork_side), "one\ntwo\nthree\nfour\nFIVE\n");
+    assert_eq!(merge_patch(parent.path(), &base_tree, b"", "fork/m/f2").unwrap().files, 0);
+    assert!(merge_patch(parent.path(), &base_tree, b"garbage", "fork/m/f3").is_err());
+}
